@@ -1,0 +1,27 @@
+# Reviewer Checklist
+
+## Status
+
+reference
+
+## Content
+
+The source note asks a reviewer to verify:
+
+1. the common-core theorem and the identification of the `A`-hull with the planar polynomial hull
+2. deletion of a thin corridor from the common core
+3. the obstruction-to-representation lemma in the absolutely continuous case
+4. the Hahn-Banach step in the `L^1` cone bridge
+5. the continuity needed for root-counting approximation
+6. the exterior buffer lemma near irregular boundary points
+7. the normalization/scaling transition from measures to monic polynomials
+
+If a proposed step fails, the requested output is a minimal counterexample or the exact additional hypothesis that would repair it.
+
+## Source
+
+- Source: long LaTeX note (see `index/source-bibliography.md`)
+
+## Notes
+
+This page should stay aligned with the formal open-question records.

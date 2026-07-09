@@ -1,0 +1,27 @@
+# Superseded Long-Note Conditional Assembly
+
+## Status
+
+superseded
+
+## Statement
+
+The long note assembled a proof of `mu(K)=0` from small-area deletion, obstruction-to-representation, `L^1` cone separation, exterior control, and discretization. That assembly also depends on the common-core/corridor deletion route.
+
+## Source
+
+- Source: long LaTeX note (see `index/source-bibliography.md`)
+
+## Dependencies
+
+- common-core theorem (failed)
+- small-area deletion (depends on the failed common-core theorem)
+- obstruction implies representation
+- L1 cone separation
+- exterior buffer
+- root-counting approximation
+- area transfer
+
+## Notes
+
+This is retained to record the prior proof skeleton. It is not a surviving conditional proof, because its deletion premise depends on the failed common-core/hull identification. The separate positive-potential implication is the active conditional reduction.

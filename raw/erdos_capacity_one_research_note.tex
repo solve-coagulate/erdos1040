@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,d}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\capc}{\operatorname{cap}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rep}{\operatorname{Rep}}
+\newcommand{\Pol}{\mathcal P}
+\newcommand{\One}{\mathbf 1}
+\newcommand{\hull}[1]{\widehat{#1}}
+\newcommand{\qedgap}{\hfill$\square_{\mathrm{check}}$}
+
+\title{A Common-Core Strategy for the Capacity-One Erd\H{o}s--Herzog--Piranian Lemniscate Problem\\
+\large Research note / proof skeleton for external review}
+\author{Draft generated in collaboration with ChatGPT and Ben Burns}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K\subset\C$ be compact and let $\mu(K)$ denote the infimum of the planar area of $\{|p|<1\}$ over monic polynomials whose zeros lie in $K$. Erd\H{o}s, Herzog and Piranian asked whether $\mu(K)=0$ whenever the logarithmic capacity of $K$ is at least one. The case $\capc(K)>1$ is now known by work of Ghosh and Ramachandran, while the arbitrary compact case $\capc(K)=1$ is identified in the recent literature as the remaining frontier.
+
+This note records a proposed route for the capacity-one case. The new ingredient is a common-core theorem for representing measures of the equilibrium moment functional in the uniform algebra $P(H)$, where $H=\hull K$ is the polynomial hull. The theorem implies that an arbitrarily small-area corridor can be deleted from $H$ so that no representing measure remains on the undeleted set. Combining this with a potential-theoretic obstruction lemma and an $L^1$ cone-separation argument gives a plausible proof that $\mu(K)=0$ when $\capc(K)=1$.
+
+The purpose of the note is not to claim a peer-reviewed solution, but to present a precise proof skeleton for human or formal-machine review. The common-core and deletion portions are written as complete arguments. The remaining analytic steps - chiefly the balayage/obstruction lemma and the passage from $L^1$ potential positivity to discrete root-counting measures - are isolated as review targets.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status note and review instructions}
+
+This document is a research note, not a polished submission. It is meant to be handed to another mathematician or another AI system for adversarial checking.
+
+The proposed theorem is:
+\begin{equation}\label{eq:main-target}
+  \capc(K)=1 \quad\Longrightarrow\quad \mu(K)=0
+\end{equation}
+for arbitrary compact $K\subset\C$, where $\mu(K)$ is the minimal-area quantity of Erd\H{o}s--Herzog--Piranian. If true, this closes the remaining compact capacity-one case of Erd\H{o}s Problem \#1040.
+
+The proof decomposes into the following pieces.
+\begin{enumerate}[label=(\Alph*)]
+  \item Common-core theorem for representing measures in $P(H)$. This is the principal algebraic observation of the note and appears solid.
+  \item Small-area deletion theorem. This follows from (A) by deleting a thin corridor from a common-core point to infinity.
+  \item Obstruction-to-representation lemma. This is a potential-theoretic balayage step: a probability measure in $H$ whose logarithmic potential is $\leq0$ on $K$ must represent the equilibrium moment functional. This is standard-looking but should be checked carefully at irregular/polar boundary points.
+  \item $L^1$ cone-separation lemma. This replaces earlier, less stable truncated-kernel minimax arguments. It uses area topology, which matches the target of small lemniscate area.
+  \item Discretization lemma. Positive measures on $K$ must be approximated by integer root-counting measures so that logarithmic potentials converge in area strongly enough to control sublevel sets.
+\end{enumerate}
+
+A reviewer should focus especially on (C)--(E). If these are correct in the stated generality, the proof closes. If one fails, the failure should identify the precise remaining obstruction.
+
+\section{Background and notation}
+
+Let $K\subset\C$ be compact. For a monic polynomial
+\[
+  p(z)=\prod_{j=1}^n (z-a_j),\qquad a_j\in K,
+\]
+define its unit lemniscate
+\[
+  \Lambda_p=\{z\in\C: |p(z)|<1\}.
+\]
+Let
+\[
+  \mu(K)=\inf_p \area(\Lambda_p),
+\]
+where the infimum runs over all nonconstant monic polynomials with zeros in $K$. For a closed, possibly unbounded, set $F$, define $\mu(F)$ analogously.
+
+We use $\capc(K)$ for logarithmic capacity, equivalently transfinite diameter. We write
+\[
+  H=\hull K
+\]
+for the polynomial hull of $K$. In the plane, $H$ is obtained from $K$ by filling bounded components of $\C\setminus K$. It is polynomially convex.
+
+For a finite positive Borel measure $\sigma$, define the logarithmic potential in the sign convention
+\[
+  U^\sigma(z)=\int \log|z-a|\,d\sigma(a).
+\]
+If $\capc(K)=1$ and $\omega=\omega_K$ is the equilibrium measure, then
+\[
+  U^\omega(z)=0 \quad \text{quasi-everywhere on } H,
+\]
+and
+\[
+  U^\omega(z)>0 \quad \text{on the unbounded component of } \C\setminus H.
+\]
+The quasi-everywhere qualifier means outside a polar set.
+
+Let $P(H)$ be the uniform closure on $H$ of analytic polynomials. For $f\in P(H)$ define the equilibrium moment functional
+\[
+  \phi(f)=\int_K f\,d\omega.
+\]
+A probability measure $\lambda$ on $H$ is said to represent $\phi$ if
+\[
+  \int_H f\,d\lambda=\phi(f)\qquad (f\in P(H)).
+\]
+Denote the set of such representing measures by $\Rep(\phi)$.
+
+\section{Known context}
+
+Erd\H{o}s Problem \#1040 asks whether $\mu(F)$ is determined by transfinite diameter and, in particular, whether $\mu(F)=0$ whenever the transfinite diameter of $F$ is at least one. The Erd\H{o}s Problems page records this question as open and also notes that the first question has a negative answer: capacity alone does not determine $\mu(F)$ \cite{erdos1040}.
+
+Ghosh and Ramachandran prove the constrained minimal-area result when $K$ is compact and $\capc(K)>1$, and they state that the general capacity-one case remains open \cite{ghosh-ramachandran-2026}. Krishnapur, Lundberg and Ramachandran study the area of polynomial lemniscates, including capacity-one compact constraints, and the recent Ghosh--Ramachandran discussion cites their work as covering smooth-domain situations while leaving arbitrary capacity-one compacta open \cite{klr-2025,ghosh-ramachandran-2026}.
+
+The note below addresses precisely this arbitrary compact $\capc(K)=1$ frontier.
+
+\section{The common-core theorem}
+
+This is the main algebraic observation.
+
+\begin{theorem}[Common core]\label{thm:common-core}
+Let $H\subset\C$ be compact and polynomially convex, and let $A=P(H)$. Let $\phi$ be a state on $A$, and let $\Rep(\phi)$ be its representing probability measures on $H$. Then
+\[
+  \bigcap_{\lambda\in\Rep(\phi)} \hull{\supp\lambda}\neq\varnothing.
+\]
+Here the hull is the ordinary planar polynomial hull.
+\end{theorem}
+
+\begin{proof}
+For a compact set $E\subset H$, put
+\[
+  I(E)=\{f\in A:f|_E=0\}.
+\]
+The hull of the ideal $I(E)$ is the $A$-hull of $E$:
+\[
+  h(I(E))=\{x\in H:f(x)=0\text{ for every }f\in I(E)\}=\hull E,
+\]
+because $A=P(H)$ and $H$ is polynomially convex.
+
+Assume for contradiction that
+\[
+  \bigcap_{\lambda\in\Rep(\phi)}\hull{\supp\lambda}=\varnothing.
+\]
+By compactness, there exist finitely many representing measures $\lambda_1,\dots,\lambda_m$ such that
+\[
+  \bigcap_{j=1}^m \hull{E_j}=\varnothing,
+  \qquad E_j=\supp\lambda_j.
+\]
+Let $I_j=I(E_j)$. Then
+\[
+  h(I_1+\cdots+I_m)=\bigcap_{j=1}^m h(I_j)=\varnothing.
+\]
+In a unital uniform algebra, every proper closed ideal has nonempty hull. Therefore
+\[
+  \overline{I_1+\cdots+I_m}=A.
+\]
+Thus $1$ can be uniformly approximated on $H$ by sums $f_1+\cdots+f_m$ with $f_j\in I_j$.
+
+For each $j$,
+\[
+  \phi(f_j)=\int_H f_j\,d\lambda_j=0,
+\]
+because $f_j$ vanishes on $E_j=\supp\lambda_j$. Hence
+\[
+  \phi(f_1+\cdots+f_m)=0.
+\]
+Passing to the uniform limit gives $\phi(1)=0$, contradicting that $\phi$ is a state. Therefore the intersection is nonempty.
+\end{proof}
+
+\begin{remark}
+Earlier attempts to find a common point via unavoidable singularities of the exterior Cauchy transform run into possible monodromy/branch-sheet issues. The ideal argument avoids this entirely.
+\end{remark}
+
+\section{Deleting representing measures by a thin corridor}
+
+We now specialize to $H=\hull K$ and $\phi(f)=\int f\,d\omega$, where $\omega$ is the equilibrium measure of a capacity-one compact $K$.
+
+\begin{proposition}[Small-area deletion]\label{prop:deletion}
+Let $K\subset\C$ be compact with $\capc(K)=1$, let $H=\hull K$, and let $\phi$ be the equilibrium moment functional on $P(H)$. For every $\varepsilon>0$ there exists a compact set $L\subset H$ such that
+\[
+  \area(H\setminus L)<\varepsilon
+\]
+and no probability measure supported on $L$ represents $\phi$.
+\end{proposition}
+
+\begin{proof}
+By Theorem \ref{thm:common-core}, choose
+\[
+  x\in\bigcap_{\lambda\in\Rep(\phi)}\hull{\supp\lambda}.
+\]
+Choose a polygonal arc $\gamma$ from $x$ to a point in the unbounded component of $\C\setminus H$. Let $\Gamma$ be a sufficiently thin open tubular neighborhood of $\gamma\cap H$ such that
+\[
+  \area(\Gamma\cap H)<\varepsilon.
+\]
+Set
+\[
+  L=H\setminus\Gamma.
+\]
+The set $\C\setminus L$ is connected, since the deleted corridor connects $x$ to the exterior. Hence $\hull L=L$. Also $x\notin L$.
+
+If a representing measure $\lambda$ were supported on $L$, then
+\[
+  \hull{\supp\lambda}\subset \hull L=L,
+\]
+so $x\notin \hull{\supp\lambda}$, contradicting the choice of $x$. Thus no representing measure is supported on $L$.
+\end{proof}
+
+\begin{remark}
+This is the rigorous form of the ``slit through the common core'' idea. For $K=\mathbb T$, $H=\overline{\mathbb D}$ and the common core is the origin for the usual representing state $f\mapsto f(0)$; deleting a thin radius kills all representing supports.
+\end{remark}
+
+\section{Obstruction measures and balayage}
+
+This section states the potential-theoretic bridge that should be verified carefully.
+
+\begin{definition}[Obstruction measure]
+Let $L\subset H$. A probability measure $\lambda$ supported on $L$ is an obstruction if
+\[
+  U^\lambda(a)\leq 0\qquad \text{for quasi-every }a\in K.
+\]
+
+after redefining on polar exceptional sets if necessary.
+\end{definition}
+
+\begin{lemma}[Obstruction implies representation]\label{lem:obstruction-representation}
+Let $K\subset\C$ be compact with $\capc(K)=1$, let $H=\hull K$, and let $\omega$ be the equilibrium measure. If $\lambda$ is a probability measure supported on $H$ and
+\[
+  U^\lambda\leq 0 \quad \text{quasi-everywhere on }K,
+\]
+then $\lambda$ represents the equilibrium moment functional on $P(H)$:
+\[
+  \int_H f\,d\lambda=\int_K f\,d\omega\qquad(f\in P(H)).
+\]
+\end{lemma}
+
+\begin{proof}[Proof sketch / review target]
+The identity
+\[
+  \int_K U^\lambda\,d\omega=\int_H U^\omega\,d\lambda
+\]
+follows formally from Fubini. Since $\capc(K)=1$, $U^\omega=0$ quasi-everywhere on $H$. If $\lambda$ does not charge polar exceptional sets, this gives
+\[
+  \int_K U^\lambda\,d\omega=0.
+\]
+Because $U^\lambda\leq0$ quasi-everywhere on $K$, equality forces $U^\lambda=0$ in the harmonic-measure/balayage sense on the exterior boundary.
+
+Thus the exterior harmonic function $U^\lambda-U^\omega$ has zero boundary values in the Perron/harmonic-measure sense and tends to $0$ at infinity. The maximum principle gives
+\[
+  U^\lambda=U^\omega
+\]
+in the unbounded component of $\C\setminus H$. Differentiating gives equality of exterior Cauchy transforms, hence equality of analytic polynomial moments:
+\[
+  \int z^n\,d\lambda(z)=\int z^n\,d\omega(z),\qquad n\ge0.
+\]
+By uniform approximation, the equality holds for all $f\in P(H)$.
+
+If $\lambda$ charges polar sets, one should either first sweep that polar mass onto $K$ without changing the exterior field, or state the lemma for absolutely continuous obstruction measures and use only that version in the cone-separation argument below. The latter suffices for the proof because the separating obstruction constructed in Section \ref{sec:l1cone} is absolutely continuous with respect to area. This is the recommended formal route.
+\end{proof}
+
+\begin{corollary}[No obstructions on the deleted set]\label{cor:no-obstruction}
+Let $L$ be chosen as in Proposition \ref{prop:deletion}. Then there is no absolutely continuous probability measure $\lambda=g\,dA$ supported on $L$ such that
+\[
+  U^\lambda\le0 \quad\text{quasi-everywhere on }K.
+\]
+\end{corollary}
+
+\begin{proof}
+If such $\lambda$ existed, Lemma \ref{lem:obstruction-representation} would make it a representing measure for $\phi$ supported on $L$, contradicting Proposition \ref{prop:deletion}.
+\end{proof}
+
+\section{The $L^1$ cone bridge}\label{sec:l1cone}
+
+The next step is the key analytic replacement for the unstable truncated-kernel minimax argument.
+
+Let $L\subset H$ be compact with finite area. Work in the Banach space
+\[
+  X=L^1(L,dA).
+\]
+For $a\in K$, put
+\[
+  k_a(z)=\log|z-a|.
+\]
+Since logarithmic singularities are locally area-integrable in the plane, $k_a\in X$ for every $a\in K$.
+
+Let $C\subset X$ be the convex cone generated by positive logarithmic source measures on $K$:
+\[
+  C=\left\{\int_K k_a\,d\nu(a):\nu\ge0,\ \supp\nu\subset K\right\}.
+\]
+Let
+\[
+  N=\{f\in X:f\le0\text{ a.e. on }L\}.
+\]
+
+\begin{lemma}[$L^1$ cone separation]\label{lem:l1-cone}
+Assume there is no absolutely continuous probability measure $\lambda=g\,dA$ supported on $L$ such that
+\[
+  U^\lambda(a)\le0\qquad\text{quasi-every }a\in K.
+\]
+Then
+\[
+  \One\in\overline{C+N}^{\,L^1(L)}.
+\]
+Consequently, for every $\eta>0$ there exists a positive measure $\nu$ on $K$ such that
+\[
+  \area\{z\in L:U^\nu(z)\le1/2\}<2\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose $\One\notin\overline{C+N}$. By Hahn--Banach separation, there exists $g\in L^\infty(L)$ and a real number $\alpha$ such that
+\[
+  \int_L g\,dA>\alpha\ge \int_L g(c+n)\,dA
+\]
+for every $c\in C$ and $n\in N$. Since $C+N$ is a cone containing $0$, this implies
+\[
+  \int_L g\,dA>0,
+  \qquad
+  \int_L g(c+n)\,dA\le0
+\]
+for every $c\in C$, $n\in N$.
+
+Because $N$ contains every nonpositive $L^1$ function, the inequality for all $n\in N$ forces $g\ge0$ a.e. If $g<0$ on a set of positive area, choosing $n$ negative and supported there with large magnitude would violate the inequality.
+
+Because $C$ contains all positive multiples of each kernel $k_a$, we get
+\[
+  \int_L g(z)\log|z-a|\,dA(z)\le0
+\]
+for every $a\in K$ for which the integral is well-defined, and hence quasi-everywhere on $K$ after the usual logarithmic-potential regularization. Normalize
+\[
+  d\lambda(z)=\frac{g(z)\,dA(z)}{\int_L g\,dA}.
+\]
+Then $\lambda$ is an absolutely continuous probability measure supported on $L$ and
+\[
+  U^\lambda(a)\le0\qquad\text{quasi-every }a\in K,
+\]
+contradicting the hypothesis. Thus $\One\in\overline{C+N}$.
+
+Now take $c=U^\nu\in C$ and $n\in N$ with
+\[
+  \|U^\nu+n-1\|_{L^1(L)}<\eta.
+\]
+Since $n\le0$, if $U^\nu(z)\le1/2$, then
+\[
+  |U^\nu(z)+n(z)-1|\ge 1/2.
+\]
+Therefore
+\[
+  \area\{U^\nu\le1/2\}\le 2\eta.
+\]
+\end{proof}
+
+\begin{remark}
+This is the main technical bridge. It avoids needing a quantitative lower bound in a truncated-kernel minimax theorem. The topology is $L^1(dA)$ because the target conclusion is area-smallness, not uniform positivity.
+\end{remark}
+
+\section{Exterior buffer and global area control}
+
+The measure $\nu$ from Lemma \ref{lem:l1-cone} gives positivity on almost all of $L\subset H$. We must also control the complement of $H$.
+
+\begin{lemma}[Exterior buffer]\label{lem:exterior-buffer}
+Let $K\subset\C$ be compact with $\capc(K)=1$, $H=\hull K$, and $\omega$ its equilibrium measure. Let $\nu$ be any finite positive measure on $K$. For every $R$ large and every $\delta>0$, there exists $B>0$ and an open set $E_{\mathrm{out}}\subset D(0,R)\setminus H$ with $\area(E_{\mathrm{out}})<\delta$ such that
+\[
+  U^{B\omega+\nu}(z)>0
+\]
+for all $z\in (D(0,R)\setminus H)\setminus E_{\mathrm{out}}$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+On $\C\setminus H$, $U^\omega$ is the Green function with pole at infinity and is strictly positive. For $\alpha>0$, the set
+\[
+  \{z\in D(0,R)\setminus H:U^\omega(z)<\alpha\}
+\]
+shrinks to the boundary $\partial H$ as $\alpha\downarrow0$. By outer regularity of area, choose $\alpha$ so this collar has area $<\delta$. On the remaining compact set, $U^\omega\ge\alpha$. Since $U^\nu$ is finite a.e. and locally integrable, choose $B$ large enough so $B U^\omega+U^\nu>0$ outside another set of arbitrarily small area. A formal proof may use Chebyshev's inequality applied to the negative part of $U^\nu$.
+\end{proof}
+
+\section{Discretization into monic polynomials}
+
+\begin{lemma}[Root-counting approximation]\label{lem:discretization}
+Let $\tau$ be a finite positive Borel measure supported on compact $K\subset\C$. For every compact disk $D(0,R)$ there are finite multisets $A_N=\{a_{N,1},\dots,a_{N,m_N}\}\subset K$ such that the counting measures
+\[
+  \tau_N=\sum_{j=1}^{m_N}\delta_{a_{N,j}}
+\]
+can be chosen to approximate integer multiples of $\tau$ and satisfy
+\[
+  U^{\tau_N}-M_N U^\tau \to 0
+\]
+in $L^1(D(0,R),dA)$ after suitable scaling $M_N\to\infty$.
+Equivalently, for the monic polynomials
+\[
+  P_N(z)=\prod_{j=1}^{m_N}(z-a_{N,j}),
+\]
+one has
+\[
+  \frac{1}{M_N}\log|P_N(z)|\to U^\tau(z)
+\]
+in $L^1(D(0,R),dA)$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Approximate $\tau/\tau(K)$ weakly by empirical measures supported on $K$. The map
+\[
+  a\mapsto \log|z-a|
+\]
+is continuous from compact $K$ into $L^1(D(0,R),dA_z)$: indeed, logarithmic singularities are uniformly integrable on bounded planar domains, and translation is continuous in $L^1_{\mathrm{loc}}$. This gives $L^1$ convergence of potentials. Multiplying by integers and rounding masses gives genuine counting measures. This is a standard quantization argument.
+\end{proof}
+
+\begin{lemma}[Area transfer from potential convergence]\label{lem:area-transfer}
+Let $v_N\to v$ in $L^1(D,dA)$, where $D$ has finite area. If
+\[
+  \area\{z\in D:v(z)\le t\}<\eta
+\]
+for some $t>0$, then for all sufficiently large $N$,
+\[
+  \area\{z\in D:v_N(z)\le0\}<\eta+\frac{2}{t}\|v_N-v\|_{L^1(D)}.
+\]
+In particular, the sublevel area is eventually at most $\eta+o(1)$.
+\end{lemma}
+
+\begin{proof}
+If $v_N\le0$ and $v>t$, then $|v_N-v|>t$. Hence
+\[
+  \{v_N\le0\}\subset \{v\le t\}\cup\{|v_N-v|>t\}.
+\]
+Chebyshev's inequality gives the claim.
+\end{proof}
+
+\section{Putting the proof together}
+
+\begin{theorem}[Proposed capacity-one theorem]\label{thm:main}
+Assume Lemma \ref{lem:obstruction-representation} in the absolutely continuous obstruction form and Lemma \ref{lem:discretization} in the stated $L^1$ form. Then for every compact $K\subset\C$ with $\capc(K)=1$,
+\[
+  \mu(K)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\varepsilon>0$. Let $H=\hull K$ and let $\omega$ be the equilibrium measure. By Proposition \ref{prop:deletion}, choose compact $L\subset H$ such that
+\[
+  \area(H\setminus L)<\varepsilon
+\]
+and no representing measure for the equilibrium moment functional is supported on $L$.
+
+By Corollary \ref{cor:no-obstruction}, no absolutely continuous obstruction measure is supported on $L$. Lemma \ref{lem:l1-cone} gives a finite positive measure $\nu$ on $K$ such that
+\[
+  \area\{z\in L:U^\nu(z)\le1/2\}<\varepsilon.
+\]
+
+Choose $R$ so large that all relevant unit lemniscates lie inside $D(0,R)$ once the root measure has positive total mass and $K\subset D(0,R/4)$. By Lemma \ref{lem:exterior-buffer}, choose $B>0$ and an exceptional set $E_{\mathrm{out}}\subset D(0,R)\setminus H$ of area $<\varepsilon$ such that
+\[
+  U^{\tau}(z)>0,
+  \qquad \tau=B\omega+\nu,
+\]
+outside $E_{\mathrm{out}}$ in $D(0,R)\setminus H$. On $H$, $U^\omega=0$ a.e., so
+\[
+  U^\tau=U^\nu
+\]
+a.e. on $H$. Hence
+\[
+  \area\{z\in D(0,R):U^\tau(z)\le0\}\le 3\varepsilon,
+\]
+up to harmless changes on polar sets.
+
+By Lemma \ref{lem:discretization}, choose root-counting measures $\tau_N$ with roots in $K$ such that the normalized potentials converge to $U^\tau$ in $L^1(D(0,R))$. Multiplying by a large integer if necessary only strengthens positivity. Let
+\[
+  P_N(z)=\prod_j(z-a_{N,j}).
+\]
+Then $P_N$ is monic and all zeros lie in $K$. Lemma \ref{lem:area-transfer} gives
+\[
+  \area\{z\in D(0,R):\log|P_N(z)|<0\}<4\varepsilon
+\]
+for $N$ large. Outside $D(0,R)$, $|P_N(z)|>1$ by taking $R$ larger than $1+\max_{a\in K}|a|$ for the relevant roots. Therefore
+\[
+  \area\{z:|P_N(z)|<1\}<4\varepsilon.
+\]
+Since $\varepsilon$ was arbitrary, $\mu(K)=0$.
+\end{proof}
+
+\begin{remark}[Normalization issue]
+Lemma \ref{lem:discretization} is stated in normalized form with scaling factors $M_N$. In the final polynomial, $\log|P_N|$ is the unnormalized potential. If $(1/M_N)\log|P_N|\to U^\tau$ and $U^\tau$ is positive except on small area, then $\log|P_N|$ is positive on the same set for large $N$, so the scaling causes no difficulty.
+\end{remark}
+
+\section{Closed infinite and unbounded sets}
+
+If $F$ is closed and unbounded, then $\mu(F)=0$ by a direct separated-roots argument. Choose roots $a_1,\dots,a_n\in F$ with pairwise distances and distances to the origin very large. For
+\[
+  P(z)=\prod_{j=1}^n(z-a_j),
+\]
+the lemniscate $\{|P|<1\}$ is contained in tiny neighborhoods of the roots. Making the separations large makes the total area arbitrarily small. Thus the hard case is bounded, and then compactness can be recovered by intersecting with a large disk when the capacity is at least one.
+
+If $F$ is closed, bounded, and $\capc(F)>1$, the result follows from the known Ghosh--Ramachandran theorem. If $\capc(F)=1$, the proposed compact theorem above applies to $K=F$.
+
+\section{Failed or superseded approaches}
+
+\subsection{Outer approximation}
+One tempting approach is to thicken $K$ to $K_r=\{z:\operatorname{dist}(z,K)\le r\}$, use the known $\capc(K_r)>1$ theorem, and push roots back to $K$. This fails already for $K=\mathbb T$: roots on the circle of radius $1+r$ create a radial bias, but moving them to $\mathbb T$ can turn the construction into $z^n-1$, whose unit lemniscate area is bounded away from zero.
+
+\subsection{Unavoidable singularity by monodromy}
+Another attempted proof sought a point in $H$ that is an unavoidable singularity of the exterior Cauchy transform. This is too naive because different representing measures may provide analytic continuations on different branches. The uniform-algebra common-core theorem replaces this flawed argument.
+
+\subsection{Truncated-kernel minimax}
+A bounded-kernel minimax proof using
+\[
+  \max(\log|z-a|,-M)
+\]
+gives positive margins $c_M$, but it is not clear that $c_M$ dominates the truncation error. The $L^1$ cone argument avoids this quantitative bottleneck.
+
+\section{Reviewer checklist}
+
+A reviewer or formalization attempt should verify the following items.
+
+\begin{enumerate}[label=\textbf{R\arabic*.}]
+  \item Confirm the ideal-theoretic common-core theorem for $A=P(H)$ and the identification of $A$-hull with planar polynomial hull.
+  \item Confirm that deleting a thin corridor from a common-core point to the exterior makes the remaining compact set polynomially convex and excludes all representing measures.
+  \item Prove the obstruction-to-representation lemma in the absolutely continuous case needed for the $L^1$ separation proof. This is the main potential-theory cleanup.
+  \item Check the Hahn--Banach separation proof in $L^1(L,dA)$, especially signs and the conclusion $g\ge0$.
+  \item Check that $a\mapsto \log|\cdot-a|$ is continuous from $K$ into $L^1(D)$ uniformly enough for the discretization lemma.
+  \item Check the exterior buffer lemma near irregular boundary points of $H$.
+  \item Check the normalization/scaling transition from positive measures to monic polynomials.
+\end{enumerate}
+
+\section{Conclusion}
+
+The core discovery in this note is the common-core theorem for representing measures of the equilibrium state. It produces a point that every representing support must trap in its polynomial hull. Deleting an arbitrarily thin corridor from that point to infinity kills all representing measures on a set of almost full area. An $L^1$ cone-separation argument then appears to convert the absence of representing obstructions into a logarithmic potential that is positive on almost all of the hull, and discretization converts that potential into monic polynomials with roots in $K$.
+
+If the analytic cleanup lemmas are verified, this proves
+\[
+  \capc(K)=1\quad\Longrightarrow\quad\mu(K)=0
+\]
+for arbitrary compact $K\subset\C$, and hence settles the remaining capacity-one case of the Erd\H{o}s--Herzog--Piranian minimal lemniscate area problem.
+
+\begin{thebibliography}{9}
+
+\bibitem{erdos1040}
+T. F. Bloom, \emph{Erd\H{o}s Problem \#1040}, Erd\H{o}s Problems website, accessed July 2026.\newline
+\url{https://www.erdosproblems.com/1040}
+
+\bibitem{ehp1958}
+P. Erd\H{o}s, F. Herzog, and G. Piranian, \emph{Metric properties of polynomials}, J. Analyse Math. 6 (1958), 125--148.
+
+\bibitem{ghosh-ramachandran-2026}
+S. Ghosh and K. Ramachandran, \emph{A note on the Erd\H{o}s minimal area problem}, arXiv:2604.03036, 2026.\newline
+\url{https://arxiv.org/abs/2604.03036}
+
+\bibitem{klr-2025}
+M. Krishnapur, E. Lundberg, and K. Ramachandran, \emph{On the area of polynomial lemniscates}, arXiv:2503.18270, 2025.\newline
+\url{https://arxiv.org/abs/2503.18270}
+
+\bibitem{ransford}
+T. Ransford, \emph{Potential Theory in the Complex Plane}, London Mathematical Society Student Texts 28, Cambridge University Press, 1995.
+
+\bibitem{gamelin}
+T. W. Gamelin, \emph{Uniform Algebras}, Prentice-Hall, 1969.
+
+\end{thebibliography}
+
+\end{document}
