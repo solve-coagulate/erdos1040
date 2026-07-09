@@ -27,12 +27,15 @@ This page inventories the atomic library by role and status.
 | [`atoms/green-level-set-capacity.md`](../atoms/green-level-set-capacity.md) | needs-check | Level-set capacity identity |
 | [`atoms/balayage-potential-identity.md`](../atoms/balayage-potential-identity.md) | needs-check | Green-level balayage identity |
 | [`atoms/green-level-root-sweeping-estimate.md`](../atoms/green-level-root-sweeping-estimate.md) | needs-check | Sweeping estimate for root measures |
+| [`atoms/strict-capacity-theorem.md`](../atoms/strict-capacity-theorem.md) | needs-check | Literature-supported `cap(K)>1` theorem |
+| [`atoms/smooth-capacity-one-theorem.md`](../atoms/smooth-capacity-one-theorem.md) | needs-check | Literature-supported `C^2` capacity-one theorem |
 | [`atoms/special-case-zero-area-hull.md`](../atoms/special-case-zero-area-hull.md) | tentative | Review-note special case |
 | [`atoms/conclusion.md`](../atoms/conclusion.md) | reference | Long-note conclusion |
 | [`atoms/review-note-bottom-line.md`](../atoms/review-note-bottom-line.md) | reference | Review-note synthesis |
 | [`atoms/proposed-capacity-one-theorem.md`](../atoms/proposed-capacity-one-theorem.md) | open | Main target theorem |
 | [`strategies/recommended-next-attack.md`](../strategies/recommended-next-attack.md) | reference | Review-note triage |
 | [`open-questions/counterexample-strategy.md`](../open-questions/counterexample-strategy.md) | open | Counterexample framing |
+| [`open-questions/smooth-to-arbitrary-extension.md`](../open-questions/smooth-to-arbitrary-extension.md) | open | Extension of the smooth construction |
 
 ## How to read this index
 

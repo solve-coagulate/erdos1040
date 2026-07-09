@@ -15,12 +15,20 @@ This is the canonical version of the long research note. Its compiled counterpar
 | Abstract | [`atoms/note-abstract.md`](../atoms/note-abstract.md) |
 | Status and review instructions | [`atoms/status-note.md`](../atoms/status-note.md), [`atoms/reviewer-checklist.md`](../atoms/reviewer-checklist.md) |
 | Background and notation | [`atoms/background-and-notation.md`](../atoms/background-and-notation.md) |
-| Known context and cited works | [`atoms/known-context.md`](../atoms/known-context.md), [`index/bibliography.md`](bibliography.md) |
-| Common-core proof and corridor deletion | [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md), [`failed-approaches/common-core-hull-confusion.md`](../failed-approaches/common-core-hull-confusion.md), [`atoms/small-area-deletion.md`](../atoms/small-area-deletion.md) |
-| Obstruction, `L^1`, exterior, discretization, and assembled analytic chain | [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md) and the linked atomic pages therein |
+| Known context and cited works | [`atoms/known-context.md`](../atoms/known-context.md), [`atoms/strict-capacity-theorem.md`](../atoms/strict-capacity-theorem.md), [`atoms/smooth-capacity-one-theorem.md`](../atoms/smooth-capacity-one-theorem.md), [`index/bibliography.md`](bibliography.md), [`investigations/2026-07-10-smooth-domain-literature-audit.md`](../investigations/2026-07-10-smooth-domain-literature-audit.md) |
+| The common-core theorem | [`atoms/common-core-theorem.md`](../atoms/common-core-theorem.md), [`failed-approaches/common-core-hull-confusion.md`](../failed-approaches/common-core-hull-confusion.md), [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md) |
+| Deleting representing measures by a thin corridor | [`atoms/small-area-deletion.md`](../atoms/small-area-deletion.md), [`failed-approaches/common-core-hull-confusion.md`](../failed-approaches/common-core-hull-confusion.md), [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md) |
+| Obstruction measures and balayage | [`atoms/obstruction-measure-definition.md`](../atoms/obstruction-measure-definition.md), [`atoms/obstruction-implies-representation.md`](../atoms/obstruction-implies-representation.md), [`atoms/corollary-no-obstructions.md`](../atoms/corollary-no-obstructions.md), [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md) |
+| The `L^1` cone bridge | [`atoms/l1-cone-separation.md`](../atoms/l1-cone-separation.md), [`open-questions/l1-cone-bridge.md`](../open-questions/l1-cone-bridge.md), [`strategies/l1-cone-strategy.md`](../strategies/l1-cone-strategy.md), [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md) |
+| Exterior buffer and global area control | [`atoms/exterior-buffer.md`](../atoms/exterior-buffer.md), [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md) |
+| Discretization into monic polynomials | [`atoms/root-counting-approximation.md`](../atoms/root-counting-approximation.md), [`atoms/area-transfer.md`](../atoms/area-transfer.md), [`atoms/normalization-issue.md`](../atoms/normalization-issue.md), [`strategies/discretization-strategy.md`](../strategies/discretization-strategy.md), [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md) |
+| Putting the proof together | [`atoms/conditional-capacity-one-theorem.md`](../atoms/conditional-capacity-one-theorem.md), [`atoms/proposed-capacity-one-theorem.md`](../atoms/proposed-capacity-one-theorem.md), [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md) |
 | Normalization issue | [`atoms/normalization-issue.md`](../atoms/normalization-issue.md) |
 | Closed/unbounded case | [`atoms/closed-unbounded-sets.md`](../atoms/closed-unbounded-sets.md) |
-| Outer approximation, monodromy, and truncated minimax | corresponding pages in [`failed-approaches/`](../failed-approaches/) |
+| Outer approximation | [`failed-approaches/outer-approximation.md`](../failed-approaches/outer-approximation.md) |
+| Unavoidable singularity by monodromy | [`failed-approaches/monodromy-singularity.md`](../failed-approaches/monodromy-singularity.md) |
+| Truncated-kernel minimax | [`failed-approaches/truncated-kernel-minimax.md`](../failed-approaches/truncated-kernel-minimax.md) |
+| Reviewer checklist | [`atoms/reviewer-checklist.md`](../atoms/reviewer-checklist.md) |
 | Conclusion | [`atoms/conclusion.md`](../atoms/conclusion.md), [`index/current-status.md`](current-status.md) |
 
 ## `erdos_capacity_one_research_note.pdf`
@@ -35,13 +43,27 @@ The prompt's seven verification priorities, including the instruction to identif
 
 | Review-note material | Structured destination |
 | --- | --- |
+| Purpose and post-review framing | [`atoms/review-note-purpose.md`](../atoms/review-note-purpose.md), [`atoms/status-note.md`](../atoms/status-note.md) |
 | Common-core/hull counterexample | [`failed-approaches/common-core-hull-confusion.md`](../failed-approaches/common-core-hull-confusion.md), [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md) |
-| Positive-potential conditional reduction and zero-area-hull special case | [`atoms/potential-positivity-implies-mu-zero.md`](../atoms/potential-positivity-implies-mu-zero.md), [`atoms/special-case-zero-area-hull.md`](../atoms/special-case-zero-area-hull.md) |
-| Potential-positivity and obstruction-deletion targets | [`open-questions/potential-positivity-lemma.md`](../open-questions/potential-positivity-lemma.md), [`open-questions/obstruction-deletion-lemma.md`](../open-questions/obstruction-deletion-lemma.md) |
-| Green-level construction and missing regularization lemma | [`investigations/2026-07-10-green-level-balayage-attempt.md`](../investigations/2026-07-10-green-level-balayage-attempt.md), Green-level atoms, and [`open-questions/green-level-balayage-lemma.md`](../open-questions/green-level-balayage-lemma.md) |
+| Positive-potential conditional reduction | [`atoms/potential-positivity-implies-mu-zero.md`](../atoms/potential-positivity-implies-mu-zero.md) |
+| Zero-area-hull special case | [`atoms/special-case-zero-area-hull.md`](../atoms/special-case-zero-area-hull.md) |
+| Potential-positivity target | [`open-questions/potential-positivity-lemma.md`](../open-questions/potential-positivity-lemma.md) |
+| Obstruction-deletion target | [`open-questions/obstruction-deletion-lemma.md`](../open-questions/obstruction-deletion-lemma.md) |
+| Green-level construction | [`strategies/green-level-strategy.md`](../strategies/green-level-strategy.md), [`atoms/green-level-set-capacity.md`](../atoms/green-level-set-capacity.md), [`atoms/balayage-potential-identity.md`](../atoms/balayage-potential-identity.md), [`atoms/green-level-root-sweeping-estimate.md`](../atoms/green-level-root-sweeping-estimate.md), [`investigations/2026-07-10-green-level-balayage-attempt.md`](../investigations/2026-07-10-green-level-balayage-attempt.md) |
+| Missing Green-level regularization lemma | [`open-questions/green-level-regularization.md`](../open-questions/green-level-regularization.md), [`open-questions/green-level-balayage-lemma.md`](../open-questions/green-level-balayage-lemma.md) |
 | Counterexample mechanism | [`open-questions/counterexample-strategy.md`](../open-questions/counterexample-strategy.md) |
 | Recommended targets and bottom line | [`strategies/recommended-next-attack.md`](../strategies/recommended-next-attack.md), [`index/research-agenda.md`](research-agenda.md), [`atoms/review-note-bottom-line.md`](../atoms/review-note-bottom-line.md) |
 
 ## Completeness Boundary
 
-All source statements, proof sketches, abandoned routes, examples, reviewer instructions, and bibliography entries that can guide future work have a structured destination. The raw files remain as an immutable archive for exceptional provenance checks only.
+This table was re-audited on 2026-07-10 at theorem/claim level.  The raw
+note's two external-literature assertions now have theorem records:
+`strict-capacity-theorem.md` for `cap(K)>1` and
+`smooth-capacity-one-theorem.md` for the `C^2` capacity-one case.  The
+arbitrary compact capacity-one statement remains an open target, not an
+extracted theorem.
+
+All source statements, proof sketches, abandoned routes, examples, reviewer
+instructions, and bibliography entries that can guide future work have a
+structured destination. The raw files remain as an immutable archive for
+exceptional provenance checks only.

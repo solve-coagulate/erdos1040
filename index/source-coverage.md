@@ -7,7 +7,7 @@ This file maps the source sections to the derived library pages.
 - `Abstract` -> [`atoms/note-abstract.md`](../atoms/note-abstract.md)
 - `Status note and review instructions` -> [`atoms/status-note.md`](../atoms/status-note.md)
 - `Background and notation` -> [`atoms/background-and-notation.md`](../atoms/background-and-notation.md)
-- `Known context` -> [`atoms/known-context.md`](../atoms/known-context.md)
+- `Known context` -> [`atoms/known-context.md`](../atoms/known-context.md), [`atoms/strict-capacity-theorem.md`](../atoms/strict-capacity-theorem.md), [`atoms/smooth-capacity-one-theorem.md`](../atoms/smooth-capacity-one-theorem.md), [`investigations/2026-07-10-smooth-domain-literature-audit.md`](../investigations/2026-07-10-smooth-domain-literature-audit.md)
 - `The common-core theorem` -> [`atoms/common-core-theorem.md`](../atoms/common-core-theorem.md), [`failed-approaches/common-core-hull-confusion.md`](../failed-approaches/common-core-hull-confusion.md), [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md)
 - `Deleting representing measures by a thin corridor` -> [`atoms/small-area-deletion.md`](../atoms/small-area-deletion.md), [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md)
 - `Obstruction measures and balayage` -> [`atoms/obstruction-measure-definition.md`](../atoms/obstruction-measure-definition.md), [`atoms/obstruction-implies-representation.md`](../atoms/obstruction-implies-representation.md), [`atoms/corollary-no-obstructions.md`](../atoms/corollary-no-obstructions.md), [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md)

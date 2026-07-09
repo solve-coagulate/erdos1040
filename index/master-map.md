@@ -58,6 +58,8 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `atoms/green-level-set-capacity.md`
 - `atoms/balayage-potential-identity.md`
 - `atoms/green-level-root-sweeping-estimate.md`
+- `atoms/strict-capacity-theorem.md`
+- `atoms/smooth-capacity-one-theorem.md`
 
 ## Additional source-derived pages
 
@@ -111,6 +113,7 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `open-questions/obstruction-deletion-lemma.md`
 - `open-questions/green-level-balayage-lemma.md`
 - `open-questions/counterexample-strategy.md`
+- `open-questions/smooth-to-arbitrary-extension.md`
 
 ## Current status summary
 
@@ -120,6 +123,11 @@ The present source material contains two complementary narratives:
 2. A shorter review note that identifies the common-core/hull identification as broken and reframes the problem around potential-theoretic and Green-level lemmas.
 
 The working assumption for future development is that the common-core/hull step is not currently reliable and should be treated as a failed approach unless independently repaired.
+
+An external 2025 result proves the target for closures of bounded `C^2`
+domains of capacity one.  Its proof route is now represented in the working
+library, but its smoothness-dependent steps do not resolve the arbitrary
+compact case.
 
 ## Raw-material policy
 
