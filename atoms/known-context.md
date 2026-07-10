@@ -8,10 +8,15 @@ reference
 
 - Erdős Problem #1040 asks whether `mu(F)` is determined by transfinite diameter and whether `mu(F)=0` whenever transfinite diameter is at least one.
 - The source note cites a negative answer to the stronger claim that capacity alone determines `mu(F)`.
-- The source note states that the `cap(K)>1` compact case is known, while the arbitrary compact `cap(K)=1` case remains open in the literature.  The strict inequality theorem is recorded in [`atoms/strict-capacity-theorem.md`](strict-capacity-theorem.md).
+- Ghosh--Ramachandran (2026) prove the compact `cap(K)>1` case with an
+  exponential degree-wise upper bound and explicitly state that the general
+  `cap(K)=1` case remains open. The strict inequality theorem is recorded in
+  [`atoms/strict-capacity-theorem.md`](strict-capacity-theorem.md).
 - Krishnapur, Lundberg, and Ramachandran (2025) prove the capacity-one
   conclusion when `K` is the closure of a bounded open set with `C^2`-smooth
-  boundary.  This does not cover arbitrary compact sets.
+  boundary. This does not cover arbitrary compact sets, notwithstanding an
+  overbroad sentence in that paper's arXiv abstract; see
+  [`atoms/literature-status-capacity-one.md`](literature-status-capacity-one.md).
 
 ## Source
 
@@ -22,3 +27,6 @@ reference
 This page records the background framing of the problem.  The smooth-case
 result is isolated with its hypotheses and proof route in
 [`atoms/smooth-capacity-one-theorem.md`](smooth-capacity-one-theorem.md).
+The arbitrary compact theorem is now independently proved in this library by
+[`atoms/external-circle-capacity-one-theorem.md`](external-circle-capacity-one-theorem.md);
+the literature-status record concerns only what the cited papers establish.

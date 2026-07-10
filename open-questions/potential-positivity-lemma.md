@@ -2,7 +2,7 @@
 
 ## Status
 
-open
+superseded
 
 ## Question
 
@@ -14,4 +14,7 @@ For every epsilon > 0, does there exist a finite positive measure nu supported o
 
 ## Notes
 
-This is the direct positive-potential target extracted from the review note. It is the cleaned-up form of the surviving route.
+This direct target is now proved by exterior-circle balayage; see
+[`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
+The implication from this statement to `mu(K)=0` remains recorded in
+[`atoms/potential-positivity-implies-mu-zero.md`](../atoms/potential-positivity-implies-mu-zero.md).

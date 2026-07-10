@@ -18,4 +18,5 @@ The review note suggests three concrete targets:
 
 ## Notes
 
-This is the review note's explicit triage of the remaining work.
+This is the review note's explicit historical triage. Option 1 is now resolved
+by [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).

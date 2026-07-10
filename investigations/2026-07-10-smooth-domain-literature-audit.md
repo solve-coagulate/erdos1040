@@ -35,23 +35,31 @@ sets?
    theorem, while saying arbitrary capacity-one compacta remain open.
 2. The raw-retirement audit was checked.  It promoted this material only to
    broad background and bibliography records, not to a theorem atom.
-3. The cited 2026 preprint was checked directly.  Its abstract proves the
-   compact `cap(K)>1` result.
+3. The cited 2026 preprint was checked directly. It proves the compact
+   `cap(K)>1` theorem and explicitly says that the arbitrary capacity-one
+   case remains open.
 4. The cited 2025 preprint was checked directly.  Its Theorem 6 proves `mu(K)=0`
    when `K` is the closure of a bounded open set with `C^2` boundary and
    `cap(K)=1`.
-5. Its proof uses a zero-equilibrium-mean harmonic separator, a boundary
+5. Its Proposition 14 separately proves the conclusion, with a quantitative
+   rate, when `K` is a capacity-one monic polynomial lemniscate.
+6. The smooth proof uses a zero-equilibrium-mean harmonic separator, a boundary
    potential approximation lemma, positivity obtained by adding equilibrium
    measure, equal-weight discretization, and exterior convergence to the
    equilibrium potential.
-6. The proof explicitly depends on smooth-boundary density and collar-control
+7. The smooth proof explicitly depends on smooth-boundary density and collar-control
    properties and therefore does not establish the arbitrary-compact target.
+8. The proof constructs roots on the smooth outer boundary itself. Therefore
+   it also proves `mu(K)=0` for any compact whose filled hull is that smooth
+   closure, because `partial(bK) subset K`.
 
 ## Checks and Counterexamples
 
-- The source abstract can sound broader than its theorem statement.  Theorem
-  6 itself has the `C^2` hypothesis, and the paper subsequently says that it
-  proves the conclusion only for smooth enough capacity-one compacta.
+- The current arXiv abstract literally asserts a broad compact unit-capacity
+  conclusion. Theorem 6 itself has the `C^2` hypothesis, and the paper
+  subsequently says that it proves the conclusion only for smooth enough
+  capacity-one compacta. The theorem and proof, corroborated by the 2026
+  paper, control the extracted status rather than the abstract.
 - The raw note's statement that smooth-domain situations are covered is thus
   correct but insufficiently extracted for active use.
 
@@ -67,8 +75,12 @@ inputs.
 ## Promotion Decision
 
 - Atom created: [`atoms/smooth-capacity-one-theorem.md`](../atoms/smooth-capacity-one-theorem.md)
+- Atom created: [`atoms/smooth-filled-hull-theorem.md`](../atoms/smooth-filled-hull-theorem.md)
 - Atom created: [`atoms/strict-capacity-theorem.md`](../atoms/strict-capacity-theorem.md)
+- Atom created: [`atoms/polynomial-lemniscate-hull-theorem.md`](../atoms/polynomial-lemniscate-hull-theorem.md)
 - Open question created: [`open-questions/smooth-to-arbitrary-extension.md`](../open-questions/smooth-to-arbitrary-extension.md)
 - Exact blocker: no argument presently transfers the signed-potential
   approximation, positive domination, and small-collar estimates to an
   arbitrary capacity-one compact.
+- Follow-up status audit:
+  [`investigations/2026-07-10-current-literature-status-audit.md`](2026-07-10-current-literature-status-audit.md).

@@ -9,41 +9,50 @@ This page selects the next research target. It is a work-ordering device, not ev
 3. Work on one precise proposition or counterexample at a time.
 4. At the end, promote the durable result or record the exact blocker under the promotion rules in [`investigations/README.md`](../investigations/README.md).
 
-## Priority 1: Green-Level Route
+## Completed Audit: Green-Level Route
 
-### Target
+### Result
 
-Fix the exact formulation of the Green-level balayage route: the level-set convention, the support of the pre-sweep measure, the sweep target, and the potential identity needed for the area estimate.
+The level boundary, root-compatible sweep target, and `nt` loss are now fixed.
+The strict-capacity theorem controls the unit threshold only and cannot alone
+produce the required large-threshold estimate.  The unit-disk family in the
+linked failure record makes this obstruction explicit.
 
 ### Read First
 
 - [`atoms/green-level-set-capacity.md`](../atoms/green-level-set-capacity.md)
 - [`atoms/balayage-potential-identity.md`](../atoms/balayage-potential-identity.md)
 - [`atoms/green-level-root-sweeping-estimate.md`](../atoms/green-level-root-sweeping-estimate.md)
+- [`failed-approaches/green-level-capacity-lift-alone.md`](../failed-approaches/green-level-capacity-lift-alone.md)
 - [`open-questions/green-level-balayage-lemma.md`](../open-questions/green-level-balayage-lemma.md)
 - [`strategies/green-level-strategy.md`](../strategies/green-level-strategy.md)
 
-### Completion Criterion
+### Remaining Green-Level Target
 
-Produce either a precise candidate Green-level regularization lemma with all support and normalization conventions fixed, or a specific reason the proposed sweep cannot provide the required area estimate.
+Any return to this route must prove the new large-threshold assertion in
+[`open-questions/green-level-balayage-lemma.md`](../open-questions/green-level-balayage-lemma.md),
+not merely reapply the strict-capacity theorem.
 
-## Priority 2: Direct Positive-Potential Reduction
+## Completed: Direct Positive-Potential Reduction
 
 ### Target
 
-Attack the positive-potential lemma directly, independently of the common-core route.
+The positive-potential lemma is proved by exterior-circle balayage.
 
 ### Read First
 
-- [`open-questions/potential-positivity-lemma.md`](../open-questions/potential-positivity-lemma.md)
+- [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md)
 - [`atoms/potential-positivity-implies-mu-zero.md`](../atoms/potential-positivity-implies-mu-zero.md)
+- [`atoms/equilibrium-density-separator-implies-mu-zero.md`](../atoms/equilibrium-density-separator-implies-mu-zero.md)
+- [`open-questions/boundary-single-layer-uniqueness.md`](../open-questions/boundary-single-layer-uniqueness.md)
 - [`strategies/recommended-next-attack.md`](../strategies/recommended-next-attack.md)
 
 ### Completion Criterion
 
-Either isolate a reusable sufficient condition for positive potential on almost all of `H`, or identify a concrete candidate obstruction that a future counterexample would need.
+Independently verify the separator and balayage normalizations in the completed
+proof.
 
-## Priority 3: Obstruction Alternative
+## Priority 2: Obstruction Alternative
 
 ### Target
 

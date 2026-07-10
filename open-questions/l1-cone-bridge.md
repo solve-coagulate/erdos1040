@@ -2,11 +2,14 @@
 
 ## Status
 
-open
+superseded
 
 ## Question
 
-Can the absence of an absolutely continuous obstruction measure be converted into the L1 closure statement 1 in closure(C + N) with the sign conventions used in the source note?
+The conditional bridge is proved in
+[`atoms/l1-cone-separation.md`](../atoms/l1-cone-separation.md). The remaining
+issue is not separation but producing a set with no absolutely continuous
+obstruction measure.
 
 ## Source
 
@@ -14,4 +17,6 @@ Can the absence of an absolutely continuous obstruction measure be converted int
 
 ## Notes
 
-The Hahn-Banach step, the sign conclusion g >= 0, and the quasi-everywhere potential inequality all need careful verification.
+The separating density is bounded and nonnegative, so its logarithmic
+potential is finite at every point of `K`; no quasi-everywhere regularization
+is needed for the bridge itself.

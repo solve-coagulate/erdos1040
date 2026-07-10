@@ -2,7 +2,7 @@
 
 ## Status
 
-needs-check
+proven
 
 ## Statement
 
@@ -10,7 +10,7 @@ Let `K` be compact with `cap(K)=1` and `H` its filled polynomial hull. Assume th
 
 `area({z in H : U^nu(z) <= 0}) < epsilon`.
 
-Assuming the exterior-buffer and root-counting approximation lemmas, this implies `mu(K)=0`.
+Then `mu(K)=0`.
 
 ## Source
 
@@ -22,7 +22,33 @@ Assuming the exterior-buffer and root-counting approximation lemmas, this implie
 - root-counting approximation
 - area transfer
 - normalization issue
+- polynomial lemniscate boundary has zero area
 
 ## Notes
 
-This is the surviving conditional reduction from the review note. It avoids the failed common-core/corridor route. The implication is useful only after the stated analytic dependencies are verified in the required generality.
+Fix `epsilon>0` and choose `nu` from the hypothesis. Because the sets
+`{U^nu<=1/m}` decrease almost everywhere to `{U^nu<=0}` as `m` tends to
+infinity, choose `m` so that `mU^nu` is at most `1` on only slightly more than
+the prescribed exceptional area in `H`. Add `B omega`, where `B` is supplied
+by the exterior-buffer proof with a positive margin greater than `1` outside
+an exterior exceptional set of arbitrarily small area. Since `U^omega=0`
+quasi-everywhere on `H`, the resulting positive measure
+`tau=mnu+Bomega` has
+
+`area({z in D(0,R):U^tau(z)<=1})`
+
+arbitrarily small for a sufficiently large disk `D(0,R)`.
+
+Apply root-counting approximation to `tau`. The normalized polynomial
+potentials converge to `U^tau` in `L^1(D(0,R))`, and the area-transfer lemma
+at threshold `1` gives an arbitrarily small unit sublevel set inside the disk.
+Choose `R` larger than the root bound plus one; outside it every such monic
+root polynomial has modulus greater than one. This proves `mu(K)=0`.
+
+The area-transfer step controls `{|P_n|<=1}`.  Since a nonconstant
+polynomial's level set `{|P_n|=1}` has area zero, this equals the area of the
+strict lemniscate used in the definition of `mu(K)`; see
+[`atoms/polynomial-level-boundary-zero-area.md`](polynomial-level-boundary-zero-area.md).
+
+The argument is formalization-ready once the four listed, now-proved analytic
+lemmas are imported.

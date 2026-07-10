@@ -15,22 +15,63 @@ The common-core/hull identification in the longer proof skeleton is not reliable
 - The literature-supported capacity-one theorem for closures of bounded `C^2`
   domains, whose proof identifies a different positive-potential construction.
 
-## What remains open
+## Main Result
 
-- A correct obstruction-to-representation lemma.
-- A valid `L^1` cone-separation bridge.
-- A rigorous discretization step from positive measures to root-counting measures.
-- Exterior control near irregular boundary points.
-- Extension of the smooth boundary-potential approximation and collar-control
-  mechanism to arbitrary compacta.
+The arbitrary compact capacity-one theorem is now proved by the
+external-circle balayage construction in
+[`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
+It bypasses both the broken common-core route and all boundary regularity
+assumptions: a positive exterior-circle measure is swept to the outer boundary
+and realizes a harmonic-polynomial separator on the filled hull.
+
+## Recently Validated
+
+- The root-counting approximation from a finite positive measure to monic
+  polynomials is now proved in local `L^1`, without any boundary regularity;
+  see [`atoms/root-counting-approximation.md`](../atoms/root-counting-approximation.md).
+- The exterior buffer is now proved without boundary regularity; see
+  [`atoms/exterior-buffer.md`](../atoms/exterior-buffer.md).
+- The conditional `L^1` cone bridge is now proved; see
+  [`atoms/l1-cone-separation.md`](../atoms/l1-cone-separation.md).
+- The obstruction-to-representation lemma is now proved by exterior potential
+  uniqueness; see
+  [`atoms/obstruction-implies-representation.md`](../atoms/obstruction-implies-representation.md).
+- The target is now proved whenever the filled hull has empty interior, even
+  if it has positive area; see
+  [`atoms/empty-interior-hull-theorem.md`](../atoms/empty-interior-hull-theorem.md).
+- Polynomial lemniscate hulls are another literature-supported class; see
+  [`atoms/polynomial-lemniscate-hull-theorem.md`](../atoms/polynomial-lemniscate-hull-theorem.md).
+- The smooth result applies whenever the *filled hull* is a `C^2` closure,
+  because its roots are on the outer boundary already contained in `K`; see
+  [`atoms/smooth-filled-hull-theorem.md`](../atoms/smooth-filled-hull-theorem.md).
+- Sweeping the equilibrium measure of an outer Green collar is not itself a
+  positive-potential construction; see
+  [`failed-approaches/equilibrium-collar-sweep.md`](../failed-approaches/equilibrium-collar-sweep.md).
+- A universal electrostatic-skeleton reduction is unavailable; see
+  [`failed-approaches/electrostatic-skeleton-reduction.md`](../failed-approaches/electrostatic-skeleton-reduction.md).
+- The Green-level collar, harmonic-measure sweep, and exact `nt` loss are now
+  fixed without silently placing roots in the filled interior; see
+  [`investigations/2026-07-10-green-level-threshold-audit.md`](../investigations/2026-07-10-green-level-threshold-audit.md).
+- The strict-capacity theorem on an outer level controls the wrong threshold:
+  an explicit unit-disk family has unit lemniscate area tending to zero but
+  retains a nonpositive swept-potential set of area tending to `pi/2`; see
+  [`failed-approaches/green-level-capacity-lift-alone.md`](../failed-approaches/green-level-capacity-lift-alone.md).
+- Pendyala (2026) now gives the sharp `1/log n` disk/circle rate. Its
+  boundary-density/Faber construction identifies a bounded signed density
+  relative to equilibrium measure as the transferable target; see
+  [`atoms/disk-circle-sharp-rate-theorem.md`](../atoms/disk-circle-sharp-rate-theorem.md)
+  and
+  [`atoms/equilibrium-density-separator-implies-mu-zero.md`](../atoms/equilibrium-density-separator-implies-mu-zero.md).
 
 ## Immediate next step
 
-Start from the smooth proof record in
-[`atoms/smooth-capacity-one-theorem.md`](../atoms/smooth-capacity-one-theorem.md)
-and attack the exact extension problem in
-[`open-questions/smooth-to-arbitrary-extension.md`](../open-questions/smooth-to-arbitrary-extension.md).
+Independently audit the two standard ingredients used by the new proof: the
+Nazarov--Polterovich--Sodin entire-function separator and the measure-level
+logarithmic balayage identity. The complete dependency chain is in
+[`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
 
 ## Review scope
 
-The Green-level atoms are prima facie records of a promising prior-agent route. They preserve the proposed statements and dependencies, but are not mathematical endorsements; their `needs-check` status remains in force until a dedicated review validates them.
+The Green-level route remains a useful historical comparison but is not needed
+for the theorem. The only remaining work is independent verification of the
+new external-circle proof's standard separator and balayage inputs.

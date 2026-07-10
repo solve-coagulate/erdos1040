@@ -2,11 +2,19 @@
 
 ## Status
 
-needs-check
+proven
 
 ## Statement
 
-If K is compact with cap(K) = 1, H = bK, omega is the equilibrium measure, and lambda is a probability measure supported on H with U^lambda <= 0 quasi-everywhere on K, then lambda represents the equilibrium moment functional on P(H).
+Let `K` be compact with `cap(K)=1`, let `H=bK`, and let `omega` be the
+equilibrium measure. If `lambda` is a probability measure supported on `H`
+and
+
+`U^lambda<=0` quasi-everywhere on `K`,
+
+then `lambda` represents the equilibrium moment functional on `P(H)`:
+
+`integral_H f d lambda=integral_K f d omega` for every `f in P(H)`.
 
 ## Source
 
@@ -14,10 +22,28 @@ If K is compact with cap(K) = 1, H = bK, omega is the equilibrium measure, and l
 
 ## Dependencies
 
-- Fubini for logarithmic potentials
-- balayage or harmonic measure arguments
-- boundary regularity or polar-set handling
+- quasi-everywhere boundary maximum principle for bounded-above harmonic
+  functions
+- equilibrium potential equals the exterior Green function when `cap(K)=1`
+- Laurent expansion of exterior logarithmic potentials
 
 ## Notes
 
-This is one of the main analytic gaps. The source note suggests restricting to absolutely continuous lambda or sweeping polar mass away first.
+Let `Omega=C\H` and set `h=U^lambda-U^omega` on `Omega`. The two measures
+have equal mass, so `h` is harmonic on `Omega`, extends harmonically across
+infinity with `h(infinity)=0`, and is bounded above. Outside a polar subset of
+`partial Omega`, one has `U^lambda<=0` by hypothesis and
+`U^omega=0`; at every such regular boundary point,
+`limsup_(z->xi,z in Omega) h(z)<=0`. The quasi-everywhere boundary maximum
+principle gives `h<=0` on `Omega`. Since infinity is an interior point of the
+sphere-domain `Omega union {infinity}` and `h` attains its maximum `0` there,
+the strong maximum principle gives `h=0` on `Omega`.
+
+Differentiating the equality of exterior potentials gives equality of the
+exterior Cauchy transforms. Their Laurent expansions at infinity give
+`integral z^n d lambda=integral z^n d omega` for every `n>=0`, and uniform
+approximation then yields the result for every member of `P(H)`.
+
+This argument handles arbitrary probability measures; absolute continuity is
+not needed. Full reasoning is recorded in
+[`investigations/2026-07-10-discretization-and-collar-tests.md`](../investigations/2026-07-10-discretization-and-collar-tests.md).

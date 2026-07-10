@@ -15,7 +15,7 @@ This is the canonical version of the long research note. Its compiled counterpar
 | Abstract | [`atoms/note-abstract.md`](../atoms/note-abstract.md) |
 | Status and review instructions | [`atoms/status-note.md`](../atoms/status-note.md), [`atoms/reviewer-checklist.md`](../atoms/reviewer-checklist.md) |
 | Background and notation | [`atoms/background-and-notation.md`](../atoms/background-and-notation.md) |
-| Known context and cited works | [`atoms/known-context.md`](../atoms/known-context.md), [`atoms/strict-capacity-theorem.md`](../atoms/strict-capacity-theorem.md), [`atoms/smooth-capacity-one-theorem.md`](../atoms/smooth-capacity-one-theorem.md), [`index/bibliography.md`](bibliography.md), [`investigations/2026-07-10-smooth-domain-literature-audit.md`](../investigations/2026-07-10-smooth-domain-literature-audit.md) |
+| Known context and cited works | [`atoms/known-context.md`](../atoms/known-context.md), [`atoms/strict-capacity-theorem.md`](../atoms/strict-capacity-theorem.md), [`atoms/smooth-capacity-one-theorem.md`](../atoms/smooth-capacity-one-theorem.md), [`atoms/smooth-filled-hull-theorem.md`](../atoms/smooth-filled-hull-theorem.md), [`atoms/disk-circle-sharp-rate-theorem.md`](../atoms/disk-circle-sharp-rate-theorem.md), [`atoms/literature-status-capacity-one.md`](../atoms/literature-status-capacity-one.md), [`index/bibliography.md`](bibliography.md), [`investigations/2026-07-10-smooth-domain-literature-audit.md`](../investigations/2026-07-10-smooth-domain-literature-audit.md) |
 | The common-core theorem | [`atoms/common-core-theorem.md`](../atoms/common-core-theorem.md), [`failed-approaches/common-core-hull-confusion.md`](../failed-approaches/common-core-hull-confusion.md), [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md) |
 | Deleting representing measures by a thin corridor | [`atoms/small-area-deletion.md`](../atoms/small-area-deletion.md), [`failed-approaches/common-core-hull-confusion.md`](../failed-approaches/common-core-hull-confusion.md), [`investigations/2026-07-10-common-core-corridor-attempt.md`](../investigations/2026-07-10-common-core-corridor-attempt.md) |
 | Obstruction measures and balayage | [`atoms/obstruction-measure-definition.md`](../atoms/obstruction-measure-definition.md), [`atoms/obstruction-implies-representation.md`](../atoms/obstruction-implies-representation.md), [`atoms/corollary-no-obstructions.md`](../atoms/corollary-no-obstructions.md), [`investigations/2026-07-10-long-note-analytic-assembly.md`](../investigations/2026-07-10-long-note-analytic-assembly.md) |
@@ -59,9 +59,13 @@ The prompt's seven verification priorities, including the instruction to identif
 This table was re-audited on 2026-07-10 at theorem/claim level.  The raw
 note's two external-literature assertions now have theorem records:
 `strict-capacity-theorem.md` for `cap(K)>1` and
-`smooth-capacity-one-theorem.md` for the `C^2` capacity-one case.  The
-arbitrary compact capacity-one statement remains an open target, not an
-extracted theorem.
+`smooth-capacity-one-theorem.md` / `smooth-filled-hull-theorem.md` for the
+`C^2` capacity-one case and its root-compatible hull corollary. The current
+sharp disk/circle result and the abstract/body scope discrepancy are likewise
+recorded in the linked literature atoms. The arbitrary compact capacity-one
+statement is now independently proved by
+[`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md),
+not attributed to the raw source material.
 
 All source statements, proof sketches, abandoned routes, examples, reviewer
 instructions, and bibliography entries that can guide future work have a

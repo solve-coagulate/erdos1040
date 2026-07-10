@@ -2,11 +2,17 @@
 
 ## Status
 
-open
+proven
 
 ## Content
 
-The source note notes that the discretization lemma is stated in normalized form with scaling factors `M_N`, while the final polynomial uses the unnormalized potential `log|P_N|`. The note claims this causes no difficulty because positivity of the normalized potential transfers to the polynomial after scaling.
+If `M_N>0` and `(1/M_N)log|P_N|` converges in `L^1` to a potential `U^tau`,
+then the normalization does not alter the unit sublevel set:
+
+`{log|P_N|<=0}={(1/M_N)log|P_N|<=0}`.
+
+Thus the proven area-transfer lemma applies directly to the normalized
+potentials and yields the required estimate for the monic polynomials.
 
 ## Source
 
@@ -14,4 +20,6 @@ The source note notes that the discretization lemma is stated in normalized form
 
 ## Notes
 
-This is a bookkeeping issue rather than a separate theorem, but it is important for final assembly.
+The only required facts are `M_N>0` and the local `L^1` convergence in
+[`atoms/root-counting-approximation.md`](root-counting-approximation.md).
+No pointwise convergence or additional scaling argument is needed.

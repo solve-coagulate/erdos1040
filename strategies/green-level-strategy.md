@@ -8,10 +8,15 @@ tentative
 
 Try to replace the broken common-core route with a Green-function or balayage-based construction:
 
-1. Form outer Green level sets `H_t={g<=t}`, whose capacity is expected to be `e^t>1`.
-2. Obtain useful root measures or polynomials on `H_t` from the capacity-greater-than-one theory.
-3. Sweep those root measures back to `K`, controlling the potential loss by the level `t`.
-4. Prove that the swept measure is positive on all but arbitrarily small area of `H`.
+1. Form the outer level boundary `L_t=partial(H union {g<=t})`, whose filled
+   hull has capacity `e^t>1`.
+2. Choose roots on `L_t`; harmonic-measure sweeping lands on `partial H`,
+   while the polar exceptional boundary portion is already in `K` and is left
+   fixed.
+3. Sweep the roots to `K`; this loses exactly `nt` in the logarithmic
+   potential of a degree-`n` polynomial.
+4. Prove the resulting large-threshold estimate
+   `area({z in H:|P(z)|<=e^(nt)})` is arbitrarily small.
 5. Apply the positive-potential conditional reduction and discretize onto roots in `K`.
 
 ## Why it is attractive
@@ -22,8 +27,9 @@ Try to replace the broken common-core route with a Green-function or balayage-ba
 
 ## Current blockers
 
-- The precise regularization lemma is not proved.
-- The sweeping step must preserve the right sign, support, normalization, and area estimates.
+- The required large-threshold regularization lemma is not proved.
+- The strict-capacity theorem controls only the unit threshold; the disk shows
+  this is insufficient after sweeping.
 - The final discretization must remain compatible with monic root counting.
 
 ## Dependencies
@@ -33,3 +39,9 @@ Try to replace the broken common-core route with a Green-function or balayage-ba
 - `atoms/green-level-root-sweeping-estimate.md`
 - `open-questions/green-level-balayage-lemma.md`
 - `atoms/potential-positivity-implies-mu-zero.md`
+
+## Validated Conventions
+
+The level boundary/sweep identity is now proved in the listed atoms.  The
+direct capacity-lift shortcut is explicitly ruled out in
+[`failed-approaches/green-level-capacity-lift-alone.md`](../failed-approaches/green-level-capacity-lift-alone.md).

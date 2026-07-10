@@ -55,23 +55,47 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `atoms/strategy-dependency-note.md`
 - `atoms/proposed-capacity-one-theorem.md`
 - `atoms/potential-positivity-implies-mu-zero.md`
+- `atoms/universal-harmonic-polynomial-separator.md`
+- `atoms/exterior-circle-harmonic-realization.md`
+- `atoms/whole-measure-exterior-balayage.md`
+- `atoms/external-circle-capacity-one-theorem.md`
+- `atoms/equilibrium-density-separator-implies-mu-zero.md`
+- `atoms/boundary-balayage-approximation.md`
+- `atoms/equilibrium-density-approximation.md`
+- `atoms/finite-energy-boundary-single-layer-uniqueness.md`
+- `atoms/zero-area-full-support-hull-theorem.md`
+- `atoms/obstruction-deletion-implies-mu-zero.md`
+- `atoms/outer-boundary-root-reduction.md`
 - `atoms/green-level-set-capacity.md`
 - `atoms/balayage-potential-identity.md`
 - `atoms/green-level-root-sweeping-estimate.md`
 - `atoms/strict-capacity-theorem.md`
 - `atoms/smooth-capacity-one-theorem.md`
+- `atoms/smooth-filled-hull-theorem.md`
+- `atoms/disk-circle-sharp-rate-theorem.md`
+
+## Formalization planning
+
+- [`index/lean-formalization-map.md`](lean-formalization-map.md) maps the
+  candidate proof into exact Lean theorem interfaces and modules.
+- [`index/human-proof-audit.md`](human-proof-audit.md) checks the detailed
+  proof against the human-readable/formalization-oriented standard.
 
 ## Additional source-derived pages
 
 - `atoms/background-and-notation.md`
 - `atoms/note-abstract.md`
 - `atoms/known-context.md`
+- `atoms/literature-status-capacity-one.md`
 - `atoms/status-note.md`
 - `atoms/reviewer-checklist.md`
 - `atoms/review-note-purpose.md`
 - `atoms/normalization-issue.md`
+- `atoms/polynomial-level-boundary-zero-area.md`
 - `atoms/conditional-capacity-one-theorem.md`
 - `atoms/special-case-zero-area-hull.md`
+- `atoms/empty-interior-hull-theorem.md`
+- `atoms/polynomial-lemniscate-hull-theorem.md`
 - `atoms/conclusion.md`
 - `atoms/review-note-bottom-line.md`
 
@@ -95,25 +119,24 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `failed-approaches/common-core-hull-confusion.md`
 - `failed-approaches/monodromy-singularity.md`
 - `failed-approaches/truncated-kernel-minimax.md`
+- `failed-approaches/equilibrium-collar-sweep.md`
+- `failed-approaches/electrostatic-skeleton-reduction.md`
 - `failed-approaches/outer-approximation.md`
+- `failed-approaches/green-level-capacity-lift-alone.md`
 
-## Recommended open questions
+## Historical open questions
 
-- exact form of the obstruction-to-representation lemma
-- validity of the `L^1` cone-separation bridge
-- discretization from positive measures to root-counting measures
-- exterior buffer control near irregular boundary points
+The source-derived questions remain as records, but the main positive-potential
+question is resolved by the external-circle proof.
 
-## Current open-question pages
+## Open-question records
 
-- `open-questions/obstruction-lemma.md`
-- `open-questions/l1-cone-bridge.md`
 - `open-questions/green-level-regularization.md`
-- `open-questions/potential-positivity-lemma.md`
-- `open-questions/obstruction-deletion-lemma.md`
 - `open-questions/green-level-balayage-lemma.md`
 - `open-questions/counterexample-strategy.md`
-- `open-questions/smooth-to-arbitrary-extension.md`
+
+The omitted source-derived question records have been superseded as routes to
+the main theorem; they are retained for provenance.
 
 ## Current status summary
 
@@ -125,9 +148,19 @@ The present source material contains two complementary narratives:
 The working assumption for future development is that the common-core/hull step is not currently reliable and should be treated as a failed approach unless independently repaired.
 
 An external 2025 result proves the target for closures of bounded `C^2`
-domains of capacity one.  Its proof route is now represented in the working
-library, but its smoothness-dependent steps do not resolve the arbitrary
-compact case.
+domains of capacity one. The present library now contains an independent
+external-circle balayage proof for every compact capacity-one set; see
+[`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
+
+The paper's arXiv abstract uses broader wording than its formal theorem. The
+scope discrepancy and the independent 2026 confirmation that the arbitrary
+critical case remains open are recorded in
+[`atoms/literature-status-capacity-one.md`](../atoms/literature-status-capacity-one.md).
+
+The Green-level route now has fixed, root-compatible conventions.  Its direct
+reduction from the strict-capacity theorem fails because sweeping changes the
+needed unit threshold to `e^(nt)`; the disk calculation is recorded in
+[`failed-approaches/green-level-capacity-lift-alone.md`](../failed-approaches/green-level-capacity-lift-alone.md).
 
 ## Raw-material policy
 

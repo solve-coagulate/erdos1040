@@ -2,15 +2,19 @@
 
 ## Status
 
-needs-check
+proven
 
 ## Statement
 
-Let `H` be a filled compact set with `cap(H)=1`, and let `g` be the Green function of the unbounded component of `C \ H` with pole at infinity, using the source note's logarithmic normalization. For `t > 0`, set
+Let `H` be a filled compact set with `cap(H)=1`, let `Omega=C\H`, and let
+`g` be the Green function of `Omega` with pole at infinity, normalized by
+`g(z)-log|z| -> 0` at infinity.  For `t>0`, set
 
-`H_t = {z : g(z) <= t}`.
+`H_t=H union {z in Omega:g(z)<=t}` and `L_t=partial H_t`.
 
-The review route uses the identity `cap(H_t)=e^t`, so every positive level set has capacity greater than one.
+Then `H_t` is filled, the filled hull of `L_t` is `H_t`, and
+
+`cap(H_t)=cap(L_t)=e^t`.
 
 ## Source
 
@@ -19,8 +23,20 @@ The review route uses the identity `cap(H_t)=e^t`, so every positive level set h
 ## Dependencies
 
 - Green functions with pole at infinity
+- maximum principle
 - logarithmic-capacity normalization
 
 ## Notes
 
-This is the entry point for importing the known capacity-greater-than-one result. Verify the precise definition of `H_t`, including regularity and filling conventions, before using the identity.
+The complement of `H_t` is `{g>t}`.  It has no bounded component: on such a
+component, `g` would have boundary value `t` quasi-everywhere, contrary to
+the maximum principle; the irregular boundary set is polar.  Thus `H_t` is
+filled.  Its Green function is `g-t`, whose asymptotic expansion is
+`log|z|-t+o(1)`, proving `cap(H_t)=e^t`.  Its boundary has `H_t` as filled
+hull, so it has the same capacity.
+
+Outside the polar irregular-boundary set, `L_t` lies in `Omega` and equals
+`{g=t}`.  Points in the remaining part of `L_t` lie in `partial H subset K`.
+The root-compatible set is therefore `L_t`, not the full filled set `H_t`:
+points of `H_t\K` cannot simply be treated as roots in `K` after a sweep. See
+[`investigations/2026-07-10-green-level-threshold-audit.md`](../investigations/2026-07-10-green-level-threshold-audit.md).

@@ -6,7 +6,12 @@ proven
 
 ## Statement
 
-If vN -> v in L1(D) on a finite-area domain D and area({v <= t}) < eta for some t > 0, then area({vN <= 0}) is bounded by eta plus an L1 error term, via the inclusion {vN <= 0} subset {v <= t} union {|vN - v| > t}.
+If `v_N -> v` in `L^1(D)` on a finite-area domain `D` and
+`area({v<=t})<eta` for some `t>0`, then
+
+`area({v_N<=0})<=eta+(1/t)||v_N-v||_(L^1(D))`
+
+for all sufficiently large `N`.
 
 ## Source
 
@@ -19,4 +24,9 @@ If vN -> v in L1(D) on a finite-area domain D and area({v <= t}) < eta for some 
 
 ## Notes
 
-This is the cleanest of the analytic lemmas. It is a standard sublevel-set stability estimate.
+Indeed,
+
+`{v_N<=0} subset {v<=t} union {|v_N-v|>=t}`.
+
+Apply Chebyshev's inequality to the second set.  This is the cleanest of the
+analytic lemmas and has no pointwise-convergence requirement.

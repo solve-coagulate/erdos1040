@@ -2,11 +2,14 @@
 
 ## Status
 
-open
+superseded
 
 ## Question
 
-What is the correct proof, or the minimal extra hypothesis, for the statement that a probability measure lambda on H with U^lambda <= 0 quasi-everywhere on K must represent the equilibrium moment functional?
+The stated implication is proved in
+[`atoms/obstruction-implies-representation.md`](../atoms/obstruction-implies-representation.md)
+by the quasi-everywhere boundary maximum principle and exterior moment
+comparison.
 
 ## Source
 
@@ -15,4 +18,5 @@ What is the correct proof, or the minimal extra hypothesis, for the statement th
 
 ## Notes
 
-The source note suggests an absolutely continuous version may suffice, but this still needs a fully rigorous potential-theoretic argument.
+No absolute-continuity restriction is needed. The remaining obstruction issue
+is to obtain a small-area deletion set with no such measures.

@@ -2,7 +2,7 @@
 
 ## Status
 
-open
+proven
 
 ## Statement
 
@@ -15,12 +15,13 @@ The source note proposes that for every compact K in C with cap(K) = 1, one has 
 
 ## Dependencies
 
-- obstruction implies representation
-- L1 cone separation
-- exterior buffer
-- root-counting approximation
-- area transfer
+- [`atoms/external-circle-capacity-one-theorem.md`](external-circle-capacity-one-theorem.md)
 
 ## Notes
 
-The current proof skeleton does not close because the common-core/hull step is broken in the review note.
+The original common-core proof skeleton does not close because its hull step is
+broken. The theorem is instead proved by the external-circle balayage
+construction in the listed dependency: a harmonic-polynomial separator is
+encoded by a positive density on a large exterior circle, then swept to
+`partial(bK) subset K`. Its potential is positive outside arbitrarily small
+area, and the already-proved measure-to-roots assembly finishes the argument.

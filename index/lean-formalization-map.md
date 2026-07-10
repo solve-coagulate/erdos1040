@@ -1,0 +1,95 @@
+# Lean Formalization Map: Capacity-One Theorem
+
+## Purpose
+
+This is a proof-engineering contract for the detailed human proof in
+[`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
+It does not claim that a Lean development already exists: this repository has
+no `lakefile` or `.lean` sources.  Its purpose is to specify the exact
+interfaces a Lean project must provide before the theorem can compile.
+
+## Target Theorem
+
+For compact `K : Set ℂ`, if `logCapacity K = 1`, then the infimum of the
+Lebesgue areas of strict unit lemniscates of monic polynomials whose roots lie
+in `K` is zero.
+
+## Imported Theorem Interfaces
+
+Each interface below must be formalized or imported with precisely these
+hypotheses and conclusions.
+
+| ID | Interface | Human source |
+| --- | --- | --- |
+| PT1 | Equilibrium measure of a nonpolar compact exists; at capacity one its logarithmic potential is zero q.e. on the compact and equals the exterior Green function. | Saff, arXiv:1010.3760, Theorem 1.12 and following Green-function discussion. |
+| PT2 | For a filled compact `H` and finite positive `lambda` with compact support in `C\H`, exterior Green balayage is a finite positive measure on `∂H` and satisfies `U^bal(lambda)=U^lambda-∫g d lambda` q.e. on `H`. | Saff--Totik, Theorem II.4.4, p. 115. |
+| PT3 | A polar subset of `ℂ` has two-dimensional Lebesgue measure zero. | Ransford, §3.5. |
+| ENT | There is an entire `E`, real on `ℝ`, bounded on `{Re z>0, |Im z|≥π/2}`, and with `E(x)->∞` as `x->∞`. | Krishnapur--Lundberg--Ramachandran, arXiv:2503.18270, statement preceding (7). |
+
+The formal proof should depend only on these interfaces, not on informal
+phrases such as “standard balayage.”
+
+## New Lean Modules
+
+### `EHP/LogPotential`
+
+- finite positive Borel measures on `ℂ`;
+- `logPotential : Measure ℂ -> ℂ -> EReal` with the convention
+  `∫ log |z-w| dμ(w)`;
+- local integrability of the logarithmic kernel;
+- continuity of `a ↦ log|.-a|` into `L¹(D_R)` for compactly constrained `a`.
+
+### `EHP/CapacityGreen`
+
+- logarithmic capacity and filled polynomial hull;
+- equilibrium measure and Green function at infinity;
+- polar sets and q.e. predicates;
+- the PT1 interface.
+
+### `EHP/GreenBalayage`
+
+- harmonic measure for an exterior Green domain;
+- whole-measure, not pointwise, Green balayage;
+- the PT2 potential identity with one polar exceptional set;
+- support and positivity of the swept measure.
+
+### `EHP/EntireSeparator`
+
+- the ENT interface;
+- circle averaging of an entire power series with real coefficients;
+- strip-area estimate and uniform Taylor approximation;
+- conclusion: `universal_harmonic_polynomial_separator`.
+
+### `EHP/RootApproximation`
+
+- rational approximation of finitely many probability weights;
+- empirical root measures and local `L¹` convergence of their potentials;
+- Chebyshev area transfer;
+- zero area of a nonconstant polynomial's real-algebraic level boundary.
+
+### `EHP/CapacityOne`
+
+The final file imports the preceding modules and follows the four numbered
+sections of the detailed human proof verbatim: separator, exterior-circle
+realization, positivity-to-roots conversion, and the infimum conclusion.
+
+## Formalization Order
+
+1. Develop `LogPotential` and prove root approximation, area transfer, and
+   polynomial level-boundary zero area.  These are conventional measure and
+   analysis proofs.
+2. Formalize PT1 and the exterior-buffer consequence.
+3. Formalize PT2 by regular exhaustion; this is the most important
+   potential-theory module because it supplies the fixed polar exceptional
+   set.
+4. Add ENT as a proved analytic theorem or as a separately audited imported
+   theorem, then formalize the separator calculation.
+5. Assemble `CapacityOne` without any additional classical-analysis imports.
+
+## Completion Criterion
+
+The human proof should not be called Lean-ready merely because its high-level
+idea is clear.  It meets this map only when every use of PT1--PT3 and ENT has
+a matching theorem declaration, every q.e. set is represented by an explicit
+polar exceptional set, and every potential integral has stated measurability
+and finiteness conditions.
