@@ -30,6 +30,7 @@ flowchart TD
   EDS[atoms/equilibrium-density-separator-implies-mu-zero.md]
   UHS[atoms/universal-harmonic-polynomial-separator.md]
   ECR[atoms/exterior-circle-harmonic-realization.md]
+  FCR[atoms/finite-exterior-circle-realization.md]
   WMB[atoms/whole-measure-exterior-balayage.md]
   ECT[atoms/external-circle-capacity-one-theorem.md]
   BBA[atoms/boundary-balayage-approximation.md]
@@ -110,6 +111,7 @@ flowchart TD
   PPM --> PT
   EDS --> PPM
   UHS --> ECT
+  FCR --> ECT
   WMB --> ECR
   ECR --> ECT
   PPM --> ECT

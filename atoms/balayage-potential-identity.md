@@ -18,7 +18,10 @@ thus `beta_a` is supported on `K`.
 
 ## Source
 
-- Source: review note PDF, Green-level route (see `index/source-bibliography.md`)
+- I. E. Pritsker, *Small polynomials with integer coefficients*,
+  arXiv:math/0101166, equation (5.11), which cites Saff--Totik, Theorem
+  II.4.4.  Pritsker writes potentials using `log(1/|z-a|)`; reversing that
+  sign gives the displayed formula.
 
 ## Dependencies
 

@@ -103,8 +103,10 @@ tentative argument
 
 The previously unverified steps now have exact formulations and proofs by
 standard potential-theory inputs.  In particular, the fixed-polar-set issue
-is resolved by the whole-measure Green potential, and the separator's exact
-bounded-strip hypothesis was checked in the cited source.  The resulting
+is now avoided altogether in the final proof: discretize the strictly positive
+exterior-circle density before sweeping, so that only a finite union of
+one-pole polar exceptional sets occurs.  The separator's exact bounded-strip
+hypothesis was checked in the cited source.  The resulting
 argument is expanded as a human-readable theorem proof in
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
 It proves the arbitrary compact capacity-one theorem provided the standard
@@ -113,6 +115,7 @@ Green-balayage theorem is accepted in its stated generality.
 ## Promotion Decision
 
 - Atom created: [`atoms/whole-measure-exterior-balayage.md`](../atoms/whole-measure-exterior-balayage.md).
+- Atom created: [`atoms/finite-exterior-circle-realization.md`](../atoms/finite-exterior-circle-realization.md), which is the preferred final route.
 - Atom updated: [`atoms/exterior-circle-harmonic-realization.md`](../atoms/exterior-circle-harmonic-realization.md).
 - Theorem proof expanded:
   [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).

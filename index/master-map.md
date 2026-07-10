@@ -57,6 +57,7 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `atoms/potential-positivity-implies-mu-zero.md`
 - `atoms/universal-harmonic-polynomial-separator.md`
 - `atoms/exterior-circle-harmonic-realization.md`
+- `atoms/finite-exterior-circle-realization.md`
 - `atoms/whole-measure-exterior-balayage.md`
 - `atoms/external-circle-capacity-one-theorem.md`
 - `atoms/equilibrium-density-separator-implies-mu-zero.md`

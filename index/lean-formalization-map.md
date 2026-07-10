@@ -22,7 +22,7 @@ hypotheses and conclusions.
 | ID | Interface | Human source |
 | --- | --- | --- |
 | PT1 | Equilibrium measure of a nonpolar compact exists; at capacity one its logarithmic potential is zero q.e. on the compact and equals the exterior Green function. | Saff, arXiv:1010.3760, Theorem 1.12 and following Green-function discussion. |
-| PT2 | For a filled compact `H` and finite positive `lambda` with compact support in `C\H`, exterior Green balayage is a finite positive measure on `∂H` and satisfies `U^bal(lambda)=U^lambda-∫g d lambda` q.e. on `H`. | Saff--Totik, Theorem II.4.4, p. 115. |
+| PT2 | For a filled compact `H` and one point `a in C\H`, exterior harmonic measure is a positive probability measure on `∂H` and satisfies `U^omega_a=log|.-a|-g(a)` q.e. on `H`. | Saff--Totik, Theorem II.4.4, p. 115; Pritsker, arXiv:math/0101166, (5.11). |
 | PT3 | A polar subset of `ℂ` has two-dimensional Lebesgue measure zero. | Ransford, §3.5. |
 | ENT | There is an entire `E`, real on `ℝ`, bounded on `{Re z>0, |Im z|≥π/2}`, and with `E(x)->∞` as `x->∞`. | Krishnapur--Lundberg--Ramachandran, arXiv:2503.18270, statement preceding (7). |
 
@@ -49,8 +49,8 @@ phrases such as “standard balayage.”
 ### `EHP/GreenBalayage`
 
 - harmonic measure for an exterior Green domain;
-- whole-measure, not pointwise, Green balayage;
-- the PT2 potential identity with one polar exceptional set;
+- one-pole Green balayage and its q.e. potential identity;
+- finite positive superpositions and finite unions of polar exceptional sets;
 - support and positivity of the swept measure.
 
 ### `EHP/EntireSeparator`
@@ -79,9 +79,9 @@ realization, positivity-to-roots conversion, and the infimum conclusion.
    polynomial level-boundary zero area.  These are conventional measure and
    analysis proofs.
 2. Formalize PT1 and the exterior-buffer consequence.
-3. Formalize PT2 by regular exhaustion; this is the most important
-   potential-theory module because it supplies the fixed polar exceptional
-   set.
+3. Formalize PT2 by regular exhaustion.  The final proof needs only a finite
+   superposition of poles, so the exceptional set is a finite union of polar
+   sets; no measure-level q.e. interchange is required.
 4. Add ENT as a proved analytic theorem or as a separately audited imported
    theorem, then formalize the separator calculation.
 5. Assemble `CapacityOne` without any additional classical-analysis imports.

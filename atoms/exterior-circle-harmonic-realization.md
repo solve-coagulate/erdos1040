@@ -26,6 +26,7 @@ measure `beta` supported on `partial H subset K` such that, quasi-everywhere on
 
 - exterior Green function `g=U^omega`
 - [`atoms/whole-measure-exterior-balayage.md`](whole-measure-exterior-balayage.md)
+- [`atoms/finite-exterior-circle-realization.md`](finite-exterior-circle-realization.md)
 - Fourier expansion of `log|z-R exp(it)|` for `|z|<R`
 
 ## Notes
@@ -52,3 +53,8 @@ whole-measure balayage theorem gives, on `H` quasi-everywhere,
 The `M` term is zero: both circle means equal `log R`. The `s` term is the
 displayed target potential. Applying the whole-measure theorem, rather than
 integrating one-pole identities, supplies one polar exceptional set.
+
+For a formulation avoiding this whole-measure input entirely, use
+[`atoms/finite-exterior-circle-realization.md`](finite-exterior-circle-realization.md).
+It approximates the circle measure by finitely many positive atoms before
+sweeping, so only a finite union of one-pole polar exceptional sets occurs.

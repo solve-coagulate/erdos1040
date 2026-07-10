@@ -36,10 +36,14 @@ The proof uses the following results in exactly the stated forms.
    *Logarithmic Potential Theory with Applications to Approximation Theory*,
    Theorem 1.12 and the following Green-function discussion,
    arXiv:1010.3760.
-2. **Whole-measure exterior Green balayage.**  The exact version used here is
-   [`atoms/whole-measure-exterior-balayage.md`](whole-measure-exterior-balayage.md),
-   a specialization of Saff--Totik, *Logarithmic Potentials with External
-   Fields*, Theorem II.4.4, p. 115.
+2. **One-pole exterior Green balayage.**  For `a in Omega`, harmonic measure
+   `omega_a` is a positive probability measure supported on `partial H` and
+   satisfies `U^(omega_a)(z)=log|z-a|-g(a)` quasi-everywhere on `H`; see
+   [`atoms/balayage-potential-identity.md`](balayage-potential-identity.md).
+   This is the one-pole form of Saff--Totik, Theorem II.4.4, p. 115, also
+   stated in Pritsker, arXiv:math/0101166, equation (5.11).  The proof below
+   uses only finitely many poles, so its exceptional set is a finite union of
+   polar sets.
 3. **Entire separator.**  Krishnapur--Lundberg--Ramachandran,
    arXiv:2503.18270, immediately before (7) and in the proof of their Theorem
    6, state an entire `E`, real on `R`, with `E(x)~exp(exp(x))` and
@@ -120,7 +124,9 @@ Centering costs at most a second copy of the uniform error, so
 Replace `Q` by `P=Q-Q(0)`.  This removes its constant term and does not alter
 the centered real part `q`.  We have proved
 
-`area({z in H:Re P(z)-integral Re P d omega<=t})<delta`,
+`area(S)<delta`, where
+
+`S={z in H:Re P(z)-integral Re P d omega<=t}`,
 
 where `t=E(T)/8>0`.
 
@@ -147,20 +153,42 @@ Choose `M>||s||_infinity` and put
 
 `d lambda(R exp(i theta))=(M+s(theta))d theta/(2pi)`.
 
-This is a finite positive measure supported on the exterior circle.  Apply
-Imported Fact 2 to obtain its positive sweep `beta` on `partial H subset K`.
-On `H`, outside one polar set,
+This is a finite positive measure supported on the exterior circle.  Put
 
-`U^beta(z)=integral (M+s(theta))(log|z-R exp(i theta)|-g(R exp(i theta)))d theta/(2pi)`.
+`F(z,a)=log|z-a|-g(a)` for `z in H` and `a in C_R`.
 
-The `M` term is zero: the circle mean of the logarithmic kernel is `log R`,
-and the circle mean of `g` is also `log R`, because `g(z)-log|z|` is harmonic
-outside `D(0,A)` and tends to zero at infinity.  The `s` term is exactly `q`.
-Consequently,
+It is continuous on the compact product `H x C_R`.  The preceding Fourier
+calculation says that `integral F(z,a)d lambda(a)=q(z)`: the `s` term gives
+`q`, while the `M` term is zero because both circle means are `log R`.
 
-`U^beta(z)=q(z)` quasi-everywhere on `H`.
+Choose a finite partition of `C_R` into arcs `I_j` and points `a_j in I_j`
+such that replacing `a` by `a_j` in `F(z,a)` changes it by less than
+`t/(2 lambda(C_R))`, uniformly in `z in H` and `a in I_j`.  Set
 
-By Imported Fact 4, the polar exceptional set has area zero.  Hence
+`w_j=lambda(I_j)` and `lambda_0=sum_j w_j delta_(a_j)`.
+
+Then `w_j>0` and
+
+`sup_(z in H)|integral F(z,a)d lambda_0(a)-q(z)|<t/2`.
+
+For every `j`, Imported Fact 2 gives a positive probability measure
+`omega_(a_j)` on `partial H`.  Let
+
+`beta=sum_j w_j omega_(a_j)`.
+
+It is a finite positive measure supported on `partial H subset K`.  Outside
+the finite union of the corresponding polar exceptional sets,
+
+`U^beta(z)=integral F(z,a)d lambda_0(a)`.
+
+Let `N` be the finite union of the one-pole polar exceptional sets.  On
+`H\(S union N)`, one has `q(z)>t` and
+`|U^beta(z)-q(z)|<t/2`, hence `U^beta(z)>t/2>0`.  Thus
+
+`{z in H:U^beta(z)<=0} subset S union N`.
+
+The set `N` is polar and has area zero by Imported Fact 4, whereas
+`area(S)<delta` by §2. Therefore
 
 `area({z in H:U^beta(z)<=0})<delta`.
 
@@ -217,12 +245,12 @@ The proof separates into modules with no informal cross-over:
 | Hull reduction | polynomial hull, capacity invariance, maximum modulus |
 | Separator | entire functions, circle averaging, strip-area estimate, Taylor approximation |
 | Circle realization | Fourier series of the logarithmic kernel, Bochner/Tonelli integral |
-| Balayage | Green domains, harmonic measure, whole-measure balayage, polar sets |
+| Balayage | Green domains, one-pole harmonic measure, finite polar unions |
 | Endgame | local `L^1`, finite-measure continuity from above, Chebyshev, rational empirical measures |
 
 The only genuinely large imported analytic modules are the equilibrium/Green
-theory, whole-measure balayage, and the Nazarov--Polterovich--Sodin entire
-function.  Every remaining implication is expanded above into elementary
+theory, one-pole balayage, and the Nazarov--Polterovich--Sodin entire
+function. Every remaining implication is expanded above into elementary
 measure, Fourier, or polynomial arguments.  The exact prospective Lean
 interfaces and development order are in
 [`index/lean-formalization-map.md`](../index/lean-formalization-map.md).

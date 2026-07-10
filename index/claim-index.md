@@ -29,6 +29,7 @@ This page inventories the atomic library by role and status.
 | [`atoms/equilibrium-density-separator-implies-mu-zero.md`](../atoms/equilibrium-density-separator-implies-mu-zero.md) | proven | Bounded-density separator reduction |
 | [`atoms/universal-harmonic-polynomial-separator.md`](../atoms/universal-harmonic-polynomial-separator.md) | proven | Separator on every bounded compact |
 | [`atoms/exterior-circle-harmonic-realization.md`](../atoms/exterior-circle-harmonic-realization.md) | proven | Positive exterior-circle sweep realization |
+| [`atoms/finite-exterior-circle-realization.md`](../atoms/finite-exterior-circle-realization.md) | proven | Finite-pole exterior-circle realization |
 | [`atoms/whole-measure-exterior-balayage.md`](../atoms/whole-measure-exterior-balayage.md) | proven | Fixed-exceptional-set Green balayage |
 | [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md) | proven | Full arbitrary capacity-one theorem |
 | [`atoms/boundary-balayage-approximation.md`](../atoms/boundary-balayage-approximation.md) | proven | Conditional boundary-potential approximation |
