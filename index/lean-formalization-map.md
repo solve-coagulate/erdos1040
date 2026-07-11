@@ -4,9 +4,10 @@
 
 This is a proof-engineering contract for the detailed human proof in
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
-It does not claim that a Lean development already exists: this repository has
-no `lakefile` or `.lean` sources.  Its purpose is to specify the exact
-interfaces a Lean project must provide before the theorem can compile.
+The repository now has a local mathlib project in `formalization/` and a
+compiling smoke test. No theorem from this map has yet been formalized. Its
+purpose is to specify the exact interfaces the project must provide before the
+target theorem can compile.
 
 ## Target Theorem
 

@@ -1,6 +1,20 @@
 # Current Status
 
-## Working assumption
+## Handoff summary
+
+The repository has an internally audited **human proof candidate** for the
+arbitrary compact capacity-one theorem. It is not yet a compiled Lean proof,
+independently refereed result, or a claim of publication priority. The proof
+is complete relative to four named classical inputs: equilibrium/Green theory,
+one-pole exterior balayage, polar sets having zero planar area, and the entire
+separator. The exact boundary is recorded in
+[`index/human-proof-audit.md`](human-proof-audit.md).
+
+The local Lean/mathlib project is present in `formalization/` and its smoke
+test has compiled. Run `./scripts/setup-lean-formalization.sh` from the root
+to restore/build it with the repository-local toolchain.
+
+## Historical working assumption
 
 The common-core/hull identification in the longer proof skeleton is not reliable as written and should be treated as a failed approach unless repaired independently.
 
@@ -17,8 +31,8 @@ The common-core/hull identification in the longer proof skeleton is not reliable
 
 ## Main Result
 
-The arbitrary compact capacity-one theorem is now proved by the
-external-circle balayage construction in
+The arbitrary compact capacity-one theorem has a documented proof candidate
+via the external-circle balayage construction in
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
 It bypasses both the broken common-core route and all boundary regularity
 assumptions: a positive exterior-circle measure is swept to the outer boundary
@@ -65,10 +79,18 @@ and realizes a harmonic-polynomial separator on the filled hull.
 
 ## Immediate next step
 
-Independently audit the two standard ingredients used by the new proof: the
-Nazarov--Polterovich--Sodin entire-function separator and the measure-level
-logarithmic balayage identity. The complete dependency chain is in
-[`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
+Begin the Lean formalization with the elementary endgame, rather than the deep
+potential-theory interfaces. Create a dated investigation, then implement the
+first small theorem needed for empirical root measures and logarithmic-
+potential `L1` convergence. The intended module order and exact first scope
+are in [`formalization/README.md`](../formalization/README.md) and
+[`index/lean-formalization-map.md`](lean-formalization-map.md).
+
+In parallel, any new mathematical review must check the four imported inputs
+against their cited sources, with special attention to normalizations and
+quasi-everywhere exceptional sets. The finite-pole construction intentionally
+avoids measure-level q.e. interchange; see
+[`atoms/finite-exterior-circle-realization.md`](../atoms/finite-exterior-circle-realization.md).
 
 ## Review scope
 

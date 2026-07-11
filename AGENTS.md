@@ -51,4 +51,31 @@ For files in `investigations/`, use `in-progress` or `inconclusive` when no math
 
 ## Current focus
 
-The immediate focus is the capacity-one Erdős-Herzog-Piranian problem and the breakdown of the current proof skeleton into reusable subclaims.
+The immediate focus is formalizing and independently checking the
+capacity-one Erdős-Herzog-Piranian proof candidate. Start with
+[`index/current-status.md`](index/current-status.md), not with `raw/` or an
+historical strategy page.
+
+## Handoff protocol
+
+The current library contains an internally audited human proof candidate for
+the arbitrary compact capacity-one theorem. It is **not** a compiled Lean
+theorem, a peer-reviewed result, or a claim of publication priority. Before
+changing its mathematical status, read:
+
+1. [`index/human-proof-audit.md`](index/human-proof-audit.md);
+2. [`atoms/external-circle-capacity-one-theorem.md`](atoms/external-circle-capacity-one-theorem.md);
+3. [`index/lean-formalization-map.md`](index/lean-formalization-map.md).
+
+For Lean work, use the repository-local project in `formalization/`. Run
+`./scripts/setup-lean-formalization.sh` from the repository root; it keeps
+Elan and its cache in ignored `.elan/` and `.cache/` directories. Do not
+assume a global Lean installation or a default global toolchain.
+
+The next implementation target is the elementary endgame specified in
+[`formalization/README.md`](formalization/README.md): empirical root measures,
+local `L1` convergence of logarithmic potentials, area transfer, and the
+zero-area polynomial level-boundary lemma. Do not begin by treating the
+equilibrium, Green/balayage, polar-nullness, or entire-separator inputs as
+already available in mathlib; their exact required interfaces are PT1--PT3
+and ENT in the Lean map.

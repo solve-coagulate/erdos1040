@@ -4,14 +4,21 @@ This repository is a working library for the capacity-one Erdős-Herzog-Piranian
 
 ## Start here
 
-1. Read [`AGENTS.md`](AGENTS.md) for workspace rules.
-2. Read [`index/master-map.md`](index/master-map.md) for the current structure and project map.
-3. Read [`index/research-agenda.md`](index/research-agenda.md) before starting a new proof attempt.
-4. Read [`index/claim-index.md`](index/claim-index.md) and [`index/source-coverage.md`](index/source-coverage.md) for the atomic library and source audit.
-5. Read [`index/raw-retirement-audit.md`](index/raw-retirement-audit.md) before consulting `raw/`.
-6. Use [`investigations/_template.md`](investigations/_template.md) to record substantive new research.
-7. Read [`index/pdf-extraction.md`](index/pdf-extraction.md) if you need to rerun PDF text extraction.
-8. Treat the atomized library as the working source of truth.
+1. Read [`AGENTS.md`](AGENTS.md) for the workspace rules and handoff
+   protocol.
+2. Read [`index/current-status.md`](index/current-status.md). It states the
+   current mathematical result, its verification boundary, and the one active
+   next task.
+3. Follow the links from [`index/research-agenda.md`](index/research-agenda.md)
+   for a mathematical investigation, or [`formalization/README.md`](formalization/README.md)
+   for Lean work.
+4. Before relying on the main result, read its
+   [`human-proof audit`](index/human-proof-audit.md) and the detailed
+   [`external-circle proof`](atoms/external-circle-capacity-one-theorem.md).
+
+The atomized library is the working source of truth. `raw/` is provenance
+only; consult [`index/raw-retirement-audit.md`](index/raw-retirement-audit.md)
+before opening it.
 
 ## Layout
 
@@ -23,7 +30,15 @@ This repository is a working library for the capacity-one Erdős-Herzog-Piranian
 - `index/`: navigation pages and project maps.
 - `index/source-bibliography.md`: provenance names for the original notes.
 - `scripts/extract-pdf-text.py`: helper for PDF text extraction.
+- `formalization/`: repository-local Lean/mathlib project and formalization
+  plan.
 
 ## Working rule
 
-Work from the atomized library first. `raw/` is an archive of unstructured prior-agent work, not an authoritative mathematical source: it may contain duplicate files, incomplete proofs, and superseded conclusions. Its useful content has been mapped in `index/raw-retirement-audit.md`; consult it only for a specific provenance or wording question. Start substantive work from `index/research-agenda.md`, record it in `investigations/`, and promote only useful claims, proof paths, and failures into the working library.
+Work from the atomized library first. `raw/` is an archive of unstructured
+prior-agent work, not an authoritative mathematical source: it may contain
+duplicate files, incomplete proofs, and superseded conclusions. Its useful
+content has been mapped in `index/raw-retirement-audit.md`; consult it only
+for a specific provenance or wording question. Start substantive work from
+`index/research-agenda.md`, record it in `investigations/`, and promote only
+useful claims, proof paths, and failures into the working library.
