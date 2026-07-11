@@ -5,9 +5,11 @@
 This is a proof-engineering contract for the detailed human proof in
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
 The repository now has a local mathlib project in `formalization/` and a
-compiling smoke test. No theorem from this map has yet been formalized. Its
-purpose is to specify the exact interfaces the project must provide before the
-target theorem can compile.
+compiling endgame foundation: finite root-counting measures, root-polynomial
+factorization and a.e. log-product, and a conditional finite-measure
+area-transfer theorem. No theorem involving the capacity-one target or
+PT1--PT3/ENT has yet been formalized. Its purpose is to specify the exact
+interfaces the project must provide before the target theorem can compile.
 
 ## Target Theorem
 
@@ -63,10 +65,28 @@ phrases such as “standard balayage.”
 
 ### `EHP/RootApproximation`
 
-- rational approximation of finitely many probability weights;
+- finite root-log sums and their `L1` continuity under root movement
+  (**implemented** in `EHP/RootApproximation`);
+- equal-weight empirical approximation of probability measures, preferably by
+  the Banach-valued strong law rather than manual rational-weight rounding;
 - empirical root measures and local `L¹` convergence of their potentials;
 - Chebyshev area transfer;
 - zero area of a nonconstant polynomial's real-algebraic level boundary.
+
+### Implemented analytic foundation
+
+`EHP/LogKernel` now supplies the required preceding module. It proves:
+
+1. local integrability of the kernel, using `‖z‖⁻¹ + ‖z‖` domination in real
+   dimension two;
+2. `L1` translation continuity for every integrable real-valued function;
+3. fixed-disk `L1` continuity of the translated kernel via a cutoff, including
+   the arbitrary-center theorem `tendsto_eLpNorm_logKernel_restrict`.
+
+The next concrete `EHP/RootApproximation` task is packaging the fixed-disk
+kernel as an integrable `Lp`-valued map and applying
+`ProbabilityTheory.strong_law_ae` to it. See
+[`investigations/2026-07-12-lean-empirical-strong-law.md`](../investigations/2026-07-12-lean-empirical-strong-law.md).
 
 ### `EHP/CapacityOne`
 

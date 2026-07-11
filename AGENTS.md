@@ -72,10 +72,14 @@ For Lean work, use the repository-local project in `formalization/`. Run
 Elan and its cache in ignored `.elan/` and `.cache/` directories. Do not
 assume a global Lean installation or a default global toolchain.
 
-The next implementation target is the elementary endgame specified in
-[`formalization/README.md`](formalization/README.md): empirical root measures,
-local `L1` convergence of logarithmic potentials, area transfer, and the
-zero-area polynomial level-boundary lemma. Do not begin by treating the
-equilibrium, Green/balayage, polar-nullness, or entire-separator inputs as
-already available in mathlib; their exact required interfaces are PT1--PT3
-and ENT in the Lean map.
+The finite root-counting, root-polynomial a.e.-logarithm, conditional
+area-transfer, planar logarithmic-kernel `L1`, and finite root-log-sum
+continuity lemmas are already implemented. The next implementation target is
+to package the fixed-disk kernel as an integrable `Lp ℝ 1`-valued map and apply
+mathlib's Banach-valued strong law to obtain equal-weight empirical roots; the
+exact handoff is in
+[`investigations/2026-07-12-lean-empirical-strong-law.md`](investigations/2026-07-12-lean-empirical-strong-law.md).
+Do not begin by treating the equilibrium, Green/balayage, polar-nullness, or
+entire-separator inputs as already available in mathlib; their exact required
+interfaces are PT1--PT3 and ENT in the Lean map. Do not use `Real.log 0 = 0`
+as a pointwise substitute for an extended-real logarithmic potential.

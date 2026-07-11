@@ -10,9 +10,14 @@ one-pole exterior balayage, polar sets having zero planar area, and the entire
 separator. The exact boundary is recorded in
 [`index/human-proof-audit.md`](human-proof-audit.md).
 
-The local Lean/mathlib project is present in `formalization/` and its smoke
-test has compiled. Run `./scripts/setup-lean-formalization.sh` from the root
-to restore/build it with the repository-local toolchain.
+The local Lean/mathlib project is present in `formalization/`. Its bootstrap,
+finite root-counting measure identity, root-polynomial a.e. log identity,
+conditional `L1` area-transfer theorem, and fixed-disk planar logarithmic
+kernel `L1` continuity theorem compile. Finite root-log sums are also
+disk-integrable and continuous in `L1` under movement of their finitely many
+roots. Run
+`./scripts/build-lean-formalization.sh` from the root to build it with the
+repository-local toolchain; run the setup script first only on a fresh clone.
 
 ## Historical working assumption
 
@@ -79,11 +84,14 @@ and realizes a harmonic-polynomial separator on the filled hull.
 
 ## Immediate next step
 
-Begin the Lean formalization with the elementary endgame, rather than the deep
-potential-theory interfaces. Create a dated investigation, then implement the
-first small theorem needed for empirical root measures and logarithmic-
-potential `L1` convergence. The intended module order and exact first scope
-are in [`formalization/README.md`](../formalization/README.md) and
+Continue the Lean formalization with the elementary endgame, rather than the
+deep potential-theory interfaces. The finite root-counting, root-polynomial
+a.e.-log, and conditional area-transfer modules are complete. The next
+precise task is to package the fixed-disk logarithmic kernel as an integrable
+`Lp ℝ 1`-valued map, then use mathlib's Banach-valued strong law to obtain
+equal-weight empirical roots for a probability measure. The finite root-log
+sum continuity prerequisite is already compiled. The intended module order
+and scope are in [`formalization/README.md`](../formalization/README.md) and
 [`index/lean-formalization-map.md`](lean-formalization-map.md).
 
 In parallel, any new mathematical review must check the four imported inputs

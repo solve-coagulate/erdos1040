@@ -81,6 +81,8 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
   candidate proof into exact Lean theorem interfaces and modules.
 - [`index/human-proof-audit.md`](human-proof-audit.md) checks the detailed
   proof against the human-readable/formalization-oriented standard.
+- [`open-questions/planar-log-kernel-l1.md`](../open-questions/planar-log-kernel-l1.md)
+  records the current Lean analytic blocker before root-potential convergence.
 
 ## Additional source-derived pages
 
