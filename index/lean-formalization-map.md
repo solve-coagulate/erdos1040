@@ -20,7 +20,9 @@ in `K` is zero.
 ## Imported Theorem Interfaces
 
 Each interface below must be formalized or imported with precisely these
-hypotheses and conclusions.
+hypotheses and conclusions. The corresponding Lean boundary modules now
+encode them as theorem-shaped structures rather than opaque one-word
+placeholders.
 
 | ID | Interface | Human source |
 | --- | --- | --- |
@@ -31,6 +33,10 @@ hypotheses and conclusions.
 
 The formal proof should depend only on these interfaces, not on informal
 phrases such as “standard balayage.”
+If any of PT1--PT3 or ENT is not yet proved in Lean, the repository should
+carry that gap explicitly as a named imported interface or dedicated local
+theorem file. It should not be hidden as a premise inside the final capacity-
+one theorem.
 
 ## New Lean Modules
 
@@ -59,6 +65,8 @@ phrases such as “standard balayage.”
 ### `EHP/EntireSeparator`
 
 - the ENT interface;
+- the entire-function differentiability claim needed to express “entire” in
+  Lean;
 - circle averaging of an entire power series with real coefficients;
 - strip-area estimate and uniform Taylor approximation;
 - conclusion: `universal_harmonic_polynomial_separator`.
@@ -73,6 +81,12 @@ phrases such as “standard balayage.”
 - Chebyshev area transfer;
 - zero area of a nonconstant polynomial's real-algebraic level boundary.
 
+### `EHP/PolynomialLevelBoundary`
+
+- the zero-area theorem for the unit level set of a finite-root polynomial;
+- the strict-vs-closed lemniscate area identification used in the final
+  `mu(K)` conversion.
+
 ### Implemented analytic foundation
 
 `EHP/LogKernel` now supplies the required preceding module. It proves:
@@ -83,29 +97,47 @@ phrases such as “standard balayage.”
 3. fixed-disk `L1` continuity of the translated kernel via a cutoff, including
    the arbitrary-center theorem `tendsto_eLpNorm_logKernel_restrict`.
 
-The next concrete `EHP/RootApproximation` task is packaging the fixed-disk
-kernel as an integrable `Lp`-valued map and applying
-`ProbabilityTheory.strong_law_ae` to it. See
+`EHP/RootApproximation` now packages the fixed-disk kernel as an integrable
+`Lp`-valued map and lays out the `ProbabilityTheory.strong_law_ae` bridge.
+Its remaining use in the capacity-one stage is tracked in
 [`investigations/2026-07-12-lean-empirical-strong-law.md`](../investigations/2026-07-12-lean-empirical-strong-law.md).
 
 ### `EHP/CapacityOne`
 
 The final file imports the preceding modules and follows the four numbered
-sections of the detailed human proof verbatim: separator, exterior-circle
-realization, positivity-to-roots conversion, and the infimum conclusion.
+sections of the detailed human proof: separator, exterior-circle realization,
+positivity-to-roots conversion, and the infimum conclusion. It defines the
+positive-degree strict lemniscate infimum, proves its nonnegativity, and gives
+the concrete `SeparatorStageConclusion`,
+`PositivePotentialStageConclusion`, and `RootApproximationStageConclusion`
+contracts. `CapacityOneStageImplementation` is the explicit plug-in record;
+the infimum stage and final composition are genuine theorem bodies. The
+remaining stage fields and the named PT1--PT3/ENT, capacity-geometry,
+level-boundary, and polar interfaces still require proofs or attributed
+imports.
+
+### Boundary vocabulary modules
+
+- `EHP/CapacityGreen` for the explicit capacity-geometry record, filled hull,
+  equilibrium measure, and PT1
+- `EHP/GreenBalayage` for PT2 and the balayage vocabulary
+- `EHP/EntireSeparator` for ENT and separator vocabulary, including the
+  differentiability witness for the entire separator
+- `EHP/ExternalInputs` for the remaining generic explicit classical input PT3
 
 ## Formalization Order
 
-1. Develop `LogPotential` and prove root approximation, area transfer, and
-   polynomial level-boundary zero area.  These are conventional measure and
-   analysis proofs.
-2. Formalize PT1 and the exterior-buffer consequence.
-3. Formalize PT2 by regular exhaustion.  The final proof needs only a finite
+1. Develop `LogPotential` and prove root approximation and area transfer.
+   These are conventional measure and analysis proofs.
+2. Formalize the strict-versus-closed lemniscate conversion via the
+   polynomial level-boundary theorem.
+3. Formalize PT1 and the exterior-buffer consequence.
+4. Formalize PT2 by regular exhaustion.  The final proof needs only a finite
    superposition of poles, so the exceptional set is a finite union of polar
    sets; no measure-level q.e. interchange is required.
-4. Add ENT as a proved analytic theorem or as a separately audited imported
+5. Add ENT as a proved analytic theorem or as a separately audited imported
    theorem, then formalize the separator calculation.
-5. Assemble `CapacityOne` without any additional classical-analysis imports.
+6. Assemble `CapacityOne` without any additional classical-analysis imports.
 
 ## Completion Criterion
 

@@ -14,9 +14,228 @@ discretization of an arbitrary measure is deliberately a later step.
 -/
 
 open MeasureTheory
-open scoped ENNReal Topology
+open Filter
+open scoped ENNReal Topology ProbabilityTheory Function
+
+universe u v
 
 namespace Formalization.EHP
+
+/-- The planar logarithmic kernel on a fixed closed disk, packaged as an
+`L¹` element. This is the form needed for the Banach-valued strong law. -/
+noncomputable def logKernelLp (R : ℝ) (_hR : 0 ≤ R) (a : ℂ) := by
+  haveI : Fact (1 ≤ (1 : ℝ≥0∞)) := ⟨by norm_num⟩
+  exact (memLp_one_iff_integrable.mpr
+    ((locallyIntegrable_log_norm_sub a).integrableOn_isCompact
+      (isCompact_closedBall (0 : ℂ) R))).toLp (fun z : ℂ ↦ Real.log ‖z - a‖)
+
+/-- The `Lp` target used by the fixed-disk kernel is given its Borel
+measurable-space structure explicitly. Mathlib's `Lp` is an additive
+subgroup type and does not install this instance automatically. -/
+noncomputable instance logKernelLpMeasurableSpace (R : ℝ) :
+    MeasurableSpace (Lp (α := ℂ) ℝ 1
+      (volume.restrict (Metric.closedBall 0 R))) :=
+  borel _
+
+instance logKernelLpBorelSpace (R : ℝ) :
+    BorelSpace (Lp (α := ℂ) ℝ 1
+      (volume.restrict (Metric.closedBall 0 R))) :=
+  ⟨rfl⟩
+
+/-- The fixed-disk logarithmic kernel is `L¹`-integrable. -/
+theorem memLp_logKernelLp (R : ℝ) (_hR : 0 ≤ R) (a : ℂ) :
+    MemLp (fun z : ℂ ↦ Real.log ‖z - a‖) 1 (volume.restrict (Metric.closedBall 0 R)) := by
+  exact memLp_one_iff_integrable.mpr
+    ((locallyIntegrable_log_norm_sub a).integrableOn_isCompact
+      (isCompact_closedBall (0 : ℂ) R))
+
+/-- The fixed-disk logarithmic kernel varies continuously in `L¹` as the
+center moves. -/
+theorem tendsto_logKernelLp (R : ℝ) (hR : 0 ≤ R) (a : ℂ) :
+    Filter.Tendsto (fun b : ℂ ↦
+      (memLp_logKernelLp R hR b).toLp (fun z : ℂ ↦ Real.log ‖z - b‖))
+      (𝓝 a) (𝓝 ((memLp_logKernelLp R hR a).toLp (fun z : ℂ ↦ Real.log ‖z - a‖))) := by
+  have hT :
+      Filter.Tendsto (fun b : ℂ ↦
+        eLpNorm (fun z : ℂ ↦ Real.log ‖z - b‖ - Real.log ‖z - a‖) 1
+          (volume.restrict (Metric.closedBall 0 R))) (𝓝 a) (𝓝 0) := by
+    simpa using tendsto_eLpNorm_logKernel_restrict R hR a
+  exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm''
+      (fi := 𝓝 a)
+      (f := fun b : ℂ ↦ fun z : ℂ ↦ Real.log ‖z - b‖)
+      (f_ℒp := fun b : ℂ ↦ memLp_logKernelLp R hR b)
+      (f_lim := fun z : ℂ ↦ Real.log ‖z - a‖)
+      (f_lim_ℒp := memLp_logKernelLp R hR a)).2 hT
+
+/-- The fixed-disk logarithmic kernel is continuous as an `Lp`-valued map. -/
+theorem continuous_logKernelLp (R : ℝ) (hR : 0 ≤ R) :
+    Continuous (fun a : ℂ ↦
+      (memLp_logKernelLp R hR a).toLp (fun z : ℂ ↦ Real.log ‖z - a‖)) := by
+  rw [continuous_iff_continuousAt]
+  intro a
+  simpa [ContinuousAt] using tendsto_logKernelLp R hR a
+
+/-- The fixed-disk logarithmic kernel is measurable as an `Lp`-valued map. -/
+theorem measurable_logKernelLp (R : ℝ) (hR : 0 ≤ R) :
+    Measurable (fun a : ℂ ↦
+      (memLp_logKernelLp R hR a).toLp (fun z : ℂ ↦ Real.log ‖z - a‖)) :=
+  (continuous_logKernelLp R hR).measurable
+
+/-- Draft strong-law bridge: once an i.i.d. sequence with the right law is
+given, composing with an integrable Banach-valued observable gives almost sure
+convergence of empirical averages to the mean.
+
+This is the proof skeleton the later endgame will instantiate; the theorem is
+stated in full now so the surrounding overlay can be translated before the
+remaining technical details are polished. -/
+theorem strongLaw_comp {α E Ω : Type*} [MeasurableSpace α] [MeasurableSpace E]
+    [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [BorelSpace E] {μ : Measure α} [IsProbabilityMeasure μ] {P : Measure Ω}
+    [IsProbabilityMeasure P] {X : ℕ → Ω → α}
+    (hXmeas : ∀ i, Measurable (X i)) (hXlaw : ∀ i, ProbabilityTheory.HasLaw (X i) μ P)
+    (hXindep : ProbabilityTheory.iIndepFun X P) (f : α → E) (hf : Integrable f μ) :
+    ∀ᵐ ω ∂P,
+      Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+          (∑ i ∈ Finset.range n, f (X i ω)))
+        atTop (𝓝 (∫ x, f x ∂μ)) := by
+  let Y : ℕ → Ω → E := fun n ω ↦ f (X n ω)
+  have hYlaw : ∀ i, ProbabilityTheory.HasLaw (Y i) (Measure.map f μ) P := by
+    intro i
+    have hflat : ProbabilityTheory.HasLaw f (Measure.map f μ) μ := ⟨hf.1.aemeasurable, rfl⟩
+    exact hflat.comp (hXlaw i)
+  have hYint : Integrable (Y 0) P := by
+    have hmp : MeasurePreserving (X 0) P μ := (hXlaw 0).measurePreserving (hXmeas 0)
+    exact hmp.integrable_comp_of_integrable hf
+  have hYindep : ProbabilityTheory.iIndepFun Y P := by
+    refine hXindep.comp₀ (fun _ ↦ f) (fun i ↦ (hXmeas i).aemeasurable) ?_
+    intro i
+    simpa [Y, (hXlaw i).map_eq] using hf.1.aemeasurable
+  have hYpair : Pairwise ((· ⟂ᵢ[P] ·) on Y) := fun i j hij => hYindep.indepFun hij
+  have hYident : ∀ i, ProbabilityTheory.IdentDistrib (Y i) (Y 0) P P := by
+    intro i
+    exact ProbabilityTheory.HasLaw.identDistrib (hYlaw i) (hYlaw 0)
+  have hsl :
+      ∀ᵐ ω ∂P,
+        Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+            (∑ i ∈ Finset.range n, Y i ω))
+          atTop (𝓝 (P[Y 0])) :=
+    ProbabilityTheory.strong_law_ae Y hYint hYpair hYident
+  have hmean : P[Y 0] = ∫ x, f x ∂μ := by
+    simpa [Y] using (hXlaw 0).integral_comp hf.1
+  filter_upwards [hsl] with ω hω
+  simpa [Y, hmean] using hω
+
+/-- An existence version of the Banach-valued strong law: every integrable
+observable on a probability space admits an i.i.d. sampling space on which the
+empirical averages converge almost surely to its mean.
+
+This is the exact wrapper needed for the empirical-root approximation step. -/
+theorem exists_strongLaw_comp {α : Type u} {E : Type v} [MeasurableSpace α]
+    [MeasurableSpace E]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [BorelSpace E]
+    (μ : Measure α) [IsProbabilityMeasure μ] (f : α → E) (hf : Integrable f μ) :
+    ∃ Ω : Type u,
+      ∃ _ : MeasurableSpace Ω, ∃ P : Measure Ω, ∃ X : ℕ → Ω → α,
+        (∀ i, Measurable (X i)) ∧ (∀ i, ProbabilityTheory.HasLaw (X i) μ P) ∧
+          ProbabilityTheory.iIndepFun X P ∧ IsProbabilityMeasure P ∧
+          ∀ᵐ ω ∂P,
+            Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+                (∑ i ∈ Finset.range n, f (X i ω)))
+              atTop (𝓝 (∫ x, f x ∂μ)) := by
+  rcases ProbabilityTheory.exists_iid (ι := ℕ) μ with
+    ⟨Ω, mΩ, P, X, hXmeas, hXlaw, hXindep, hP⟩
+  refine ⟨Ω, mΩ, P, X, hXmeas, hXlaw, hXindep, hP, ?_⟩
+  exact strongLaw_comp (μ := μ) hXmeas hXlaw hXindep f hf
+
+/-- The fixed-disk logarithmic kernel admits an empirical strong-law
+realization in `L¹`. This is the concrete specialization needed for the root
+approximation route. -/
+theorem exists_strongLaw_logKernelLp (R : ℝ) (hR : 0 ≤ R)
+    (μ : Measure ℂ) [IsProbabilityMeasure μ]
+    (hf : Integrable (fun a : ℂ ↦
+      (memLp_logKernelLp R hR a).toLp
+        (fun z : ℂ ↦ Real.log ‖z - a‖)) μ) :
+    ∃ Ω : Type,
+      ∃ _ : MeasurableSpace Ω, ∃ P : Measure Ω, ∃ X : ℕ → Ω → ℂ,
+        (∀ i, Measurable (X i)) ∧ (∀ i, ProbabilityTheory.HasLaw (X i) μ P) ∧
+          ProbabilityTheory.iIndepFun X P ∧ IsProbabilityMeasure P ∧
+          ∀ᵐ ω ∂P,
+            Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+                (∑ i ∈ Finset.range n,
+                  (memLp_logKernelLp R hR (X i ω)).toLp
+                    (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+              atTop
+              (𝓝 (∫ a, (memLp_logKernelLp R hR a).toLp
+                (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ)) := by
+  rcases exists_strongLaw_comp (μ := μ)
+      (f := fun a : ℂ ↦ (memLp_logKernelLp R hR a).toLp
+        (fun z : ℂ ↦ Real.log ‖z - a‖))
+      (hf := hf) with
+    ⟨Ω, mΩ, P, X, hXmeas, hXlaw, hXindep, hP, hsl⟩
+  refine ⟨Ω, mΩ, P, X, hXmeas, hXlaw, hXindep, hP, ?_⟩
+  simpa using hsl
+
+/-- The empirical-root approximation step in its final, application-facing
+form: fixed-disk logarithmic kernels admit equal-weight strong-law
+approximations by i.i.d. samples from any probability measure on `ℂ`. -/
+theorem exists_empiricalRootApproximation (R : ℝ) (hR : 0 ≤ R)
+    (μ : Measure ℂ) [IsProbabilityMeasure μ]
+    (hf : Integrable (fun a : ℂ ↦
+      (memLp_logKernelLp R hR a).toLp
+        (fun z : ℂ ↦ Real.log ‖z - a‖)) μ) :
+    ∃ Ω : Type,
+      ∃ _ : MeasurableSpace Ω, ∃ P : Measure Ω, ∃ X : ℕ → Ω → ℂ,
+        (∀ i, Measurable (X i)) ∧ (∀ i, ProbabilityTheory.HasLaw (X i) μ P) ∧
+          ProbabilityTheory.iIndepFun X P ∧ IsProbabilityMeasure P ∧
+          ∀ᵐ ω ∂P,
+            Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+                (∑ i ∈ Finset.range n,
+                  (memLp_logKernelLp R hR (X i ω)).toLp
+                    (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+              atTop
+              (𝓝 (∫ a, (memLp_logKernelLp R hR a).toLp
+                (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ)) := by
+  simpa using exists_strongLaw_logKernelLp (R := R) hR μ hf
+
+/-! ## Deterministic finite-prefix extraction -/
+
+/-- A convergent sequence has a finite prefix element within every positive
+tolerance of its limit. This is the deterministic extraction used after the
+almost-sure strong law: it does not add a rate assumption or a heartbeat
+bound. -/
+theorem exists_prefix_within_of_tendsto {E : Type*} [PseudoMetricSpace E]
+    {f : ℕ → E} {y : E} (h : Filter.Tendsto f Filter.atTop (𝓝 y))
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∃ n : ℕ, dist (f n) y < δ := by
+  have hev : ∀ᶠ n : ℕ in Filter.atTop, dist (f n) y < δ := by
+    rw [Metric.tendsto_nhds] at h
+    exact h δ hδ
+  exact Filter.Eventually.exists hev
+
+/-- A concrete finite empirical prefix exists along any strong-law sample path
+at any requested `L¹` tolerance. The prefix indices are the repeated roots
+that will form the finite root family in the next endgame layer. -/
+theorem exists_logKernel_empirical_prefix_of_path
+    {Ω : Type u} [MeasurableSpace Ω]
+    (R : ℝ) (hR : 0 ≤ R) (μ : Measure ℂ)
+    [IsProbabilityMeasure μ] (X : ℕ → Ω → ℂ) (ω : Ω)
+    (hω : Filter.Tendsto
+      (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+        (∑ i ∈ Finset.range n,
+          (memLp_logKernelLp R hR (X i ω)).toLp
+            (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+      Filter.atTop
+      (𝓝 (∫ a, (memLp_logKernelLp R hR a).toLp
+        (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ)))
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∃ n : ℕ,
+      dist ((n : ℝ)⁻¹ •
+        (∑ i ∈ Finset.range n,
+          (memLp_logKernelLp R hR (X i ω)).toLp
+            (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+        (∫ a, (memLp_logKernelLp R hR a).toLp
+          (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ) < δ := by
+  exact exists_prefix_within_of_tendsto hω δ hδ
 
 /-- The finite logarithmic potential associated with a root family. -/
 noncomputable def rootLogSum {n : ℕ} (roots : Fin n → ℂ) : ℂ → ℝ :=

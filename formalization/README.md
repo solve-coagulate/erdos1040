@@ -58,10 +58,21 @@ are in [`../index/lean-formalization-map.md`](../index/lean-formalization-map.md
 Do not replace those interfaces with informal assumptions hidden in the final
 theorem. If an early module needs a temporary axiom, put it in a clearly named
 interface file with the corresponding PT number and document the dependency.
+The working standard is:
+
+- anything proved in Lean here must compile and be imported normally;
+- anything cited from the literature but not yet formalized must remain an
+  explicit named interface, not an implicit assumption buried in the final
+  theorem;
+- when an imported theorem is later replaced by a local proof, the dependency
+  should be rewritten rather than silently preserved.
+- any theorem imported from another Lean project or repository must carry a
+  source attribution in the relevant module header and bibliography notes.
 
 ## Implemented endgame foundation
 
-The following modules compile and contain no potential-theory axioms:
+The following modules contain the previously verified elementary foundation
+and contain no potential-theory axioms:
 
 - `Formalization/EHP/AreaTransfer.lean` proves the finite-measure conditional
   area-transfer estimate: a sublevel set of an approximation is bounded by a
@@ -78,21 +89,85 @@ The following modules compile and contain no potential-theory axioms:
   continuity under movement of the center by a compact-support cutoff and
   translation invariance.
 - `Formalization/EHP/RootApproximation.lean` defines finite root-log sums,
-  proves their disk integrability, and proves `L1` continuity when a finite
-  root family moves.
+  proves their disk integrability, proves `L1` continuity when a finite root
+  family moves, and now packages the fixed-disk logarithmic kernel as a
+  continuous/measurable `Lp`-valued map. It also includes a concrete
+  log-kernel specialization of the Banach-valued strong-law bridge and the
+  application-facing `exists_empiricalRootApproximation` wrapper, together
+  with deterministic finite-prefix extraction from a convergent sample path.
+- `Formalization/EHP/LogPotential.lean` gives the actual logarithmic potential
+  formula used by the PT1/PT2 boundary statements.
+- `Formalization/EHP/PotentialTheory.lean` exposes the PT1/PT2/PT3/ENT
+  placeholders as theorem-shaped wrappers and also defines an implementation-
+  facing theorem bundle for them, grounded in the explicit logarithmic-
+  potential API. It exposes bundle-level accessors for the four wrapper
+  theorems. `CapacityOne.lean` re-exports those wrappers through bundle-aware
+  accessors.
+- `Formalization/EHP/PolynomialLevelBoundary.lean` records the strict/closed
+  lemniscate boundary interface and the zero-area level-set theorem needed to
+  identify the final sublevel set area.
+- `Formalization/EHP/ExternalInputs.lean` records the remaining classical
+  capacity-one input PT3 as an explicit Lean boundary structure, with an
+  explicit `IsPolar` predicate and a theorem-shaped
+  `polarSets_have_area_zero` field.
+- `Formalization/EHP/CapacityGreen.lean` names the capacity/log-capacity and
+  equilibrium-measure boundary vocabulary needed by the final theorem as a
+  structured input, including explicit probability, q.e., and
+  potential-identity fields for PT1.
+- `Formalization/EHP/GreenBalayage.lean` names the exterior balayage boundary
+  vocabulary needed by the final theorem as a structured input, including the
+  probability, q.e. potential-identity, and finite-polar-union interfaces for
+  PT2. No pointwise balayage identity is exposed.
+- `Formalization/EHP/EntireSeparator.lean` names the entire-separator boundary
+  vocabulary needed by the final theorem as a structured input, now as an
+  explicit differentiability witness plus concrete strip and divergence
+  fields for ENT.
+- `Formalization/EHP/CapacityOne.lean` marks the final capacity-one theorem
+  boundary and defines the positive-degree strict unit-lemniscate infimum
+  functional. It proves its nonnegativity and the generic infimum-zero
+  argument, then gives a `SeparatorCertificate` and concrete contracts for the positive-
+  potential, and equal-weight root stages. The root stage now returns an
+  explicit `RootAreaTransferCertificate`, whose finite-measure, sublevel,
+  integrability, target-potential, polynomial-log, and error-budget fields feed
+  the existing area-transfer theorem. The exterior-circle certificate separately exposes finitely many
+  exterior poles, positive weights, a common circle, and the finite PT2
+  balayage superposition; its exceptional union is derived from PT2's finite
+  polar-union interface. A
+  `CapacityOneStageImplementation` record is the plug-in surface for those
+  three analytic stages; stage 4 is proved directly from the infimum lemma.
+  `CapacityOneProofData` packages that implementation with all external input
+  records, and `capacityOne_full` is the single full-theorem entry point.
+  The canonical theorem `capacityOne_conditional` therefore takes that
+  explicit implementation record, while
+  `capacityOne_conditional_closed` additionally takes the named
+  `PolynomialLevelBoundary.Theorems` bundle.
+- `Formalization/EHP/CapacityGreen.lean` puts capacity and filled-hull
+  objects in `CapacityGreen.CapacityGeometry`; they are fields of
+  `CapacityOneInputs`, not global or hidden oracles.
+- `Formalization/EHP/PolynomialLevelBoundary.lean` puts the strict/closed
+  lemniscate and zero-level-set facts in an explicit theorem bundle.
 
 The design trail is in
 [`../investigations/2026-07-11-lean-endgame-bootstrap.md`](../investigations/2026-07-11-lean-endgame-bootstrap.md).
 
-## Next implementation task
+## Remaining implementation task
 
-Continue the endgame module, independent of PT1--PT3 and ENT:
+Continue the Lean formalization by filling the explicit records with actual
+proofs or attributed verified imports:
 
-1. Package the fixed-disk log kernel as an integrable `Lp ℝ 1`-valued map and
-   apply mathlib's Banach-valued strong law to obtain equal-weight empirical
-   root approximation of a probability measure.
-2. Formalize the strict-versus-
-   closed lemniscate conversion via the zero-area polynomial level boundary.
+1. Supply `CapacityOneStageImplementation`, expanding its three fields into
+   the separator, finite exterior-circle realization, positive-potential, and
+   equal-weight root arguments.
+2. Replace the PT1/PT2/PT3/ENT fields, the `CapacityGeometry` fields, the
+   `PolynomialLevelBoundary.Theorems` fields, and the `IsPolar` predicate with
+   local Lean proofs or attributed verified imports.
+
+The fixed-disk `Lp` strong-law bridge is already laid out in
+`EHP/RootApproximation`; its remaining use in the capacity-one stage is part
+of item 1. The current overlay has passed a fresh run of
+`./scripts/build-lean-formalization.sh`; the conditional capacity-one theorem
+and its full-theorem entry point compile, while the analytic dependency
+records remain unpopulated.
 
 The completed kernel design trail and next dependency are recorded in
 [`../investigations/2026-07-11-lean-planar-log-kernel.md`](../investigations/2026-07-11-lean-planar-log-kernel.md).

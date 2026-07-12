@@ -10,14 +10,80 @@ one-pole exterior balayage, polar sets having zero planar area, and the entire
 separator. The exact boundary is recorded in
 [`index/human-proof-audit.md`](human-proof-audit.md).
 
-The local Lean/mathlib project is present in `formalization/`. Its bootstrap,
+The local Lean/mathlib project is present in `formalization`. Its bootstrap,
 finite root-counting measure identity, root-polynomial a.e. log identity,
 conditional `L1` area-transfer theorem, and fixed-disk planar logarithmic
 kernel `L1` continuity theorem compile. Finite root-log sums are also
 disk-integrable and continuous in `L1` under movement of their finitely many
-roots. Run
+roots, and the fixed-disk logarithmic kernel is now also packaged as a
+continuous/measurable `Lp`-valued map. The new Lean boundary modules make the
+remaining capacity-theory
+inputs explicit as structured, theorem-shaped interfaces: `CapacityGreen`,
+`GreenBalayage`, `EntireSeparator`, `ExternalInputs`, and `CapacityOne`; the
+positive-degree strict lemniscate infimum functional is now defined there,
+together with its nonnegativity and a generic infimum-zero lemma. The
+canonical theorem boundary is now named `capacityOne_conditional`, and it
+now takes an explicit stage-implementation record in addition to the named
+external inputs. Run
 `./scripts/build-lean-formalization.sh` from the root to build it with the
 repository-local toolchain; run the setup script first only on a fresh clone.
+`LogPotential.lean` now gives the actual logarithmic potential formula that
+PT1 and PT2 can state against.
+PT1 and PT2 now also carry explicit q.e. theorem fields, PT3 carries an
+explicit `IsPolar` predicate and a theorem-shaped area-zero field, and ENT now
+carries concrete differentiability, strip-boundedness, and divergence fields.
+`PotentialTheory.lean` now exposes all four remaining classical inputs as
+theorem-shaped wrappers and packages them into a single dependency bundle that
+the main proof can depend on directly. The bundle is grounded in the explicit
+logarithmic-potential API, and now also provides an implementation-facing
+theorem bundle plus bundle-level accessors for the wrapper theorems. ENT now
+also carries an explicit differentiability claim, exposed through the same
+bundle path as the other placeholders.
+`CapacityOne.lean` re-exports those wrappers through bundle-aware accessors.
+The new `PolynomialLevelBoundary` module now makes the strict/closed
+lemniscate conversion interface explicit as well. Capacity and filled-hull
+objects are fields of `CapacityOneInputs`, and the level-boundary facts are
+also an explicit input bundle. `CapacityOne.lean` now gives a concrete
+`SeparatorCertificate` and stage contracts for the separator, positive-potential, and equal-weight
+root-conversion stages. The root stage now uses an explicit
+`RootAreaTransferCertificate` carrying the finite-measure, target-potential,
+polynomial-log, sublevel, integrability, and error-budget data consumed by the
+area-transfer theorem.
+The exterior-circle witness now likewise exposes a finite list of exterior
+poles, positive weights, a common circle, and the finite PT2 balayage
+superposition. Its exceptional union is now derived from PT2's finite
+polar-union interface rather than supplied as a second polar assumption.
+`CapacityOneStageImplementation` is the plug-in record for those fields,
+while the infimum stage is a proved generic theorem. `CapacityOneProofData`
+now packages all records and `capacityOne_full` is the single full-theorem
+entry point once that package is populated.
+`GreenBalayage.lean` now also states the finite-polar-union property as an
+actual predicate implication.
+It now also includes a composition theorem showing that a populated stage
+implementation implies the infimum conclusion.
+The file also now exposes the closed-lemniscate companion theorem
+`capacityOne_conditional_closed`; neither theorem claims that the analytic
+stage implementation has already been populated.
+`RootApproximation.lean` now also has a concrete `L¹` strong-law specialization
+for the fixed-disk logarithmic kernel, together with the application-facing
+`exists_empiricalRootApproximation` wrapper and a deterministic finite-prefix
+extraction lemma for individual convergent sample paths.
+
+The structural overlay now passes a fresh repository-local Lean build. In
+particular, the conditional theorem `capacityOne_conditional` and the full
+entry point `capacityOne_full` (conditional on a populated
+`CapacityOneProofData` record) elaborate successfully. This verifies the
+dependency wiring and proof assembly, not the still-unpopulated analytic
+records themselves; the unconditional theorem remains unfinished.
+
+The current overlay still has extra compiler-scaffold inputs beyond PT1--PT3
+and ENT: capacity geometry, the level-boundary bundle, and the three stage
+implementation records. These are not accepted as the final dependency
+boundary. The active formalization target is to remove them from the final
+conditional theorem by proving their consequences locally from the four
+external interfaces and the elementary Lean library. The draft boundary is
+recorded in
+[`investigations/2026-07-12-lean-four-interface-draft.md`](../investigations/2026-07-12-lean-four-interface-draft.md).
 
 ## Historical working assumption
 
@@ -84,14 +150,14 @@ and realizes a harmonic-polynomial separator on the filled hull.
 
 ## Immediate next step
 
-Continue the Lean formalization with the elementary endgame, rather than the
-deep potential-theory interfaces. The finite root-counting, root-polynomial
-a.e.-log, and conditional area-transfer modules are complete. The next
-precise task is to package the fixed-disk logarithmic kernel as an integrable
-`Lp ℝ 1`-valued map, then use mathlib's Banach-valued strong law to obtain
-equal-weight empirical roots for a probability measure. The finite root-log
-sum continuity prerequisite is already compiled. The intended module order
-and scope are in [`formalization/README.md`](../formalization/README.md) and
+Continue the Lean formalization by filling the explicit stage implementation
+record with the separator, exterior-circle, positive-potential, and root
+approximation proofs. The finite root-counting, root-polynomial a.e.-log, and
+conditional area-transfer modules are complete. The fixed-disk logarithmic
+kernel is already packaged as an integrable `Lp ℝ 1`-valued map, with the
+Banach-valued strong-law bridge for equal-weight empirical roots. The intended
+module order and scope are in
+[`formalization/README.md`](../formalization/README.md) and
 [`index/lean-formalization-map.md`](lean-formalization-map.md).
 
 In parallel, any new mathematical review must check the four imported inputs
