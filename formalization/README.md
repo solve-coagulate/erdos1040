@@ -52,8 +52,10 @@ The human proof is documented in
 and audited in [`../index/human-proof-audit.md`](../index/human-proof-audit.md).
 It relies on four inputs not presently supplied by mathlib: equilibrium/Green
 theory (PT1), one-pole exterior balayage (PT2), polar-nullness (PT3), and the
-entire separator (ENT). Their exact Lean interfaces and the full module plan
-are in [`../index/lean-formalization-map.md`](../index/lean-formalization-map.md).
+entire separator (ENT). The active draft makes these the only external
+interfaces; the previous stage records are being removed from the final
+theorem boundary. Their exact Lean interfaces and the full module plan are in
+[`../index/lean-formalization-map.md`](../index/lean-formalization-map.md).
 
 Do not replace those interfaces with informal assumptions hidden in the final
 theorem. If an early module needs a temporary axiom, put it in a clearly named
@@ -112,35 +114,30 @@ and contain no potential-theory axioms:
   `polarSets_have_area_zero` field.
 - `Formalization/EHP/CapacityGreen.lean` names the capacity/log-capacity and
   equilibrium-measure boundary vocabulary needed by the final theorem as a
-  structured input, including explicit probability, q.e., and
-  potential-identity fields for PT1.
+  structured input, including explicit probability, exterior-domain,
+  positivity/continuity, q.e., and potential-identity fields for PT1.
 - `Formalization/EHP/GreenBalayage.lean` names the exterior balayage boundary
   vocabulary needed by the final theorem as a structured input, including the
-  probability, q.e. potential-identity, and finite-polar-union interfaces for
-  PT2. No pointwise balayage identity is exposed.
+  compact-set and exterior-pole hypotheses, probability, support, q.e.
+  potential-identity, and finite-polar-union interfaces for PT2. It also
+  proves the finite-superposition support, finite-mass, and nonzero-mass
+  lemmas. No pointwise balayage identity is exposed.
 - `Formalization/EHP/EntireSeparator.lean` names the entire-separator boundary
   vocabulary needed by the final theorem as a structured input, now as an
   explicit differentiability witness plus concrete strip and divergence
-  fields for ENT.
+  fields for ENT, including positive real-axis divergence rather than only
+  norm growth.
 - `Formalization/EHP/CapacityOne.lean` marks the final capacity-one theorem
   boundary and defines the positive-degree strict unit-lemniscate infimum
   functional. It proves its nonnegativity and the generic infimum-zero
-  argument, then gives a `SeparatorCertificate` and concrete contracts for the positive-
-  potential, and equal-weight root stages. The root stage now returns an
-  explicit `RootAreaTransferCertificate`, whose finite-measure, sublevel,
-  integrability, target-potential, polynomial-log, and error-budget fields feed
-  the existing area-transfer theorem. The exterior-circle certificate separately exposes finitely many
-  exterior poles, positive weights, a common circle, and the finite PT2
-  balayage superposition; its exceptional union is derived from PT2's finite
-  polar-union interface. A
-  `CapacityOneStageImplementation` record is the plug-in surface for those
-  three analytic stages; stage 4 is proved directly from the infimum lemma.
-  `CapacityOneProofData` packages that implementation with all external input
-  records, and `capacityOne_full` is the single full-theorem entry point.
-  The canonical theorem `capacityOne_conditional` therefore takes that
-  explicit implementation record, while
-  `capacityOne_conditional_closed` additionally takes the named
-  `PolynomialLevelBoundary.Theorems` bundle.
+  argument. The active four-interface section defines concrete separator,
+  finite-balayage, and positive-potential outputs, proves the finite-polar-
+  union and positivity steps locally, and includes the composition theorem
+  `capacityOne_from_four_interface_constructions`. The complete conditional
+  theorem is implemented in `CapacityOneFourInterfaceDraft.lean`. The older
+  `CapacityOneStageImplementation`
+  and `capacityOne_conditional`/`capacityOne_full` declarations remain as a
+  compiling migration scaffold and are not the final theorem boundary.
 - `Formalization/EHP/CapacityGreen.lean` puts capacity and filled-hull
   objects in `CapacityGreen.CapacityGeometry`; they are fields of
   `CapacityOneInputs`, not global or hidden oracles.
@@ -150,24 +147,39 @@ and contain no potential-theory axioms:
 The design trail is in
 [`../investigations/2026-07-11-lean-endgame-bootstrap.md`](../investigations/2026-07-11-lean-endgame-bootstrap.md).
 
-## Remaining implementation task
+## Remaining review task
 
-Continue the Lean formalization by filling the explicit records with actual
-proofs or attributed verified imports:
+The three construction conclusions used by the active four-interface
+composition layer are now implemented and compiled:
 
-1. Supply `CapacityOneStageImplementation`, expanding its three fields into
-   the separator, finite exterior-circle realization, positive-potential, and
-   equal-weight root arguments.
-2. Replace the PT1/PT2/PT3/ENT fields, the `CapacityGeometry` fields, the
-   `PolynomialLevelBoundary.Theorems` fields, and the `IsPolar` predicate with
-   local Lean proofs or attributed verified imports.
+1. construct the separator from ENT and PT1;
+2. construct the finite exterior-circle balayage approximation from the
+   Fourier identity and PT2;
+3. construct the root/area-transfer certificate from the positive finite
+   measure and the already compiled strong-law, support, `Lp`, and
+   polynomial-log infrastructure.
 
-The fixed-disk `Lp` strong-law bridge is already laid out in
-`EHP/RootApproximation`; its remaining use in the capacity-one stage is part
-of item 1. The current overlay has passed a fresh run of
-`./scripts/build-lean-formalization.sh`; the conditional capacity-one theorem
-and its full-theorem entry point compile, while the analytic dependency
-records remain unpopulated.
+The four PT1/PT2/PT3/ENT structures remain explicit attributed interfaces;
+they are not being silently treated as local proofs. The old
+`CapacityOneStageImplementation` records are retained only as migration
+scaffolding and are not an acceptable dependency of the final theorem.
+
+The complete local-construction draft is in the Lake import graph and includes
+the separator, rotated-strip estimate, interior-circle Fourier coefficient,
+circle Fubini, finite partition, and Lp/Fubini layers. These are compiled
+theorem bodies, not additional external assumptions. The draft also makes the
+filled-hull q.e. PT1 statement, common strong-law/support path, `Fin (n + 1)`
+root reindexing, and interior/exterior buffer split explicit.
+PT1 also explicitly records support of the equilibrium measure on `K`, which
+is required by the augmented finite measure used in the root stage.
+
+The fixed-disk `Lp` strong-law bridge is used by the compiled capacity-one
+stage. Checkpoint `c2b463e` passed a fresh run of
+`./scripts/build-lean-formalization.sh`; the current uncommitted
+four-interface refactor was verified at the earlier checkpoint. It removes
+the standalone polar axiom and compiler-checked the local infrastructure
+added at that point. The current interface expansion and complete draft pass
+have been compiler-tested in the full Lake build.
 
 The completed kernel design trail and next dependency are recorded in
 [`../investigations/2026-07-11-lean-planar-log-kernel.md`](../investigations/2026-07-11-lean-planar-log-kernel.md).

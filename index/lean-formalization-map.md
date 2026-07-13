@@ -6,10 +6,12 @@ This is a proof-engineering contract for the detailed human proof in
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
 The repository now has a local mathlib project in `formalization/` and a
 compiling endgame foundation: finite root-counting measures, root-polynomial
-factorization and a.e. log-product, and a conditional finite-measure
-area-transfer theorem. No theorem involving the capacity-one target or
-PT1--PT3/ENT has yet been formalized. Its purpose is to specify the exact
-interfaces the project must provide before the target theorem can compile.
+factorization and a.e. log-product, conditional finite-measure area transfer,
+the strict-sublevel variant, and the fixed-disk `Lp`/strong-law bridges. The
+four-interface overlay, complete construction stages, and root endgame compile
+in `CapacityOneFourInterfaceDraft.lean`, which is now in the normal Lake import
+graph. This map specifies the exact interfaces and remaining mathematical
+review obligations.
 
 ## Target Theorem
 
@@ -26,7 +28,7 @@ placeholders.
 
 | ID | Interface | Human source |
 | --- | --- | --- |
-| PT1 | Equilibrium measure of a nonpolar compact exists; at capacity one its logarithmic potential is zero q.e. on the compact and equals the exterior Green function. | Saff, arXiv:1010.3760, Theorem 1.12 and following Green-function discussion. |
+| PT1 | Equilibrium measure of a nonpolar compact exists and is supported on it; at capacity one its logarithmic potential is zero q.e. on the compact and filled hull, and equals the positive, continuous exterior Green function. | Saff, arXiv:1010.3760, Theorem 1.12 and following Green-function discussion. |
 | PT2 | For a filled compact `H` and one point `a in C\H`, exterior harmonic measure is a positive probability measure on `∂H` and satisfies `U^omega_a=log|.-a|-g(a)` q.e. on `H`. | Saff--Totik, Theorem II.4.4, p. 115; Pritsker, arXiv:math/0101166, (5.11). |
 | PT3 | A polar subset of `ℂ` has two-dimensional Lebesgue measure zero. | Ransford, §3.5. |
 | ENT | There is an entire `E`, real on `ℝ`, bounded on `{Re z>0, |Im z|≥π/2}`, and with `E(x)->∞` as `x->∞`. | Krishnapur--Lundberg--Ramachandran, arXiv:2503.18270, statement preceding (7). |
@@ -83,9 +85,10 @@ one theorem.
 
 ### `EHP/PolynomialLevelBoundary`
 
-- the zero-area theorem for the unit level set of a finite-root polynomial;
-- the strict-vs-closed lemniscate area identification used in the final
-  `mu(K)` conversion.
+This remains a useful independent local result, but the four-interface draft
+does not make it an external input: `EHP/AreaTransfer` now also proves a
+strict-sublevel estimate, and the root-polynomial a.e. identity handles the
+finite root set directly in the endgame.
 
 ### Implemented analytic foundation
 
@@ -98,8 +101,8 @@ one theorem.
    the arbitrary-center theorem `tendsto_eLpNorm_logKernel_restrict`.
 
 `EHP/RootApproximation` now packages the fixed-disk kernel as an integrable
-`Lp`-valued map and lays out the `ProbabilityTheory.strong_law_ae` bridge.
-Its remaining use in the capacity-one stage is tracked in
+`Lp`-valued map and supplies the `ProbabilityTheory.strong_law_ae` bridge used
+by the compiled capacity-one stage. Its design trail is tracked in
 [`investigations/2026-07-12-lean-empirical-strong-law.md`](../investigations/2026-07-12-lean-empirical-strong-law.md).
 
 ### `EHP/CapacityOne`
@@ -107,20 +110,22 @@ Its remaining use in the capacity-one stage is tracked in
 The final file imports the preceding modules and follows the four numbered
 sections of the detailed human proof: separator, exterior-circle realization,
 positivity-to-roots conversion, and the infimum conclusion. It defines the
-positive-degree strict lemniscate infimum, proves its nonnegativity, and gives
-the concrete `SeparatorStageConclusion`,
-`PositivePotentialStageConclusion`, and `RootApproximationStageConclusion`
-contracts. `CapacityOneStageImplementation` is the explicit plug-in record;
-the infimum stage and final composition are genuine theorem bodies. The
-remaining stage fields and the named PT1--PT3/ENT, capacity-geometry,
-level-boundary, and polar interfaces still require proofs or attributed
-imports.
+positive-degree strict lemniscate infimum and proves its nonnegativity. The
+active overlay defines concrete `SeparatorOutput`, `FiniteBalayageOutput`,
+and `PositivePotentialWitnessExternal` types; the finite-polar-union,
+positivity, and composition steps compile. The complete four-interface
+construction theorem is implemented in
+`CapacityOneFourInterfaceDraft.lean` and depends on PT1--PT3 and ENT only.
+The old stage implementation records remain only as a compiling migration
+scaffold.
 
 ### Boundary vocabulary modules
 
 - `EHP/CapacityGreen` for the explicit capacity-geometry record, filled hull,
   equilibrium measure, and PT1
-- `EHP/GreenBalayage` for PT2 and the balayage vocabulary
+- `EHP/GreenBalayage` for PT2 and the balayage vocabulary, including explicit
+  compact-set/exterior-pole hypotheses, the support field, and locally proved
+  finite-superposition mass/support lemmas
 - `EHP/EntireSeparator` for ENT and separator vocabulary, including the
   differentiability witness for the entire separator
 - `EHP/ExternalInputs` for the remaining generic explicit classical input PT3

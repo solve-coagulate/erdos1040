@@ -15,27 +15,25 @@ This module is a dependency boundary, not a proof. It makes the remaining
 classical inputs explicit in Lean so the final capacity-one theorem cannot
 silently absorb them as hidden assumptions.
 
-PT1, PT2, and ENT now have dedicated boundary modules of their own; this file
-keeps only the remaining generic placeholder needed by the final theorem.
-Any imported theorem from outside this repository must be attributed in the
-module header and in the bibliography or source notes that govern the import.
+PT1, PT2, and ENT have dedicated boundary modules of their own; this file
+defines the PT3 interface and owns the polar predicate shared by all four
+interfaces. Any imported theorem from outside this repository must be
+attributed in the module header and in the bibliography or source notes that
+govern the import.
 -/
 
 namespace Formalization.EHP
 
-/-- The predicate that will eventually mark a set as polar. This is an
-interface placeholder, not a proof. The intended mathematical notion is the
-standard logarithmic-potential notion; the PT3 nullness result is attributed
-to Ransford, *Potential Theory in the Complex Plane*, §3.5 in
-`index/lean-formalization-map.md`. -/
-axiom IsPolar : Set ℂ → Prop
-
 namespace ExternalInputs
 
-/-- PT3 boundary input: polar sets have planar area zero. -/
+/-- PT3 boundary input: polar sets have planar area zero. The predicate is a
+field of PT3 so PT1, PT2, and PT3 cannot silently use different notions of
+polar exceptional set. -/
 structure PT3 where
+  /-- The standard polar-set predicate used by all four interfaces. -/
+  isPolar : Set ℂ → Prop
   /-- Polar sets have planar area zero. -/
-  polarSets_have_area_zero : ∀ S : Set ℂ, IsPolar S → volume S = 0
+  polarSets_have_area_zero : ∀ S : Set ℂ, isPolar S → volume S = 0
 
 end ExternalInputs
 

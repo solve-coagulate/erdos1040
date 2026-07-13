@@ -212,6 +212,22 @@ theorem exists_prefix_within_of_tendsto {E : Type*} [PseudoMetricSpace E]
     exact h δ hδ
   exact Filter.Eventually.exists hev
 
+/-- A convergent sequence has a positive-index prefix within every positive
+tolerance. The positivity condition is needed because the empirical average
+uses `(n : ℝ)⁻¹`; the zero-index prefix is not a valid root family. -/
+theorem exists_positive_prefix_within_of_tendsto
+    {E : Type*} [PseudoMetricSpace E]
+    {f : ℕ → E} {y : E} (h : Filter.Tendsto f Filter.atTop (𝓝 y))
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∃ n : ℕ, 0 < n ∧ dist (f n) y < δ := by
+  have hdist : ∀ᶠ n : ℕ in Filter.atTop, dist (f n) y < δ := by
+    rw [Metric.tendsto_nhds] at h
+    exact h δ hδ
+  have hpos : ∀ᶠ n : ℕ in Filter.atTop, 0 < n := by
+    exact eventually_atTop.2 ⟨1, fun n hn => hn⟩
+  rcases (hdist.and hpos).exists with ⟨n, hn_dist, hn_pos⟩
+  exact ⟨n, hn_pos, hn_dist⟩
+
 /-- A concrete finite empirical prefix exists along any strong-law sample path
 at any requested `L¹` tolerance. The prefix indices are the repeated roots
 that will form the finite root family in the next endgame layer. -/
@@ -237,6 +253,75 @@ theorem exists_logKernel_empirical_prefix_of_path
           (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ) < δ := by
   exact exists_prefix_within_of_tendsto hω δ hδ
 
+/-- The positive-index form of the empirical-prefix extraction theorem. -/
+theorem exists_positive_logKernel_empirical_prefix_of_path
+    {Ω : Type u} [MeasurableSpace Ω]
+    (R : ℝ) (hR : 0 ≤ R) (μ : Measure ℂ)
+    [IsProbabilityMeasure μ] (X : ℕ → Ω → ℂ) (ω : Ω)
+    (hω : Filter.Tendsto
+      (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+        (∑ i ∈ Finset.range n,
+          (memLp_logKernelLp R hR (X i ω)).toLp
+            (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+      Filter.atTop
+      (𝓝 (∫ a, (memLp_logKernelLp R hR a).toLp
+        (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ)))
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∃ n : ℕ, 0 < n ∧
+      dist ((n : ℝ)⁻¹ •
+        (∑ i ∈ Finset.range n,
+          (memLp_logKernelLp R hR (X i ω)).toLp
+            (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+        (∫ a, (memLp_logKernelLp R hR a).toLp
+          (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ) < δ := by
+  exact exists_positive_prefix_within_of_tendsto hω δ hδ
+
+/-- The strong-law specialization yields an actual positive finite empirical
+prefix, not merely an almost-everywhere convergence statement. -/
+theorem exists_positive_empirical_logKernel_prefix
+    (R : ℝ) (hR : 0 ≤ R) (μ : Measure ℂ)
+    [IsProbabilityMeasure μ]
+    (hf : Integrable (fun a : ℂ ↦
+      (memLp_logKernelLp R hR a).toLp
+        (fun z : ℂ ↦ Real.log ‖z - a‖)) μ)
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∃ Ω : Type, ∃ _ : MeasurableSpace Ω, ∃ P : Measure Ω,
+      ∃ X : ℕ → Ω → ℂ, ∃ ω : Ω, ∃ n : ℕ,
+        0 < n ∧
+        dist ((n : ℝ)⁻¹ •
+          (∑ i ∈ Finset.range n,
+            (memLp_logKernelLp R hR (X i ω)).toLp
+              (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+          (∫ a, (memLp_logKernelLp R hR a).toLp
+            (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ) < δ := by
+  rcases exists_empiricalRootApproximation R hR μ hf with
+    ⟨Ω, mΩ, P, X, hXmeas, hXlaw, hXindep, hP, hstrong⟩
+  obtain ⟨ω, hω⟩ := hstrong.frequently.exists
+  rcases exists_positive_logKernel_empirical_prefix_of_path
+      R hR μ X ω hω δ hδ with ⟨n, hn, hdist⟩
+  exact ⟨Ω, mΩ, P, X, ω, n, hn, hdist⟩
+
+/-- An i.i.d. sampling path can be chosen with every sample in a full-measure
+support set. This is the support-on-`K` step needed before turning a positive
+empirical prefix into a root family. -/
+theorem exists_sample_path_all_mem_of_measure_zero_compl
+    {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] (μ : Measure ℂ)
+    (X : ℕ → Ω → ℂ) (hXmeas : ∀ i, Measurable (X i))
+    (hXlaw : ∀ i, ProbabilityTheory.HasLaw (X i) μ P)
+    (K : Set ℂ) (hK : μ Kᶜ = 0) :
+    ∃ ω : Ω, ∀ i, X i ω ∈ K := by
+  have hKae : ∀ᵐ z ∂μ, z ∈ K := by
+    apply ae_iff.2
+    change μ Kᶜ = 0
+    exact hK
+  have hi : ∀ i, ∀ᵐ ω ∂P, X i ω ∈ K := by
+    intro i
+    exact (hXlaw i).measurePreserving (hXmeas i) |>.quasiMeasurePreserving.tendsto_ae hKae
+  have hall : ∀ᵐ ω ∂P, ∀ i, X i ω ∈ K := ae_all_iff.2 hi
+  obtain ⟨ω, hω⟩ := hall.frequently.exists
+  exact ⟨ω, hω⟩
+
 /-- The finite logarithmic potential associated with a root family. -/
 noncomputable def rootLogSum {n : ℕ} (roots : Fin n → ℂ) : ℂ → ℝ :=
   fun z ↦ ∑ i, Real.log ‖z - roots i‖
@@ -248,6 +333,54 @@ theorem integrable_rootLogSum_restrict (R : ℝ) {n : ℕ} (roots : Fin n → �
   intro i _
   exact (locallyIntegrable_log_norm_sub (roots i)).integrableOn_isCompact
     (isCompact_closedBall (0 : ℂ) R)
+
+/-- The finite root-log sum is an `L¹` representative on every closed disk.
+This is the concrete `MemLp` instance needed when the empirical `Lp` average
+is compared with the polynomial logarithm. -/
+theorem memLp_rootLogSum_restrict (R : ℝ) {n : ℕ} (roots : Fin n → ℂ) :
+    MemLp (rootLogSum roots) 1
+      (volume.restrict (Metric.closedBall 0 R)) := by
+  exact memLp_one_iff_integrable.mpr (integrable_rootLogSum_restrict R roots)
+
+/-- Scalar `L¹` distance is exactly the metric distance between the associated
+`Lp` classes. This is the conversion needed after extracting an empirical
+prefix from the Banach-valued strong law. -/
+theorem integral_abs_sub_eq_dist_toLp
+    {α : Type*} [MeasurableSpace α] (μ : Measure α)
+    (f g : α → ℝ)
+    (hf : MemLp f 1 μ) (hg : MemLp g 1 μ)
+    (hfg : Integrable (fun x ↦ f x - g x) μ) :
+    (∫ x, |f x - g x| ∂μ) =
+      dist (hf.toLp f) (hg.toLp g) := by
+  letI : Fact (1 ≤ (1 : ℝ≥0∞)) := ⟨by norm_num⟩
+  rw [Lp.dist_def]
+  have hnorm :
+      eLpNorm (⇑(hf.toLp f) - ⇑(hg.toLp g)) 1 μ =
+        eLpNorm (fun x ↦ f x - g x) 1 μ := by
+    apply eLpNorm_congr_ae
+    filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hfx hgx
+    simp [hfx, hgx]
+  rw [hnorm, eLpNorm_one_eq_lintegral_enorm]
+  rw [← ofReal_integral_norm_eq_lintegral_enorm hfg]
+  simp only [Real.norm_eq_abs]
+  rw [ENNReal.toReal_ofReal]
+  exact integral_nonneg_of_ae (Filter.Eventually.of_forall fun x => abs_nonneg _)
+
+/-- Specialization of the `Lp`/scalar distance identity to a finite root-log
+sum. The target representative is kept abstract so this lemma can be used
+for either a normalized logarithmic potential or an empirical average. -/
+theorem integral_abs_sub_rootLogSum_eq_dist_toLp
+    (R : ℝ) {n : ℕ} (roots : Fin n → ℂ) (f : ℂ → ℝ)
+    (hf : MemLp f 1 (volume.restrict (Metric.closedBall 0 R)))
+    (hfg : Integrable (fun z ↦ f z - rootLogSum roots z)
+      (volume.restrict (Metric.closedBall 0 R))) :
+    (∫ z, |f z - rootLogSum roots z|
+      ∂(volume.restrict (Metric.closedBall 0 R))) =
+      dist (hf.toLp f)
+        ((memLp_rootLogSum_restrict R roots).toLp (rootLogSum roots)) := by
+  exact integral_abs_sub_eq_dist_toLp
+    (volume.restrict (Metric.closedBall 0 R)) f (rootLogSum roots) hf
+    (memLp_rootLogSum_restrict R roots) hfg
 
 /-- The `L1` distance between two finite root-log sums is bounded by the sum
 of the distances of the individual logarithmic kernels. -/

@@ -31,22 +31,59 @@ structure CapacityGeometry where
   filledHull : Set ℂ → Set ℂ
 
 /-- PT1: equilibrium/Green theory boundary input. -/
-structure PT1 where
+structure PT1 (isPolar : Set ℂ → Prop) where
+  /-- Logarithmic capacity in the normalization used by the target theorem. -/
+  logCapacity : Set ℂ → ℝ
+  /-- Filled polynomial hull of a planar set. -/
+  filledHull : Set ℂ → Set ℂ
+  /-- The filled hull of a compact set is compact. -/
+  filledHull_isCompact : ∀ K : Set ℂ, IsCompact K → IsCompact (filledHull K)
+  /-- The compact set is contained in its filled hull. -/
+  subset_filledHull : ∀ K : Set ℂ, K ⊆ filledHull K
+  /-- The outer boundary of the filled hull lies in the original compact. -/
+  frontier_filledHull_subset : ∀ K : Set ℂ, frontier (filledHull K) ⊆ K
+  /-- Filling does not change logarithmic capacity. -/
+  logCapacity_filledHull : ∀ K : Set ℂ, logCapacity (filledHull K) = logCapacity K
   /-- The equilibrium measure for the compact input. -/
   equilibriumMeasure : Set ℂ → Measure ℂ
   /-- The equilibrium measure is a probability measure for each compact input. -/
   equilibriumMeasure_isProbability : ∀ K : Set ℂ, IsProbabilityMeasure (equilibriumMeasure K)
+  /-- The equilibrium measure is carried by the compact input. -/
+  equilibriumMeasure_supportedOnK : ∀ K : Set ℂ,
+    equilibriumMeasure K Kᶜ = 0
   /-- The Green function at infinity for the filled compact. -/
   greenFunction : Set ℂ → ℂ → ℝ
   /-- The domain on which the equilibrium-potential/Green identity is used. -/
   greenDomain : Set ℂ → Set ℂ
+  /-- For the filled hull, the Green domain is exactly the exterior. -/
+  greenDomain_eq_filledHull_compl :
+    ∀ K : Set ℂ, greenDomain K = (filledHull K)ᶜ
   /-- The Green domain lies outside the compact input. -/
   greenDomain_subset_compl : ∀ K : Set ℂ, greenDomain K ⊆ Kᶜ
+  /-- The Green function is strictly positive in the exterior. -/
+  greenFunction_pos_on_compl :
+    ∀ K : Set ℂ, ∀ z : ℂ, z ∉ filledHull K → 0 < greenFunction K z
+  /-- The Green function is continuous throughout the exterior. -/
+  greenFunction_continuousOn_compl :
+    ∀ K : Set ℂ, ContinuousOn (greenFunction K) (filledHull K)ᶜ
   /-- The equilibrium potential vanishes q.e. on the compact. -/
   equilibriumPotential_qe :
     ∀ K : Set ℂ,
-      ∃ N : Set ℂ, IsPolar N ∧
+      ∃ N : Set ℂ, isPolar N ∧
         ∀ z : ℂ, z ∈ K \ N → logPotential (equilibriumMeasure K) z = 0
+  /-- The equilibrium potential also vanishes q.e. on the filled hull. -/
+  equilibriumPotential_filledHull_qe :
+    ∀ K : Set ℂ,
+      ∃ N : Set ℂ, isPolar N ∧
+        ∀ z : ℂ, z ∈ filledHull K \ N →
+          logPotential (equilibriumMeasure K) z = 0
+  /-- The same filled-hull q.e. set carries the Bochner integrability of the
+      equilibrium logarithmic kernel used in finite-measure buffers. -/
+  equilibriumPotential_filledHull_qe_integrable :
+    ∀ K : Set ℂ,
+      ∀ z : ℂ, z ∈ filledHull K \
+        (Classical.choose (equilibriumPotential_filledHull_qe K)) →
+        Integrable (fun w : ℂ ↦ Real.log ‖z - w‖) (equilibriumMeasure K)
   /-- The equilibrium potential identity against the Green function. -/
   equilibriumPotential_eq_green :
     ∀ K : Set ℂ, ∀ z : ℂ, z ∈ greenDomain K →

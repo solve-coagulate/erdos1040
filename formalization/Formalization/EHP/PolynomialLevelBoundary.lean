@@ -10,11 +10,10 @@ set_option linter.style.header false
 /-!
 # Polynomial level-boundary zero area
 
-This module records the strict/closed lemniscate boundary interface used in
-the capacity-one endgame. The human proof uses the fact that the level set
-`‖p z‖ = 1` of a nonconstant polynomial has planar area zero. That theorem is
-not yet formalized here, so the interface is kept explicit rather than hidden
-inside the final capacity-one theorem.
+This module records an optional strict/closed lemniscate boundary result used
+by the legacy scaffold. The four-interface endgame uses the strict-sublevel
+area-transfer theorem and the finite-root a.e. logarithmic identity instead,
+so this module is not an external dependency of the target theorem.
 -/
 
 open MeasureTheory

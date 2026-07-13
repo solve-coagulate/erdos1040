@@ -62,4 +62,29 @@ theorem ae_log_norm_eval_rootPolynomial {n : ℕ} (roots : Fin n → ℂ) :
   intro i hzi
   exact hz ⟨i, hzi.symm⟩
 
+/-- The strict unit sublevel set agrees almost everywhere with the strict
+negative logarithmic sublevel set. The only discarded points are the finite
+root set, where the real-valued Lean convention for `Real.log 0` is not the
+mathematical extended-real convention. -/
+theorem ae_unit_sublevel_iff_log_sublevel {n : ℕ}
+    (roots : Fin n → ℂ) :
+    {z : ℂ | ‖(rootPolynomial roots).eval z‖ < 1} =ᵐ[volume]
+      {z : ℂ | Real.log ‖(rootPolynomial roots).eval z‖ < 0} := by
+  have h_range_zero : volume (Set.range roots) = 0 :=
+    (Set.finite_range roots).measure_zero volume
+  have h_ae : ∀ᵐ z ∂volume, z ∉ Set.range roots := by
+    apply ae_iff.2
+    simpa only [Set.mem_setOf_eq, not_not, Set.setOf_mem_eq] using h_range_zero
+  filter_upwards [h_ae] with z hz
+  have hne_root : ∀ i, z ≠ roots i := by
+    intro i hzi
+    exact hz ⟨i, hzi.symm⟩
+  have hne_eval : (rootPolynomial roots).eval z ≠ 0 := by
+    rw [eval_rootPolynomial]
+    exact Finset.prod_ne_zero_iff.mpr
+      (fun i _hi => sub_ne_zero.mpr (hne_root i))
+  have hnorm : 0 < ‖(rootPolynomial roots).eval z‖ :=
+    norm_pos_iff.mpr hne_eval
+  exact propext (Real.log_neg_iff hnorm).symm
+
 end Formalization.EHP

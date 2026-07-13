@@ -2,9 +2,10 @@
 
 ## Handoff summary
 
-The repository has an internally audited **human proof candidate** for the
-arbitrary compact capacity-one theorem. It is not yet a compiled Lean proof,
-independently refereed result, or a claim of publication priority. The proof
+The repository has an internally audited **human proof candidate** and a
+compiled conditional Lean theorem for the arbitrary compact capacity-one
+theorem. It is not an independently refereed result or a claim of publication
+priority. The proof
 is complete relative to four named classical inputs: equilibrium/Green theory,
 one-pole exterior balayage, polar sets having zero planar area, and the entire
 separator. The exact boundary is recorded in
@@ -69,20 +70,80 @@ for the fixed-disk logarithmic kernel, together with the application-facing
 `exists_empiricalRootApproximation` wrapper and a deterministic finite-prefix
 extraction lemma for individual convergent sample paths.
 
-The structural overlay now passes a fresh repository-local Lean build. In
-particular, the conditional theorem `capacityOne_conditional` and the full
-entry point `capacityOne_full` (conditional on a populated
-`CapacityOneProofData` record) elaborate successfully. This verifies the
-dependency wiring and proof assembly, not the still-unpopulated analytic
-records themselves; the unconditional theorem remains unfinished.
+The full current repository-local Lean build passes. The complete
+`CapacityOneFourInterfaceDraft.lean` is now in the normal `Formalization`
+import graph and compiles through
+`capacityOne_conditional_four_interfaces_draft`. Lean's declaration audit for
+that theorem reports only `propext`, `Classical.choice`, and `Quot.sound`; no
+`sorryAx` or project-defined axiom occurs. The earlier checkpoint commit
+`c2b463e` also passes a fresh build. The four-interface refactor removed the
+standalone `IsPolar` axiom and threaded the PT3 predicate through PT1 and PT2.
+The new output types, derived
+finite-polar-union theorem, local positivity/sign argument, strict-sublevel
+area bridge, entire-function mean-value lemmas, positive empirical-prefix
+extraction, support-path selection lemma, and scalar `Lp`/integral distance
+identity compile in the current tree; remaining diagnostics are linter
+warnings and pre-existing header-style notices.
+PT2 now also explicitly supplies support of each harmonic measure, and the
+finite-superposition support, finite-mass, and nonzero-mass lemmas compile
+locally from that interface.
+The PT2 probability/support/q.e. fields now explicitly require compact `K`
+and an exterior pole. `CapacityOne` also contains a compiling finite-circle
+output assembler that derives the polar/q.e. data from PT2 once the local
+Fourier approximation estimate is supplied.
 
-The current overlay still has extra compiler-scaffold inputs beyond PT1--PT3
-and ENT: capacity geometry, the level-boundary bundle, and the three stage
-implementation records. These are not accepted as the final dependency
-boundary. The active formalization target is to remove them from the final
-conditional theorem by proving their consequences locally from the four
-external interfaces and the elementary Lean library. The draft boundary is
-recorded in
+The ENT boundary now additionally records positive real-axis divergence of
+`(E x).re`; norm divergence alone would not justify the positive threshold in
+the separator construction.
+
+The PT1 draft boundary now also records that the Green domain is the filled
+hull complement and that the Green function is positive and continuous there,
+which are used by the locally drafted exterior-buffer construction. It now
+also exposes the equilibrium-potential q.e. statement on the filled hull,
+which is needed to control the interior part of the finite-disk buffer, and
+explicit support of the equilibrium measure on `K`, which is needed for the
+augmented root measure.
+
+The root draft now explicitly distinguishes normalized sampling potentials from
+the original finite-measure potential and scales the `Lp` empirical average by
+`(τ Set.univ).toReal` before area transfer.
+
+The requested complete proof-chain draft is now written and compiled in
+[`formalization/Formalization/EHP/CapacityOneFourInterfaceDraft.lean`](../formalization/Formalization/EHP/CapacityOneFourInterfaceDraft.lean).
+It is included in the Lake import graph. The draft pass also corrected the
+shared strong-law/support path selection and the positive-prefix-to-`Fin
+(n + 1)` root-family conversion; both now compile.
+
+The subsequent pass enlarged the root integration disk beyond the
+support disk, exposed the filled-hull equilibrium correction in the buffer,
+and made the strict unit-sublevel containment explicit. The finite-circle
+stage is now compiled. The remaining work is mathematical review of the four
+external interfaces and any cleanup of non-fatal linter warnings.
+
+The separator draft now also chooses its real parameter beyond explicit
+strip-area and height cutoffs. Positive real-axis divergence is used with both
+cutoffs; mere positivity of the selected parameter is no longer being used to
+justify the area estimate.
+The centered-sublevel transfer now explicitly uses the equilibrium support
+event when integrating the Taylor error, and the strip-area lemma has an
+explicit geometric area contract.
+The root `Lp` contracts now explicitly carry the normalization equation
+`μ = (τ Set.univ)⁻¹ • τ`; they no longer treat the sampling measure as an
+arbitrary probability measure.
+The extracted prefix tolerance is also now proportional to
+`(τ Set.univ).toReal`, so the subsequent unscaled `L¹` error budget is valid
+for arbitrary positive finite mass.
+
+The final four-interface theorem is now proved conditionally in Lean as
+`capacityOne_conditional_four_interfaces_draft`. The older
+`capacityOne_conditional` and `capacityOne_full` entry points remain the
+legacy scaffold and still accept the old stage implementation bundle; they are
+not the dependency boundary of the new theorem.
+
+The new theorem has no extra compiler-scaffold inputs beyond the explicit
+`CapacityOneExternalInputs` bundle containing PT1--PT3 and ENT. The older
+scaffold records remain for migration only. The verified dependency boundary
+is recorded in
 [`investigations/2026-07-12-lean-four-interface-draft.md`](../investigations/2026-07-12-lean-four-interface-draft.md).
 
 ## Historical working assumption
@@ -150,17 +211,15 @@ and realizes a harmonic-polynomial separator on the filled hull.
 
 ## Immediate next step
 
-Continue the Lean formalization by filling the explicit stage implementation
-record with the separator, exterior-circle, positive-potential, and root
-approximation proofs. The finite root-counting, root-polynomial a.e.-log, and
-conditional area-transfer modules are complete. The fixed-disk logarithmic
-kernel is already packaged as an integrable `Lp ℝ 1`-valued map, with the
-Banach-valued strong-law bridge for equal-weight empirical roots. The intended
-module order and scope are in
+Review the mathematical correctness and exact literature attribution of PT1,
+PT2, PT3, and ENT, then clean up non-fatal linter warnings if desired. The
+separator, finite exterior-circle realization, positive-potential construction,
+root approximation, and infimum conclusion now compile. The intended module
+order and scope are in
 [`formalization/README.md`](../formalization/README.md) and
 [`index/lean-formalization-map.md`](lean-formalization-map.md).
 
-In parallel, any new mathematical review must check the four imported inputs
+Any mathematical review must check the four imported inputs
 against their cited sources, with special attention to normalizations and
 quasi-everywhere exceptional sets. The finite-pole construction intentionally
 avoids measure-level q.e. interchange; see
@@ -169,5 +228,6 @@ avoids measure-level q.e. interchange; see
 ## Review scope
 
 The Green-level route remains a useful historical comparison but is not needed
-for the theorem. The only remaining work is independent verification of the
-new external-circle proof's standard separator and balayage inputs.
+for the theorem. The remaining substantive work is independent verification
+and attribution of the four external interfaces; Lean has verified the local
+conditional implication given those interfaces.
