@@ -31,3 +31,11 @@ The following working notes were ingested into the library. They are provenance 
 ## Use
 
 Reference this page when you need the names of the working notes that produced the extraction.
+
+## Archived external dependency sources
+
+The freely available source papers used for the separate PT1--PT3/ENT audit
+are archived in [`raw/references/`](../raw/references/).  The archive README
+records URLs, roles, and hashes.  These files are source material for
+normalization and attribution; they do not replace a proof or source-to-field
+audit.

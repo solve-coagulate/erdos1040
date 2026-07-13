@@ -71,3 +71,11 @@ All source statements, proof sketches, abandoned routes, examples, reviewer
 instructions, and bibliography entries that can guide future work have a
 structured destination. The raw files remain as an immutable archive for
 exceptional provenance checks only.
+
+## `raw/references/`
+
+The external papers and KLR TeX source archived under `raw/references/` are
+provenance resources for the dependency-proof work.  Their roles,
+download URLs, hashes, and copyright caveat are recorded in
+[`raw/references/README.md`](../raw/references/README.md).  They are not
+treated as mathematical authority without the field-by-field source audit.

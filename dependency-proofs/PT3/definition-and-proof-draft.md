@@ -1,0 +1,54 @@
+# PT3 polar-nullness definition and proof draft
+
+## Status
+
+needs-check: the human proof is standard once the subharmonic-function
+library is fixed, but the current mathlib checkout has no ready-made
+logarithmic-potential Subharmonic API. This is a formalization dependency,
+not a reason to weaken the predicate.
+
+## Definition to audit
+
+Use the classical definition: Polar(S) means that there exists a subharmonic
+u with values in the extended reals, not identically minus infinity, such
+that S is contained in the minus-infinity locus of u. The extended-real
+codomain and the non-identically-minus-infinity clause are essential.
+
+A predicate such as S = empty would prove area-nullness but would not match
+the exceptional sets in PT1 or PT2.
+
+## Complete human proof of area-nullness
+
+Assume Polar(S), witnessed by u. A subharmonic function which is not
+identically minus infinity is locally integrable in planar Lebesgue measure.
+On every compact disk D, u is therefore finite almost everywhere. Hence
+
+    area({z in D | u(z) = -infinity}) = 0.
+
+Indeed, positive area of this set would make the negative part nonintegrable,
+contradicting local integrability. Since S is contained in that level set and
+the plane is a countable union of compact disks, area(S) = 0.
+
+## Finite-union closure
+
+If S and T are polar, the standard closure theorem for polar sets says that
+S union T is polar. In the witness formulation this is obtained from a
+suitable regularized sum of the two subharmonic witnesses, or directly from
+the standard capacity characterization. The proof must preserve the
+non-identically-minus-infinity condition.
+
+Finite-union closure belongs in PT2 because the main interface uses it to
+combine finitely many one-pole exceptional sets. PT3 supplies the shared
+predicate and the area-null theorem.
+
+## Lean work packages
+
+1. Define an extended-real subharmonic predicate on open disks.
+2. Prove local integrability away from the identically-minus-infinity case.
+3. Prove the minus-infinity level set is null.
+4. Lift disk-local nullness to the plane by countable exhaustion.
+5. Prove finite-union closure or import it with an explicit source adapter.
+
+Until these are complete, ExternalInputs.PT3 must remain an explicit
+interface. No degenerate predicate or global axiom is an acceptable
+implementation.

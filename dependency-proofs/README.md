@@ -17,7 +17,17 @@ Each folder should contain:
 2. a proof plan with exact intermediate lemmas;
 3. investigations recording attempted arguments and failures;
 4. only then, a Lean implementation that constructs the corresponding
-   boundary structure without `axiom`, `sorry`, or `admit`.
+boundary structure without `axiom`, `sorry`, or `admit`.
+
+The current source-normalized drafts are:
+
+- ENT/source-normalization.md;
+- PT3/definition-and-proof-draft.md;
+- PT1/source-normalization-and-proof-draft.md;
+- PT2/source-normalization-and-proof-draft.md.
+
+These are complete mathematical proof drafts with formalization blockers
+stated rather than hidden as assumptions.
 
 The Lean staging modules are under
 `formalization/Formalization/EHP/Dependencies/`. They expose only explicit
