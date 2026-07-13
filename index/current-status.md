@@ -96,6 +96,11 @@ The ENT boundary now additionally records positive real-axis divergence of
 `(E x).re`; norm divergence alone would not justify the positive threshold in
 the separator construction.
 
+A field-usage audit found that the separate norm-divergence field was not used
+by the final theorem; it and its unused helper/wrapper have been removed from
+ENT. The exact external boundary now contains only the growth contract used
+by the active separator proof.
+
 The PT1 draft boundary now also records that the Green domain is the filled
 hull complement and that the Green function is positive and continuous there,
 which are used by the locally drafted exterior-buffer construction. It now
@@ -119,6 +124,29 @@ support disk, exposed the filled-hull equilibrium correction in the buffer,
 and made the strict unit-sublevel containment explicit. The finite-circle
 stage is now compiled. The remaining work is mathematical review of the four
 external interfaces and any cleanup of non-fatal linter warnings.
+
+The 2026-07-13 interface audit found and repaired a real normalization gap:
+the PT1 zero-potential and Green identities, and the PT2 balayage identity,
+now require compact `K` with `capacity K = 1`. The ambiguous placeholder name
+`logCapacity` was renamed to `capacity`; the ordinary logarithmic-potential
+identities are therefore not being asserted at the wrong numerical level.
+The remaining review must still check the domain of the preliminary
+equilibrium fields against the cited literature. The PT1/PT2 probability and
+support fields now also require capacity one, and the filled-hull frontier
+field requires compactness. The field-by-field checklist is maintained in
+[`index/lean-interface-correspondence.md`](lean-interface-correspondence.md);
+it records the corrected compact-input boundary and the remaining source-
+correspondence obligations.
+
+The Green positivity and continuity fields, and capacity preservation under
+filled hull, have now also been narrowed to the compact capacity-one domain
+used by the proof. This avoids presenting totalized defaults as if they were
+direct statements of the cited Green-function theory.
+
+The audit module now includes `pt1_sanity_nonempty`, a deliberately
+capacity-zero PT1 model. Its declaration audit has no `sorryAx`; this is only
+a non-vacuity sanity check for the repaired interface, not a construction of
+the mathematical PT1 input or of the full external bundle.
 
 The separator draft now also chooses its real parameter beyond explicit
 strip-area and height cutoffs. Positive real-axis divergence is used with both
@@ -145,6 +173,15 @@ The new theorem has no extra compiler-scaffold inputs beyond the explicit
 scaffold records remain for migration only. The verified dependency boundary
 is recorded in
 [`investigations/2026-07-12-lean-four-interface-draft.md`](../investigations/2026-07-12-lean-four-interface-draft.md).
+
+Two publication-style manuscripts now live in `paper/`: the theorem-first
+[`main.tex`](../paper/main.tex) and the formalization companion
+[`formalization.tex`](../paper/formalization.tex), with shared bibliography in
+[`references.bib`](../paper/references.bib).  The theorem-first manuscript now
+contains a complete human-readable proof conditional on PT1--PT3 and ENT,
+rather than only a proof outline.  The refreshed `main.pdf` builds locally
+with Tectonic; both manuscripts remain explicitly conditional research reports,
+not claims of an unconditional theorem.
 
 ## Historical working assumption
 
@@ -218,6 +255,12 @@ root approximation, and infimum conclusion now compile. The intended module
 order and scope are in
 [`formalization/README.md`](../formalization/README.md) and
 [`index/lean-formalization-map.md`](lean-formalization-map.md).
+
+The broader refactor, external-interface, paper, and public-release plan is
+now recorded in [`index/research-agenda.md`](research-agenda.md). In
+particular, the current repository may be released as a clearly labeled
+conditional research artifact, but it is not yet ready to claim an
+unconditional fully formalized theorem or publication priority.
 
 Any mathematical review must check the four imported inputs
 against their cited sources, with special attention to normalizations and

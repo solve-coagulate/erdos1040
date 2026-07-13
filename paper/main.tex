@@ -1,0 +1,1159 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\caplog}{\operatorname{logcap}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title{\textbf{The Capacity-One Erdős--Herzog--Piranian\\
+Lemniscate Problem: A Conditional Exterior-Circle Reduction}}
+\author{Ben Burns \and Codex (GPT-5)\\
+\small Independent research collaboration}
+\date{Draft manuscript --- \today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We prove that the arbitrary compact capacity-one assertion follows from four
+explicit external inputs.  For a compact set $K\subset\C$, let
+$\mu(K)$ be the infimum of the planar areas of strict unit lemniscates of
+monic polynomials whose roots lie in $K$.  We develop an exterior-circle
+balayage proof of the assertion that $\mu(K)=0$ whenever
+$\operatorname{cap}(K)=1$.
+
+The proof combines an entire-function separator, a finite positive
+balayage on an exterior circle, and an $L^1$ approximation of logarithmic
+potentials by equal-weight root measures.  The argument is conditional on
+four explicit classical inputs---equilibrium/Green theory (PT1), one-pole
+exterior balayage (PT2), polar-nullness (PT3), and an entire separator
+(ENT).  The precise hypotheses are stated so that each can be checked
+independently against the potential-theoretic and complex-analytic
+literature.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and status}
+
+The capacity-one Erdős--Herzog--Piranian problem asks whether the minimum
+area tends to zero for every compact set of capacity one.  This paper presents
+an exterior-circle proof strategy for the arbitrary compact case.  The current
+theorem has the schematic form
+\[
+  (\mathrm{PT1},\mathrm{PT2},\mathrm{PT3},\mathrm{ENT})
+  \Longrightarrow
+  \bigl(\operatorname{cap}(K)=1 \Longrightarrow \mu(K)=0\bigr).
+\]
+The four inputs are explicit mathematical hypotheses.  Accordingly, the
+contributions claimed here are:
+\begin{enumerate}[leftmargin=*]
+  \item an explicit exterior-circle proof strategy for the arbitrary compact
+    capacity-one problem;
+  \item a precise dependency boundary separating four classical inputs from
+    the local measure, Fourier, and polynomial arguments; and
+  \item a complete conditional proof whose remaining mathematical obligations
+    are explicitly identified.
+\end{enumerate}
+
+The present version is a conditional proof draft and makes no claim of
+publication priority or independent peer review.
+
+\section{The minimum-area problem}
+
+Let $K\subset\C$ be compact.  If $p$ is a nonconstant monic polynomial, write
+\[
+  \mathcal L(p)=\{z\in\C:|p(z)|<1\}.
+\]
+Define the admissible minimum-area functional
+\[
+  \mu(K)=\inf\left\{
+    \area(\mathcal L(p)):
+    p \text{ monic},\ \deg p\geq 1,\
+    \text{every root of }p\text{ lies in }K
+  \right\}.
+\]
+Thus the capacity-one Erdős--Herzog--Piranian problem is the single
+quantified assertion
+\begin{equation}\label{eq:ehp-capacity-one-problem}
+  \forall K\subset\C\;\bigl(K\text{ compact}\ \wedge\ \operatorname{cap}(K)=1
+  \Longrightarrow \mu(K)=0\bigr).
+\end{equation}
+This formulation fixes the audit conventions: roots are counted with
+multiplicity, the polynomial is monic and nonconstant, the lemniscate is the
+strict sublevel set $|p|<1$, and all roots must lie in the original compact
+$K$ rather than merely in its filled hull.
+
+The target theorem is the capacity-one assertion
+\begin{equation}\label{eq:target}
+  \operatorname{cap}(K)=1 \quad\Longrightarrow\quad \mu(K)=0.
+\end{equation}
+
+\begin{theorem}[Conditional main theorem]\label{thm:conditional-main}
+Assume PT1, PT2, PT3, and ENT in the precise forms stated in
+Section~\ref{sec:interfaces}.  Then~\eqref{eq:target} holds for every compact
+$K\subset\C$.
+\end{theorem}
+
+In fully quantified form, the conditional claim is
+\begin{equation}\label{eq:fully-quantified-conditional}
+  \forall\,\mathsf{X}\in\mathsf{ExternalInputs},\quad
+  \forall K\subset\C,\quad
+  \bigl(K\text{ compact}\ \wedge\ c_{\mathsf{X}}(K)=1\bigr)
+  \Longrightarrow \mu(K)=0,
+\end{equation}
+where $\mathsf{X}$ is a bundle containing exactly PT1, PT2, PT3, and ENT,
+and $c_{\mathsf{X}}$ is its capacity field.  Thus the result is a theorem
+relative to explicit interface values, not merely a theorem about the
+interface record's existence.
+
+The theorem is the mathematical statement developed below.  Section~\ref{sec:proof}
+gives the proof.
+
+For a finite positive measure $\nu$ on $\C$, we use the logarithmic potential
+convention
+\[
+  U^\nu(z)=\int_\C \log|z-w|\,d\nu(w),
+\]
+with all identities involving singular kernels interpreted under the stated
+almost-everywhere or quasi-everywhere and integrability hypotheses.  This
+sign convention is the reverse of the convention often used in potential
+theory, where $\log(1/|z-w|)$ is standard.
+
+The original problem is due to Erdős, Herzog, and Piranian
+\cite{EHP1958}.  Krishnapur et al. prove the capacity-one conclusion under a
+smooth-boundary hypothesis, while Ghosh and Ramachandran prove the strictly
+supercritical $\operatorname{cap}(K)>1$ case
+\cite{KLR2025,GhoshRamachandran2026}.  Pendyala obtains the sharp order
+$1/\log n$ for the unit-disc/unit-circle problem
+\cite{Pendyala2026}.  None of these results supplies the arbitrary compact
+capacity-one interface used here; in particular, the KLR Theorem~6
+smoothness hypothesis must not be dropped based on broader abstract wording.
+
+\section{Four external interfaces}
+\label{sec:interfaces}
+
+The proof uses four inputs.  Their mathematical content is stated explicitly
+here so that the dependency boundary can be checked independently.
+
+\subsection{PT1: equilibrium and Green theory}
+
+For a compact $K$, PT1 supplies its filled polynomial hull $H$, capacity
+normalization, equilibrium probability measure $\omega_K$ supported on $K$,
+and an exterior Green function $g_K$.  It supplies:
+\begin{itemize}[leftmargin=*]
+  \item compactness of $H$ and $K\subset H$;
+  \item $\partial H\subset K$ and preservation of logarithmic capacity under
+    filling;
+  \item positivity and continuity of $g_K$ on $\C\setminus H$;
+  \item $U^{\omega_K}=0$ quasi-everywhere on $H$;
+  \item $U^{\omega_K}=g_K$ on the exterior domain.
+\end{itemize}
+These are the equilibrium and Green facts associated with Frostman's theorem;
+we use Saff's formulation and its normalization
+\cite{Saff2010}.
+
+\subsection{PT2: one-pole exterior balayage}
+
+For $a\notin H$, PT2 supplies a harmonic measure $\omega_a$ supported on $K$
+and gives, quasi-everywhere on $H$,
+\begin{equation}\label{eq:balayage}
+  U^{\omega_a}(z)=\log|z-a|-g_K(a).
+\end{equation}
+We also require probability, support, integrability, and finite-polar-union
+properties.  The one-pole identity is the standard exterior balayage formula;
+references for the normalization are Saff--Totik
+\cite[Section II.4]{SaffTotik1997} and Pritsker \cite[Equation (5.11)]{Pritsker2005}.
+
+\subsection{PT3: polar-nullness}
+
+PT3 identifies a polar predicate and asserts that every polar set has zero
+two-dimensional Lebesgue measure.  This is the only step converting the
+quasi-everywhere exceptional sets in PT1 and PT2 into area-zero sets.  The
+standard potential-theoretic fact is recorded with reference to Ransford
+\cite[Section 3.5]{Ransford1995}.
+
+\subsection{ENT: the entire separator}
+
+ENT supplies an entire function $E:\C\to\C$ which is real on the real axis,
+bounded on the rotated strip
+\[
+  \{w:\operatorname{Re}w>0,\ |\operatorname{Im}w|\geq\pi/2\},
+\]
+and whose real part tends to $+\infty$ along the positive real axis.  One
+source for this construction is Krishnapur--Lundberg--Ramachandran
+\cite{KLR2025}.  The positive-real-axis formulation is important: norm
+divergence alone would not justify the positive threshold in the separator
+argument.
+
+\subsection{Source and audit table}
+
+The following table gives the intended source for each external interface and
+the exact point that must be checked.  These references support the
+mathematical inputs; they are not imported Lean proofs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.12\textwidth}p{0.45\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Interface & Required mathematical content & Supporting source and audit item \\
+\midrule
+PT1 & Capacity-one equilibrium potential is $0$ q.e. on the filled hull and
+equals the exterior Green function; filling preserves capacity and the
+equilibrium measure is supported on $K$. & Saff, Theorem 1.12 and the
+following Green-function discussion \cite{Saff2010}; check the sign,
+capacity-one specialization, hull domain, and exceptional set. \\
+PT2 & For a point $a$ exterior to the filled hull, a probability measure on $K$
+satisfies $U^{\omega_a}(z)=\log|z-a|-g_K(a)$ q.e. on the hull, with the
+required integrability. & Saff--Totik, Section II.4 \cite{SaffTotik1997}, and
+Pritsker, equation (5.11) \cite{Pritsker2005}; check the outer domain,
+support, normalization, and finite-pole union. \\
+PT3 & Every polar exceptional set has zero planar Lebesgue area, using the
+same polar predicate as PT1 and PT2. & Ransford, Section 3.5
+\cite{Ransford1995}; check the predicate and the area measure. \\
+ENT & An entire separator is real on $\mathbb R$, bounded on the specified
+strip, and has positive real-part divergence on $\mathbb R_{>0}$. &
+Krishnapur--Lundberg--Ramachandran, the construction preceding (7)
+\cite{KLR2025}; check the rotation, strip, and positive divergence. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Exact Lean dependency signatures}
+\label{sec:exact-signatures}
+
+For readers auditing from the paper alone, this section reproduces the public
+Lean signatures rather than referring only to the repository.  The source
+references beside each block identify the mathematical results to compare;
+they do not assert that those results have already been formally verified.  In
+the verbatim blocks, \verb|^c| is an ASCII rendering of Lean's
+superscript-complement notation, used to keep the PDF portable across
+monospace fonts.
+
+The PT1 and PT2 probability and support fields are restricted to compact
+capacity-one sets. Without these restrictions, applying those fields to the
+compact empty set would require a
+probability measure supported on the empty set, making the interface
+inconsistent. The audit module records a separate capacity-zero sanity model
+of PT1 with no project axioms; this demonstrates only that the repaired record
+is nonempty, not that the genuine potential-theoretic interfaces have been
+constructed.
+
+The target functional, proposition, bundle, and theorem are:
+\begin{verbatim}
+def strictLemniscateInfimum (K : Set ℂ) : ℝ :=
+  sInf {a : ℝ | ∃ n : ℕ, ∃ roots : Fin (n + 1) → ℂ,
+    (∀ i, roots i ∈ K) ∧ a = strictLemniscateArea roots}
+
+def capacityOneFourInterfaceStatement
+    (external : CapacityOneExternalInputs) : Prop :=
+  ∀ K : Set ℂ, IsCompact K → external.pt1.capacity K = 1 →
+    strictLemniscateInfimum K = 0
+
+structure CapacityOneExternalInputs where
+  pt3 : ExternalInputs.PT3
+  pt1 : CapacityGreen.PT1 pt3.isPolar
+  pt2 : GreenBalayage.PT2 pt3.isPolar
+  ent : EntireSeparator.ENT
+
+theorem capacityOne_conditional_four_interfaces_draft
+    (external : CapacityOneExternalInputs) :
+    capacityOneFourInterfaceStatement external
+
+theorem capacityOne_conditional_four_interfaces_expanded
+    (external : CapacityOneExternalInputs) :
+    ∀ K : Set ℂ, IsCompact K → external.pt1.capacity K = 1 →
+      strictLemniscateInfimum K = 0
+
+-- `strictLemniscateArea roots` is the volume of
+-- `{z | ‖Polynomial.eval z (rootPolynomial roots)‖ < 1}`.
+\end{verbatim}
+
+\paragraph{PT1.}
+PT1 is the equilibrium/Green boundary.  Its candidate mathematical source is
+Saff's Frostman and Green-function treatment \cite[Theorem 1.12 and the
+following discussion]{Saff2010}; the capacity normalization must be checked
+before importing any field.
+\begin{verbatim}
+structure CapacityGreen.PT1 (isPolar : Set ℂ → Prop) where
+  capacity : Set ℂ → ℝ
+  filledHull : Set ℂ → Set ℂ
+  filledHull_isCompact : ∀ K, IsCompact K → IsCompact (filledHull K)
+  subset_filledHull : ∀ K, K ⊆ filledHull K
+  frontier_filledHull_subset : ∀ K, IsCompact K →
+    frontier (filledHull K) ⊆ K
+  capacity_filledHull : ∀ K, IsCompact K ->
+    capacity (filledHull K) = capacity K
+  equilibriumMeasure : Set ℂ → Measure ℂ
+  equilibriumMeasure_isProbability : ∀ K, IsCompact K → capacity K = 1 →
+    IsProbabilityMeasure (equilibriumMeasure K)
+  equilibriumMeasure_supportedOnK : ∀ K, IsCompact K → capacity K = 1 →
+    equilibriumMeasure K K^c = 0
+  greenFunction : Set ℂ → ℂ → ℝ
+  greenDomain : Set ℂ → Set ℂ
+  greenDomain_eq_filledHull_compl : ∀ K,
+    greenDomain K = (filledHull K)^c
+  greenDomain_subset_compl : ∀ K, greenDomain K ⊆ K^c
+  greenFunction_pos_on_compl : ∀ K, IsCompact K -> capacity K = 1 ->
+    ∀ z ∉ filledHull K,
+    0 < greenFunction K z
+  greenFunction_continuousOn_compl : ∀ K, IsCompact K -> capacity K = 1 ->
+    ContinuousOn (greenFunction K) (filledHull K)^c
+  equilibriumPotential_qe : ∀ K, IsCompact K → capacity K = 1 →
+    ∃ N, isPolar N ∧ ∀ z ∈ K \ N,
+      logPotential (equilibriumMeasure K) z = 0
+  equilibriumPotential_filledHull_qe : ∀ K, IsCompact K → capacity K = 1 →
+    ∃ N, isPolar N ∧ ∀ z ∈ filledHull K \ N,
+      logPotential (equilibriumMeasure K) z = 0
+  equilibriumPotential_filledHull_qe_integrable :
+    ∀ K (hK : IsCompact K) (hcap : capacity K = 1),
+      ∀ z ∈ filledHull K \
+        Classical.choose (equilibriumPotential_filledHull_qe K hK hcap),
+        Integrable (fun w => Real.log ‖z - w‖) (equilibriumMeasure K)
+  equilibriumPotential_eq_green : ∀ K, IsCompact K → capacity K = 1 →
+    ∀ z ∈ greenDomain K,
+      logPotential (equilibriumMeasure K) z = greenFunction K z
+\end{verbatim}
+
+\paragraph{PT2.}
+PT2 is the one-pole exterior-balayage boundary.  Candidate sources are
+Saff--Totik \cite[Theorem II.4.4, p.~115]{SaffTotik1997} and Pritsker
+\cite[Equation (5.11)]{Pritsker2005}.
+\begin{verbatim}
+structure GreenBalayage.PT2 (isPolar : Set ℂ → Prop) where
+  harmonicMeasure : Set ℂ → ℂ → Measure ℂ
+  harmonicMeasure_isProbability :
+    ∀ (_pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      IsCompact K → _pt1.capacity K = 1 → ∀ a ∉ _pt1.filledHull K,
+        IsProbabilityMeasure (harmonicMeasure K a)
+  harmonicMeasure_supportedOnK :
+    ∀ (_pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      IsCompact K → _pt1.capacity K = 1 → ∀ a ∉ _pt1.filledHull K,
+        harmonicMeasure K a K^c = 0
+  balayagePotential_qe :
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      IsCompact K → pt1.capacity K = 1 →
+      ∀ a ∉ pt1.filledHull K, ∃ N, isPolar N ∧
+        ∀ z ∈ pt1.filledHull K \ N,
+          logPotential (harmonicMeasure K a) z =
+            Real.log ‖z - a‖ - pt1.greenFunction K a
+  balayagePotential_qe_integrable :
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      (_hK : IsCompact K) (_hcap : pt1.capacity K = 1) (a : ℂ)
+      (_ha : a ∉ pt1.filledHull K),
+      ∀ z ∈ pt1.filledHull K \
+        Classical.choose (balayagePotential_qe pt1 K _hK _hcap a _ha),
+        Integrable (fun w => Real.log ‖z - w‖) (harmonicMeasure K a)
+  finitePolarUnion : ∀ exceptionalSets : Finset (Set ℂ),
+    (∀ S ∈ exceptionalSets, isPolar S) →
+      isPolar (⋃ S ∈ exceptionalSets, S)
+\end{verbatim}
+
+\paragraph{PT3.}
+PT3 supplies the shared polar predicate and the area-nullness implication;
+the candidate source is Ransford \cite[Section 3.5]{Ransford1995}.
+\begin{verbatim}
+structure ExternalInputs.PT3 where
+  isPolar : Set ℂ → Prop
+  polarSets_have_area_zero : ∀ S : Set ℂ,
+    isPolar S → volume S = 0
+\end{verbatim}
+
+\paragraph{ENT.}
+ENT is the entire separator input.  Its candidate source is the construction
+preceding equation (7) of Krishnapur--Lundberg--Ramachandran
+\cite{KLR2025}; in particular, the positive-real-part divergence must be
+checked rather than inferred from norm divergence.
+\begin{verbatim}
+structure EntireSeparator.ENT where
+  E : ℂ → ℂ
+  E_isEntire : Differentiable ℂ E
+  E_realOnReal : ∀ x : ℝ, Complex.im (E x) = 0
+  stripBound : ℝ
+  E_boundedOnStrip : ∀ z : ℂ,
+    0 < z.re → Real.pi / 2 ≤ |z.im| → ‖E z‖ ≤ stripBound
+  E_re_tendsToInfinity :
+    Filter.Tendsto (fun x : ℝ => (E x).re) Filter.atTop Filter.atTop
+\end{verbatim}
+
+These are the exact dependency signatures at the current Lean boundary.  The
+interfaces are explicit parameters to the theorem, not claims that the cited
+papers have already supplied formal Lean proofs.  The source-to-field audit
+therefore remains a required publication step.
+
+\section{Proof roadmap}
+\label{sec:proof-overview}
+
+Fix $\varepsilon>0$.  The proof constructs a finite positive measure on $K$
+whose nonpositive-potential set in the filled hull has area less than a
+controlled multiple of $\varepsilon$.  A root approximation then converts
+that measure into a polynomial with a small unit lemniscate.
+
+For auditability, the deduction is organized around the following named
+intermediate claims: (i) a separator strip-area estimate, (ii) centered
+polynomial approximation, (iii) the exterior-circle Fourier identity, (iv)
+finite positive balayage discretization, (v) positive-potential augmentation,
+(vi) equal-weight $L^1$ empirical-root approximation, and (vii) confinement
+and area transfer for the complete lemniscate.  The subsections below state
+the hypotheses and conclusion of each claim in the order in which it is used;
+the formal companion records the corresponding Lean declarations.  In the
+notation below, all statements are conditional on the four external inputs.
+
+\subsection{Numbered intermediate statements}
+
+For reference, the central analytic obligations can be stated independently
+of their Lean implementations as follows.
+
+\begin{lemma}[Separator sublevel estimate]
+For every compact capacity-one $K$ and every $\varepsilon>0$, the separator
+construction supplies a centered polynomial $P$ with $P(0)=0$ and a threshold
+$t>0$ such that
+\[
+ \area\left\{z\in H(K):
+ \operatorname{Re}P(z)-\int\operatorname{Re}P\,d\omega_K\leq t\right\}
+ <\varepsilon/32.
+\]
+\end{lemma}
+
+\begin{lemma}[Exterior-circle and finite-balayage realization]
+Given the polynomial in the preceding lemma and every $\eta>0$, there are
+finitely many exterior-circle poles $a_j$ and positive weights $w_j$ such that
+the corresponding finite balayage measure
+$\beta=\sum_jw_j\omega_{a_j}$ is supported on $K$ and realizes the centered
+polynomial potential with uniform error less than $\eta$ on $H(K)$, outside
+the finite union of the PT2 exceptional sets.
+\end{lemma}
+
+\begin{lemma}[Positive-potential augmentation]
+Let $\beta$ be a finite positive measure supported on $K$ and suppose
+\[
+  \area\{z\in H(K):U^\beta(z)\leq0\}<\delta.
+\]
+For every $\varepsilon>\delta$, $\beta$ can be scaled and augmented by the
+equilibrium measure to produce a finite positive measure
+$\tau=m\beta+B\omega_K$ and a fixed disk $D$ for which
+\[
+  \area\{z\in D:U^\tau(z)\leq1\}<\varepsilon.
+\]
+\end{lemma}
+
+\begin{lemma}[Equal-weight empirical-root approximation]
+If $\tau$ is finite, positive, nonzero, and supported on $K$, then there exist
+$n_k\to\infty$ and roots $a_{k,1},\ldots,a_{k,n_k}\in K$ such that, on the
+fixed disk $D$ used in the preceding and following lemmas, the functions
+\[
+ v_k(z)=\frac{\tau(\C)}{n_k}
+    \log\left|\prod_{j=1}^{n_k}(z-a_{k,j})\right|
+\]
+converge to $U^\tau$ in $L^1(D)$.
+\end{lemma}
+
+\begin{lemma}[Complete-lemniscate confinement and area transfer]
+Let $p_k(z)=\prod_{j=1}^{n_k}(z-a_{k,j})$.  For sufficiently large $k$, its
+complete strict unit sublevel set lies in a fixed disk $D$, and
+\[
+ \{z:|p_k(z)|<1\}
+ \subseteq
+ \{z\in D:U^\tau(z)\leq1\}
+ \cup
+ \{z\in D:|v_k(z)-U^\tau(z)|\geq1\}.
+\]
+Consequently, for fixed $\tau$,
+\[
+ \limsup_{k\to\infty}\area\{z:|p_k(z)|<1\}
+ \leq \area\{z\in D:U^\tau(z)\leq1\}.
+\]
+Combined with the preceding lemma, this yields, for every $\varepsilon>0$,
+a monic root polynomial with all roots in $K$ and strict unit-lemniscate area
+less than $\varepsilon$.
+\end{lemma}
+
+\subsection{Filled-hull reduction}
+
+Let $H$ be the filled hull of $K$.  PT1 supplies compactness, capacity
+preservation, and $\partial H\subset K$.  Thus it is enough to construct
+measures supported on $\partial H$ or $K$ and to control their potentials on
+$H$.  Choose a disk containing $H$; all subsequent compactness and integrability
+arguments take place on a fixed disk containing the relevant roots and
+sublevel sets.
+
+\subsection{A centered harmonic-polynomial separator}
+
+Choose $c>0$ small enough that $cA<1/2$ when $H\subset D(0,A)$.  For a large
+positive real parameter $T$ and an angle $\alpha$, define
+\[
+  v_\alpha(z)=\operatorname{Re}E\bigl(T+cTze^{i\alpha}\bigr).
+\]
+Angular averaging removes every positive Taylor mode of the entire function.
+Since $E$ is real on the real axis, the real Taylor coefficients give
+\[
+  \frac1{2\pi}\int_0^{2\pi}\int_H v_\alpha(z)\,d\omega_K(z)\,d\alpha
+  = E(T).
+\]
+Choose an angle with average at least $E(T)$ and put
+\[
+  h_T(z)=m-v_\alpha(z),\qquad
+  m=\int_Hv_\alpha\,d\omega_K.
+\]
+Then $\int_Hh_T\,d\omega_K=0$.
+
+The strip bound for $E$ shows that the set where $h_T$ is below a positive
+threshold is contained in a strip whose width is $O(T^{-1})$.  Its area in
+$H$ therefore tends to zero.  Uniform Taylor approximation on $D(0,A)$,
+followed by centering with respect to $\omega_K$, replaces $h_T$ by the
+centered real part of a polynomial $P$.  Subtracting the constant term from
+$P$ makes its constant coefficient zero without changing the centered real
+part.  We obtain a polynomial and $t>0$ such that
+\[
+  \area\left\{z\in H:
+    \operatorname{Re}P(z)-\int_H\operatorname{Re}P\,d\omega_K\leq t
+  \right\}<\varepsilon/32.
+\]
+
+\subsection{Exterior-circle realization}
+
+Choose $R>A$ and write $P(z)=\sum_{n=1}^Nc_nz^n$.  On the circle
+$a=Re^{i\theta}$, the logarithmic kernel has the expansion
+\[
+  \log|z-Re^{i\theta}|
+  =\log R-\operatorname{Re}\sum_{n\geq1}
+       \frac{z^ne^{-in\theta}}{nR^n},
+  \qquad |z|<R.
+\]
+Define the finite trigonometric density
+\[
+  s(\theta)=-2\sum_{n=1}^N nR^n
+       \operatorname{Re}(c_ne^{in\theta}).
+\]
+Fourier algebra gives
+\[
+  \int s(\theta)\log|z-Re^{i\theta}|\,\frac{d\theta}{2\pi}
+  =\operatorname{Re}P(z).
+\]
+The PT1 Green identity gives the matching identity for $g_K(Re^{i\theta})$.
+Choose $M>\|s\|_\infty$ and define the positive circle measure
+\[
+  d\lambda(Re^{i\theta})=(M+s(\theta))\frac{d\theta}{2\pi}.
+\]
+The constant part cancels between the two circle means.  Consequently,
+\[
+  \int\bigl(\log|z-a|-g_K(a)\bigr)\,d\lambda(a)
+  =\operatorname{Re}P(z)-\int_H\operatorname{Re}P\,d\omega_K.
+\]
+
+The kernel is uniformly continuous on the compact product of $H$ and the
+circle.  A finite tagged partition of the circle produces poles $a_j$ and
+positive weights $w_j$ with the same identity up to an arbitrarily small
+uniform error.  Apply PT2 at each pole and set
+\[
+  \beta=\sum_jw_j\omega_{a_j}.
+\]
+The measure $\beta$ is finite, positive, and supported on $K$.  The finite
+union of PT2 polar exceptional sets is polar by the PT2 interface and has
+area zero by PT3.  Outside that null set and the small separator sublevel set,
+the potential $U^\beta$ is strictly positive.  Hence
+\[
+  \area\{z\in H:U^\beta(z)\leq0\}<\varepsilon/32.
+\]
+
+\subsection{From positive potential to roots}
+
+The preceding measure is augmented by a sufficiently large multiple of the
+equilibrium measure.  The PT1 equilibrium identity is zero quasi-everywhere
+on $H$, while the exterior Green function provides a positive buffer outside
+$H$.  This produces a finite positive measure $\tau$ and a disk $D$ such that
+\[
+  \area\{z\in D:U^\tau(z)\leq1\}
+\]
+is arbitrarily small.
+
+The scaling is part of this step, with the choices made in a noncircular
+order.  First, outside the already controlled exceptional set in $H$, one has
+$U^\beta>0$; choose $m\in\mathbb N$ so that
+\[
+  \area\{z\in H:0<U^\beta(z)\leq 1/m\}
+\]
+is small: these sets decrease to the empty set because $U^\beta>0$ on the
+controlled part of $H$.  Next choose $\alpha>0$ so that
+\[
+  \area\{z\in D\setminus H:g_K(z)\leq 2\alpha\}
+\]
+is small: these sets decrease to the empty set as $\alpha\downarrow0$ because
+$g_K>0$ on $D\setminus H$.  With $m$ fixed, choose $C>0$ so that the
+lower-tail set
+$\{z\in D:mU^\beta(z)<-C\}$ has small area.  Finally choose $B>0$ so large
+that $2B\alpha-C>1$, and set
+\[
+  \tau=m\beta+B\omega_K.
+\]
+Where $g_K\geq2\alpha$ and $mU^\beta\geq-C$, the PT1 identity gives
+\[
+  U^\tau=mU^\beta+B g_K\geq-C+2B\alpha>1.
+\]
+The lower-tail area tends to zero as $C\to\infty$ because
+$U^\beta\in L^1(D)$; this is the integrability input used in the third
+choice.
+Thus the remaining bad set is contained in the already controlled
+separator/balayage exceptional sets, the Green sublevel set, and the fixed
+lower-tail set.  This explicit rescaling is what upgrades mere positivity to
+the threshold $U^\tau>1$ used in the area-transfer argument.
+
+Normalize $\tau$ to a probability measure and use the fixed-disk logarithmic
+kernel as an $L^1$-valued map.  An equal-weight empirical-root approximation
+then gives integers $n_k\to\infty$ and roots
+$a_{k,1},\ldots,a_{k,n_k}\in K$ for which
+\[
+  v_k(z):=\frac{\tau(\C)}{n_k}
+    \log\left|\prod_{j=1}^{n_k}(z-a_{k,j})\right|
+  \longrightarrow U^\tau(z)
+  \quad\text{in }L^1(D).
+\]
+Writing $p_k(z)=\prod_{j=1}^{n_k}(z-a_{k,j})$, confinement gives, for all
+sufficiently large $k$,
+\[
+ \{z:|p_k(z)|<1\}\subseteq
+ \{z\in D:U^\tau(z)\leq1\}\cup
+ \{z\in D:|v_k(z)-U^\tau(z)|\geq1\}.
+\]
+The area-transfer estimate is the elementary inclusion
+\[
+  \{v_k\leq0\}\subseteq\{U^\tau\leq1\}
+      \cup\{|v_k-U^\tau|\geq1\},
+\]
+followed by Chebyshev's inequality.  Given $\varepsilon>0$, first use the
+positive-potential augmentation to make
+$\area\{z\in D:U^\tau(z)\leq1\}<\varepsilon/2$, then choose $k$ so large that
+$\area\{z\in D:|v_k-U^\tau|\geq1\}<\varepsilon/2$.  The displayed inclusion
+then gives strict unit-lemniscate area less than $\varepsilon$.  A diagonal
+choice with $\varepsilon_r=2^{-r}$ supplies a single sequence of polynomials
+whose areas tend to zero.  All roots lie in a fixed disk, so the unit sublevel
+set is contained in the same disk.  Finally, a nonconstant polynomial has zero-area level set
+$\{|p|=1\}$, so closed and strict unit lemniscate areas agree.
+
+\section{Complete conditional proof}
+\label{sec:proof}
+
+We now give the complete conditional deduction.  The only facts imported at
+this point are the four interfaces in Section~\ref{sec:interfaces}.  Every
+other step is proved below, or is an explicitly named standard theorem
+(Fubini--Tonelli, continuity from above for finite measures, Markov's
+inequality, or the Banach-valued strong law of large numbers).  Thus this
+section proves the conditional theorem; it does not claim that PT1--PT3 and
+ENT have already been formalized.
+
+Fix a compact $K$ with $c(K)=1$, write $H=H(K)$, and let
+$\omega=\omega_K$.  The capacity-one hypotheses make $\omega$ a probability
+measure supported on $K$.  All potentials below are understood at points
+where the relevant logarithmic integrals are defined; the exceptional sets
+supplied by PT1 and PT2 are included explicitly.
+
+\subsection{The separator}
+
+\begin{lemma}[Separator sublevel estimate]\label{lem:separator}
+For every $\rho>0$ there are a polynomial $P$ and $t>0$ such that $P(0)=0$
+and, with
+\[
+ \Phi_P(z)=\operatorname{Re}P(z)
+   -\int_H\operatorname{Re}P(w)\,d\omega(w),
+\]
+one has
+\[
+ \area\{z\in H:\Phi_P(z)\leq t\}<\rho.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $A>0$ with $H\subset\overline{D(0,A)}$ and $c>0$ with
+$cA<1/2$.  Let $B_E$ be the strip bound in ENT.  Choose $T>0$ so large that
+\[
+ \frac{2\pi A}{cT}<\rho,\qquad
+ \operatorname{Re}E(T)>\max\left\{\frac{4B_E}{3},\frac8\rho\right\}.
+\]
+The second choice is possible because ENT gives positive-real-part divergence.
+
+For $\alpha\in[0,2\pi]$ put
+\[
+ v_\alpha(z)=\operatorname{Re}E(T+cTze^{i\alpha}),\qquad
+ m_\alpha=\int_Hv_\alpha\,d\omega.
+\]
+The Taylor series of $E$ about $T$ converges uniformly on the compact set of
+arguments in question.  Integrating its terms in $\alpha$ removes every
+positive Fourier mode, and Fubini therefore gives
+\[
+ \frac1{2\pi}\int_0^{2\pi}m_\alpha\,d\alpha=\operatorname{Re}E(T).
+\]
+Choose $\alpha$ with $m:=m_\alpha\geq\operatorname{Re}E(T)$ and write
+$v=v_\alpha$.  If
+$m-v(z)\leq\operatorname{Re}E(T)/4$, then
+\[
+ v(z)\geq\frac34\operatorname{Re}E(T)>B_E.                 \tag{4.1}
+\]
+For $z\in H$, the affine argument $T+cTze^{i\alpha}$ has real part at least
+$T(1-cA)>0$.  If its imaginary part had absolute value at least $\pi/2$, ENT
+would imply that the left side of (4.1) is at most $B_E$, a contradiction.
+Since its imaginary part is
+$cT\operatorname{Im}(ze^{i\alpha})$, we have
+\[
+ \{z\in H:m-v(z)\leq\operatorname{Re}E(T)/4\}
+ \subseteq
+ \left\{z:|\operatorname{Im}(ze^{i\alpha})|
+       <\frac{\pi}{2cT}\right\}.
+\]
+After rotation, the intersection of this strip with the disk of radius $A$
+is contained in a rectangle of side lengths $2A$ and $\pi/(cT)$.  Its area is
+therefore at most $2\pi A/(cT)<\rho$.
+
+Uniform Taylor approximation on $\overline{D(0,A)}$ supplies a polynomial
+$Q$ for which
+\[
+ |\operatorname{Re}Q(z)+v(z)|
+ <\frac{\operatorname{Re}E(T)}{16}\qquad(z\in H).
+\]
+Because $\omega$ is a probability measure,
+\[
+ \left|\int_H\operatorname{Re}Q\,d\omega+m\right|
+ <\frac{\operatorname{Re}E(T)}{16}.
+\]
+Consequently
+\[
+ |\Phi_Q(z)-(m-v(z))|<\frac{\operatorname{Re}E(T)}8
+ \qquad(z\in H).
+\]
+Thus $\Phi_Q(z)\leq\operatorname{Re}E(T)/8$ implies
+$m-v(z)<\operatorname{Re}E(T)/4$, so its sublevel set has area less than
+$\rho$.  Finally set $P=Q-Q(0)$.  Subtracting a constant changes both terms
+in $\Phi_Q$ by the same real number, hence $\Phi_P=\Phi_Q$ and $P(0)=0$.
+Taking $t=\operatorname{Re}E(T)/8>0$ proves the lemma.
+\end{proof}
+
+\subsection{Exterior-circle realization}
+
+\begin{lemma}[Finite positive balayage]\label{lem:balayage}
+Given the polynomial $P$ from Lemma~\ref{lem:separator} and $\eta>0$, there
+are a finite positive measure $\beta$ supported on $K$ and a polar set $N$
+such that
+\[
+ |U^\beta(z)-\Phi_P(z)|<\eta\qquad(z\in H\setminus N).
+\]
+If $\eta<t$, then
+\[
+ \area\{z\in H:U^\beta(z)\leq0\}<\rho.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $R>A$ with $H\subset D(0,R)$ and write
+$P(z)=\sum_{n=1}^Nc_nz^n$.  For $|z|<R$,
+\[
+ \log|z-Re^{i\theta}|=\log R-\operatorname{Re}
+ \sum_{n\geq1}\frac{z^ne^{-in\theta}}{nR^n}.
+\]
+Set
+\[
+ s(\theta)=-2\sum_{n=1}^N nR^n
+       \operatorname{Re}(c_ne^{in\theta}).
+\]
+Fourier orthogonality gives
+\[
+ \int_0^{2\pi}s(\theta)\log|z-Re^{i\theta}|
+       \frac{d\theta}{2\pi}=\operatorname{Re}P(z).          \tag{4.2}
+\]
+On the exterior circle, PT1 gives
+$g_K(a)=\int_H\log|a-w|\,d\omega(w)$.  Fubini and (4.2) therefore yield
+\[
+ \int_0^{2\pi}s(\theta)g_K(Re^{i\theta})\frac{d\theta}{2\pi}
+ =\int_H\operatorname{Re}P(w)\,d\omega(w).                  \tag{4.3}
+\]
+The circle means of both $\log|z-Re^{i\theta}|$ and
+$g_K(Re^{i\theta})$ equal $\log R$: the first is the elementary circle-mean
+identity, and the second follows by integrating the first against the
+probability measure $\omega$.  Choose $M>\|s\|_\infty$ and define the positive
+circle measure
+\[
+ d\lambda(Re^{i\theta})=(M+s(\theta))\frac{d\theta}{2\pi}.
+\]
+The constant part cancels between the two circle means, and (4.2)--(4.3)
+give, uniformly for $z\in H$,
+\[
+ \int\bigl(\log|z-a|-g_K(a)\bigr)\,d\lambda(a)=\Phi_P(z).     \tag{4.4}
+\]
+
+The kernel in (4.4) is uniformly continuous on the compact product of $H$
+and the exterior circle.  Partition the circle into sufficiently short arcs,
+choose a tag $a_j$ in each arc, and put
+$w_j=\lambda(\text{arc}_j)>0$.  Uniform continuity makes the tagged sum
+approximate (4.4) uniformly within $\eta/2$.  Set
+\[
+ \beta=\sum_jw_j\omega_{a_j}.
+\]
+Each $a_j$ is exterior to $H$, so PT2 makes $\omega_{a_j}$ a probability
+measure supported on $K$ and supplies a polar exceptional set $N_j$ for its
+potential identity.  Let $N=\bigcup_jN_j$.  Finite-union closure in PT2 makes
+$N$ polar and PT3 gives $\area(N)=0$.  Summing the finitely many PT2 identities
+on $H\setminus N$ and using the tagged-sum estimate proves
+$|U^\beta-\Phi_P|<\eta$.  If $\eta<t$, then
+$U^\beta(z)\leq0$ and $z\notin N$ imply $\Phi_P(z)<t$.  Lemma~\ref{lem:separator}
+and $\area(N)=0$ prove the final assertion.
+\end{proof}
+
+\subsection{Positive-potential augmentation}
+
+\begin{lemma}[Positive-potential augmentation]\label{lem:positive}
+Let $\beta$ be finite, positive, and supported on $K$, and suppose
+\[
+ \area\{z\in H:U^\beta(z)\leq0\}<\delta.
+\]
+For every $\varepsilon>\delta$ there are $m,B>0$, a disk $D$ containing $H$,
+and $\tau=m\beta+B\omega$ such that $\tau$ is finite, positive, supported on
+$K$, and
+\[
+ \area\{z\in D:U^\tau(z)\leq1\}<\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a closed disk $D$ containing $H$.  Allocate four positive error
+budgets whose sum is less than $\varepsilon-\delta$.  Outside
+$\{U^\beta\leq0\}\cap H$, the sets
+\[
+ \{z\in H:0<U^\beta(z)\leq1/m\}
+\]
+decrease to the empty set.  Continuity from above for the finite measure
+$\area|_H$ chooses $m$ so that this set is below the first budget.
+
+On $D\setminus H$, PT1 gives $g_K>0$, so
+\[
+ \{z\in D\setminus H:g_K(z)\leq2\alpha\}
+\]
+decreases to the empty set as $\alpha\downarrow0$.  Choose $\alpha$ so that
+its area is below the second budget.  The local integrability of the
+logarithmic kernel against a finite compactly supported measure gives
+$U^\beta\in L^1(D)$.  Markov's inequality, with $m$ now fixed, chooses $C>0$
+so that
+\[
+ \area\{z\in D:mU^\beta(z)<-C\}
+\]
+is below the third budget.  Finally choose $B>0$ with
+$2B\alpha-C>1$, and set $\tau=m\beta+B\omega$.
+
+Outside the PT1 polar exceptional set in $H$, $U^\omega=0$, so
+$U^\tau=mU^\beta$ there.  Outside $H$, PT1 gives
+$U^\omega=g_K$.  Hence, on the complement of the four controlled sets,
+\[
+ U^\tau(z)=mU^\beta(z)+Bg_K(z)
+ \geq-C+2B\alpha>1.
+\]
+The sublevel set is consequently contained in the original nonpositive set
+in $H$, the small positive sublevel set in $H$, the Green sublevel set, the
+lower-tail set, and polar exceptional sets.  PT3 makes the latter null, and
+the budget choice gives the asserted area bound.
+\end{proof}
+
+\subsection{Equal-weight roots and area transfer}
+
+\begin{lemma}[Equal-weight empirical-root approximation]\label{lem:roots}
+If $\tau$ is finite, positive, nonzero, and supported on $K$, then for every
+fixed disk $D$ containing $K$ in its interior there are $n_k\to\infty$ and
+$a_{k,1},\ldots,a_{k,n_k}\in K$ such that
+\[
+ v_k(z)=\frac{\tau(\C)}{n_k}\sum_{j=1}^{n_k}\log|z-a_{k,j}|
+ \longrightarrow U^\tau(z)\quad\text{in }L^1(D).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $M=\tau(\C)>0$ and $\nu=M^{-1}\tau$.  For $a\in K$ let
+$F(a)(z)=\log|z-a|$ as an element of $L^1(D)$.  The planar logarithmic
+singularity is locally integrable, and translation continuity of the kernel on
+a fixed disk makes $F:K\to L^1(D)$ continuous.  Thus $F$ is Bochner
+integrable for the probability measure $\nu$.
+
+Take independent $K$-valued random variables $X_1,X_2,\ldots$ with law $\nu$.
+The Banach-valued strong law applied to $F(X_1)$ gives a sample path for which
+\[
+ \frac1n\sum_{j=1}^nF(X_j)\longrightarrow\int_KF(a)\,d\nu(a)
+ \quad\text{in }L^1(D).
+\]
+We use the standard Banach-space formulation, for example
+\cite[Chapter~7]{LedouxTalagrand1991}.
+Since $\nu(K)=1$, choose the path with every $X_j\in K$, and put
+$a_{k,j}=X_j$ for $1\leq j\leq n_k$, say $n_k=k$.  Multiplying by $M$ gives
+\[
+ v_k(z)=M\frac1{n_k}\sum_{j=1}^{n_k}\log|z-a_{k,j}|
+ \longrightarrow M\int F(a)\,d\nu(a)=U^\tau(z).
+\]
+\end{proof}
+
+\begin{lemma}[Confinement and area transfer]\label{lem:transfer}
+Choose $R$ so that $K\subset D(0,R-1)$ and put
+$p_k(z)=\prod_{j=1}^{n_k}(z-a_{k,j})$.  Then
+\[
+ \{z:|p_k(z)|<1\}\subset D(0,R)
+\]
+and
+\[
+ \{z:|p_k(z)|<1\}\subseteq
+ \{z\in D(0,R):U^\tau(z)\leq1\}
+ \cup\{z\in D(0,R):|v_k(z)-U^\tau(z)|\geq1\}.
+\]
+Given $\varepsilon>0$, choosing $\tau$ from Lemma~\ref{lem:positive} and
+then $k$ sufficiently large gives a polynomial with area below
+$\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+If $|z|\geq R$ and $a_{k,j}\in K\subset D(0,R-1)$, then
+$|z-a_{k,j}|>1$ after increasing $R$ slightly if necessary.  Thus
+$|p_k(z)|>1$, proving confinement.  If $|p_k(z)|<1$, then
+\[
+ v_k(z)=\frac{M}{n_k}\log|p_k(z)|<0.
+\]
+If also $U^\tau(z)>1$ and $|v_k(z)-U^\tau(z)|<1$, then $v_k(z)>0$, a
+contradiction.  This proves the inclusion.
+
+The $L^1(D)$ convergence and Markov's inequality give
+\[
+ \area\{z\in D:|v_k(z)-U^\tau(z)|\geq1\}
+ \leq\int_D|v_k-U^\tau|\,dA\longrightarrow0.
+\]
+Choose $\tau$ so that the first set has area below $\varepsilon/2$, and then
+$k$ so that the second has area below $\varepsilon/2$.  The resulting monic
+polynomial has all roots in $K$ and strict unit-lemniscate area below
+$\varepsilon$.  Since $\varepsilon$ is arbitrary and areas are nonnegative,
+$\mu(K)=0$.
+\end{proof}
+
+\subsection{Completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conditional-main}]
+Given $\varepsilon>0$, choose $\rho$ sufficiently small in
+Lemma~\ref{lem:separator}, take the tagged exterior-circle balayage from
+Lemma~\ref{lem:balayage} with error below its threshold, and apply
+Lemma~\ref{lem:positive}.  The resulting $\tau$ has unit sublevel area below
+$\varepsilon/2$.  Lemmas~\ref{lem:roots} and~\ref{lem:transfer} then produce a
+monic polynomial with all roots in $K$ and strict unit-lemniscate area below
+$\varepsilon$.  Since this holds for every $\varepsilon>0$, $\mu(K)=0$.
+\end{proof}
+
+\section{Conclusion}
+
+The exterior-circle construction gives a coherent route from four classical
+potential-theory inputs to the arbitrary compact capacity-one conclusion.
+The remaining mathematical task is to validate the exact content of those
+inputs and obtain independent review of the proof.
+
+\appendix
+\section{Exact external boundary in mathematical notation}
+\label{sec:exact-boundary}
+
+This appendix records the external contract in ordinary mathematical
+notation.  It is the audit surface for the conditional reduction; a citation
+is not being treated as a proof of any item.  Write $c(K)$ for the capacity
+field used by the formal interface, and let $H(K)$ denote its filled hull.
+The active theorem supplies the hypothesis
+$K$ compact and $c(K)=1$ whenever one of the capacity-one identities below is
+used.
+
+\paragraph{PT1 (equilibrium and Green data).}
+The interface supplies, for planar sets $K$, the objects $c(K)$, $H(K)$,
+an equilibrium-measure candidate $\omega_K$, a Green-function candidate
+$g_K$, and a domain $\Omega_K$.  Its geometric fields require
+\begin{align*}
+  &K\text{ compact}\Longrightarrow H(K)\text{ compact},\qquad
+    K\subseteq H(K),\qquad \partial H(K)\subseteq K,\\
+  &c(H(K))=c(K),\qquad
+    \Omega_K=\C\setminus H(K),\qquad \Omega_K\subseteq\C\setminus K,\\
+  &z\notin H(K)\Longrightarrow g_K(z)>0,\qquad
+    g_K\text{ is continuous on }\C\setminus H(K).
+\end{align*}
+The capacity-one equilibrium fields are, for compact $K$ with $c(K)=1$,
+\begin{align*}
+  &\omega_K\text{ is a probability measure carried by }K,\\
+  &U^{\omega_K}=0\quad\text{q.e. on }K\text{ and on }H(K),\\
+  &U^{\omega_K}(z)=g_K(z)\quad(z\in\Omega_K),
+\end{align*}
+with the displayed filled-hull exceptional set also carrying the stated
+logarithmic-kernel integrability.  The Lean boundary restricts the probability
+and support fields to compact capacity-one $K$.  The Lean boundary restricts
+capacity invariance to compact $K$, and restricts exterior Green positivity
+and continuity to compact capacity-one $K$.  Before an
+unconditional PT1 theorem is claimed, the identification of $c$ with the
+standard capacity and the exact source hypotheses must be checked against the
+source theorem.  In particular, the unnormalized identity is
+$U^{\omega_K}=\log\operatorname{cap}(K)$ q.e. and
+$U^{\omega_K}=\log\operatorname{cap}(K)+g_K$ outside the hull; the displayed
+zero/Green forms are capacity-one specializations.
+
+\paragraph{PT2 (one-pole exterior balayage).}
+For compact capacity-one $K$ and $a\notin H(K)$, the interface supplies a
+probability measure $\omega_{K,a}$ carried by $K$, a polar exceptional set
+$N_{K,a}$, and the identity
+\[
+  U^{\omega_{K,a}}(z)=\log|z-a|-g_K(a)
+  \quad\text{for }z\in H(K)\setminus N_{K,a}.
+\]
+The same exceptional set carries the stated integrability of
+$w\mapsto\log|z-w|$.  The interface also supplies closure of its shared polar
+predicate under finite unions.  The finite-circle stage uses only finitely
+many instances of this identity.
+
+\paragraph{PT3 (polar nullness).}
+PT3 supplies a predicate $\operatorname{Polar}(S)$ on subsets of $\C$ and
+the implication
+\[
+  \operatorname{Polar}(S)\Longrightarrow \operatorname{area}(S)=0.
+\]
+The same predicate is used by PT1, PT2, and PT3.
+
+\paragraph{ENT (entire separator).}
+ENT supplies an entire function $E:\C\to\C$, real on $\R$, a finite strip
+bound $B_E$, and
+\begin{align*}
+  &\operatorname{Re}z>0,\ |\operatorname{Im}z|\geq\pi/2
+      \Longrightarrow |E(z)|\leq B_E,\\
+  &E(x).\operatorname{Re}\longrightarrow+\infty
+      \quad\text{as }x\longrightarrow+\infty.
+\end{align*}
+The positive-real-part divergence, rather than norm divergence alone, is the
+condition used to choose the positive separator threshold.
+
+\paragraph{Literature correspondence.}
+\begin{sloppypar}
+The intended source correspondences are PT1 to Frostman/equilibrium and
+Green theory in Saff \cite{Saff2010}, and PT2 to the one-pole balayage formula
+in Saff--Totik \cite[Section II.4]{SaffTotik1997} and Pritsker
+\cite[Equation (5.11)]{Pritsker2005}.  PT3 corresponds to polar-nullness in
+Ransford \cite[Section 3.5]{Ransford1995}; ENT corresponds to the separator
+construction of Krishnapur--Lundberg--Ramachandran \cite{KLR2025}.  A final
+paper must add exact theorem or lemma numbers and document every sign,
+normalization, domain, and exceptional-set conversion.
+\end{sloppypar}
+
+\section{Formal verification record}
+\label{sec:lean}
+
+An accompanying pinned Lean/mathlib development provides a confidence and
+reproducibility check for the proof above.  The principal
+modules are:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Module & Role \\
+\midrule
+\texttt{LogPotential} & logarithmic-potential convention and formulas \\
+\texttt{LogKernel} & planar kernel integrability and $L^1$ continuity \\
+\texttt{EmpiricalRoots} & finite root-counting measures \\
+\texttt{RootPolynomial} & factorization and a.e. logarithmic identity \\
+\texttt{AreaTransfer} & finite-measure sublevel-set transfer \\
+\texttt{RootApproximation} & fixed-disk $L^p$ and empirical-root bridge \\
+\texttt{CapacityOneFourInterfaceDraft} & complete local conditional proof \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The external boundary is bundled as
+\begin{verbatim}
+structure CapacityOneExternalInputs where
+  pt3 : ExternalInputs.PT3
+  pt1 : CapacityGreen.PT1 pt3.isPolar
+  pt2 : GreenBalayage.PT2 pt3.isPolar
+  ent : EntireSeparator.ENT
+\end{verbatim}
+After unfolding the target proposition, the audited theorem has the exact
+shape
+\begin{verbatim}
+theorem capacityOne_conditional_four_interfaces_expanded
+    (external : CapacityOneExternalInputs) :
+    forall K : Set ℂ, IsCompact K -> external.pt1.capacity K = 1 ->
+      strictLemniscateInfimum K = 0
+\end{verbatim}
+Here `strictLemniscateInfimum K` is the infimum of the areas of strict unit
+lemniscates of positive-degree monic root polynomials whose roots all lie in
+`K`; its full definition is printed by the audit module.
+The final theorem is exposed as
+\begin{verbatim}
+theorem capacityOne_conditional_four_interfaces_draft
+    (external : CapacityOneExternalInputs) :
+    capacityOneFourInterfaceStatement external := by
+  ...
+\end{verbatim}
+
+The source contains no project-defined \texttt{axiom}, \texttt{sorry}, or
+\texttt{admit}.  The audit command
+\begin{verbatim}
+cd formalization
+../.elan/bin/lake env lean Formalization/EHP/CapacityOneAudit.lean
+\end{verbatim}
+prints the theorem type, all four interface structures, and
+\begin{verbatim}
+depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+for the conditional theorem.  This output concerns foundational Lean axioms,
+not the explicit mathematical parameters.  If four temporary declarations
+made with Lean's \texttt{axiom} command are supplied to specialize the
+theorem, those names appear in the specialized theorem's audit, confirming
+the distinction between explicit inputs and global axioms.
+
+\section{Mathematical limitations and formalization boundary}
+
+The current result should be read with the following qualifications.
+\begin{enumerate}[leftmargin=*]
+  \item PT1, PT2, PT3, and ENT are explicit external interfaces. Their fields
+    encode the exact assumptions used by the local proof, but these inputs are
+    not yet proved in the accompanying Lean development.
+  \item The cited literature must be checked against these exact interfaces,
+    including signs, capacity normalization, q.e. exceptional sets, and
+    integrability hypotheses. A citation alone does not make a Lean theorem.
+  \item The proof has not yet received independent mathematical review.
+  \item The formalization is a verification aid for the conditional argument,
+    not a substitute for resolving the four external mathematical inputs.
+\end{enumerate}
+
+Thus the mathematically accurate current claim is: the accompanying
+formalization checks the conditional proof structure for the arbitrary compact
+capacity-one assertion. It does not yet claim an unconditional theorem.
+
+\section{Formalization outlook}
+
+The next formalization milestones are:
+\begin{enumerate}[leftmargin=*]
+  \item isolate the theorem target and external bundle in a small boundary
+    module and move legacy scaffolding away from the public interface;
+  \item prove PT1--PT3 and ENT in Lean, or import formally verified versions
+    with complete provenance;
+  \item obtain independent mathematical review of the proof and interfaces;
+  \item claim the unconditional theorem only after the four external
+    interfaces are resolved.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

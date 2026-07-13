@@ -184,6 +184,7 @@ not supplied as extra output assumptions. -/
 theorem finiteBalayageOutput_of_finiteFourierApproximation
     (external : CapacityOneExternalInputs) (K : Set ℂ)
     (P : Polynomial ℂ) (η : ℝ) (hK : IsCompact K)
+    (hcap : external.pt1.capacity K = 1)
     {m : ℕ} (hm : 0 < m) (poles : Fin m → ℂ)
     (weights : Fin m → ℝ≥0∞) (R : ℝ)
     (hR : 0 < R) (hpoles_circle : ∀ i, ‖poles i‖ = R)
@@ -192,7 +193,7 @@ theorem finiteBalayageOutput_of_finiteFourierApproximation
     (hweights_finite : ∀ i, weights i ≠ ⊤)
     (happrox : ∀ z, z ∈ external.pt1.filledHull K \
         (⋃ i : Fin m, Classical.choose
-          (external.pt2.balayagePotential_qe external.pt1 K hK (poles i)
+          (external.pt2.balayagePotential_qe external.pt1 K hK hcap (poles i)
             (hpoles_exterior i))) →
       |logPotential
           (Measure.sum (fun i ↦ weights i •
@@ -201,12 +202,12 @@ theorem finiteBalayageOutput_of_finiteFourierApproximation
     Nonempty (FiniteBalayageOutput external K P η) := by
   let poleExceptional : Fin m → Set ℂ := fun i ↦
     Classical.choose
-      (external.pt2.balayagePotential_qe external.pt1 K hK (poles i)
+      (external.pt2.balayagePotential_qe external.pt1 K hK hcap (poles i)
         (hpoles_exterior i))
   have hpolePolar : ∀ i, external.pt3.isPolar (poleExceptional i) := by
     intro i
     exact (Classical.choose_spec
-      (external.pt2.balayagePotential_qe external.pt1 K hK (poles i)
+      (external.pt2.balayagePotential_qe external.pt1 K hK hcap (poles i)
         (hpoles_exterior i))).1
   have hpoleQe :
       ∀ i, ∀ z : ℂ, z ∈ K \ poleExceptional i →
@@ -214,7 +215,7 @@ theorem finiteBalayageOutput_of_finiteFourierApproximation
           Real.log ‖z - poles i‖ - external.pt1.greenFunction K (poles i) := by
     intro i z hz
     exact (Classical.choose_spec
-      (external.pt2.balayagePotential_qe external.pt1 K hK (poles i)
+      (external.pt2.balayagePotential_qe external.pt1 K hK hcap (poles i)
         (hpoles_exterior i))).2 z
       ⟨external.pt1.subset_filledHull K hz.1, hz.2⟩
   let β : Measure ℂ := Measure.sum (fun i ↦ weights i •
@@ -224,11 +225,11 @@ theorem finiteBalayageOutput_of_finiteFourierApproximation
     hpoles_exterior, hweights_pos, hweights_finite, rfl, ?_, ?_, ?_,
     exceptional, poleExceptional, hpolePolar, rfl, hpoleQe, ?_, ?_⟩⟩
   · exact GreenBalayage.finite_balayage_finite_mass external.pt2 external.pt1
-      K hK poles weights hpoles_exterior hweights_finite
+      K hK hcap poles weights hpoles_exterior hweights_finite
   · exact GreenBalayage.finite_balayage_nonzero external.pt2 external.pt1
-      K hK hm poles weights hpoles_exterior hweights_pos
+      K hK hcap hm poles weights hpoles_exterior hweights_pos
   · exact GreenBalayage.finite_balayage_supportedOnK external.pt2 external.pt1
-      K hK poles weights hpoles_exterior
+      K hK hcap poles weights hpoles_exterior
   · intro z hz
     let f : ℂ → ℝ := fun w ↦ Real.log ‖z - w‖
     have hi : ∀ i : Fin m, Integrable f
@@ -237,7 +238,7 @@ theorem finiteBalayageOutput_of_finiteFourierApproximation
       exact (integrable_smul_measure (ne_of_gt (hweights_pos i))
         (hweights_finite i)).2
         (external.pt2.balayagePotential_qe_integrable external.pt1 K hK
-          (poles i) (hpoles_exterior i) z (by
+          hcap (poles i) (hpoles_exterior i) z (by
           refine ⟨hz.1, ?_⟩
           intro hzi
           exact hz.2 (Set.mem_iUnion.mpr ⟨i, hzi⟩)))
@@ -413,7 +414,7 @@ noncomputable def strictLemniscateInfimum (K : Set ℂ) : ℝ :=
 /-- The target proposition for the four-interface theorem draft. -/
 def capacityOneFourInterfaceStatement
     (external : CapacityOneExternalInputs) : Prop :=
-  ∀ K : Set ℂ, IsCompact K → external.pt1.logCapacity K = 1 →
+  ∀ K : Set ℂ, IsCompact K → external.pt1.capacity K = 1 →
     strictLemniscateInfimum K = 0
 
 /-- The infimum of closed unit-lemniscate areas over finite root families with
@@ -709,13 +710,13 @@ an assumption to it.
 -/
 structure CapacityOneStageImplementation (inputs : CapacityOneInputs) where
   separator_stage :
-    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.logCapacity K = 1 →
+    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.capacity K = 1 →
       SeparatorStageConclusion inputs K
   exteriorCircle_stage :
-    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.logCapacity K = 1 →
+    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.capacity K = 1 →
       ExteriorCircleStageConclusion inputs K
   positivityToRoots_stage :
-    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.logCapacity K = 1 →
+    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.capacity K = 1 →
       PositivePotentialStageConclusion inputs K →
         RootAreaTransferStageConclusion K
 
@@ -724,21 +725,21 @@ structure CapacityOneStageImplementation (inputs : CapacityOneInputs) where
 /-- Stage 1: the universal harmonic-polynomial separator. -/
 def capacityOne_separator_stage (inputs : CapacityOneInputs)
     (K : Set ℂ) (_ : IsCompact K)
-    (_ : inputs.capacityGeometry.logCapacity K = 1) : Prop :=
+    (_ : inputs.capacityGeometry.capacity K = 1) : Prop :=
   SeparatorStageConclusion inputs K
 
 /-- Stage 2: finite exterior-circle realization, followed by deletion of the
 finite polar exceptional union. -/
 def capacityOne_exteriorCircle_stage (inputs : CapacityOneInputs)
     (K : Set ℂ) (_ : IsCompact K)
-    (_ : inputs.capacityGeometry.logCapacity K = 1) : Prop :=
+    (_ : inputs.capacityGeometry.capacity K = 1) : Prop :=
   ExteriorCircleStageConclusion inputs K
 
 /-- Stage 3: conversion of a positive-potential witness into equal-weight
 finite root families. -/
 def capacityOne_positivityToRoots_stage (inputs : CapacityOneInputs)
     (K : Set ℂ) (_ : IsCompact K)
-    (_ : inputs.capacityGeometry.logCapacity K = 1)
+    (_ : inputs.capacityGeometry.capacity K = 1)
     (_ : PositivePotentialStageConclusion inputs K) : Prop :=
   RootAreaTransferStageConclusion K
 
@@ -820,12 +821,12 @@ external input boundary. -/
 theorem capacityOne_from_four_interface_constructions
     (external : CapacityOneExternalInputs)
     (hseparator : ∀ K : Set ℂ, IsCompact K →
-      external.pt1.logCapacity K = 1 → SeparatorOutputConclusion external K)
+      external.pt1.capacity K = 1 → SeparatorOutputConclusion external K)
     (hbalayage : ∀ K : Set ℂ, IsCompact K →
-      external.pt1.logCapacity K = 1 →
+      external.pt1.capacity K = 1 →
         FiniteBalayageOutputConclusion external K)
     (hroot : ∀ K : Set ℂ, IsCompact K →
-      external.pt1.logCapacity K = 1 →
+      external.pt1.capacity K = 1 →
         PositivePotentialOutputConclusion external K →
           RootApproximationStageConclusion K) :
     capacityOneFourInterfaceStatement external := by
@@ -842,7 +843,7 @@ theorem capacityOne_rootApproximation_of_stages
     (inputs : CapacityOneInputs)
     (implementation : CapacityOneStageImplementation inputs)
     (K : Set ℂ) (hK : IsCompact K)
-    (hcap : inputs.capacityGeometry.logCapacity K = 1) :
+    (hcap : inputs.capacityGeometry.capacity K = 1) :
     RootApproximationStageConclusion K := by
   apply rootApproximation_of_areaCertificates K
   apply implementation.positivityToRoots_stage K hK hcap
@@ -854,35 +855,40 @@ theorem capacityOne_rootApproximation_of_stages
 three analytic stage implementations have been supplied. -/
 theorem capacityOne_fromStages (inputs : CapacityOneInputs)
     (implementation : CapacityOneStageImplementation inputs) (K : Set ℂ)
-    (hK : IsCompact K) (hcap : inputs.capacityGeometry.logCapacity K = 1) :
+    (hK : IsCompact K) (hcap : inputs.capacityGeometry.capacity K = 1) :
     strictLemniscateInfimum K = 0 := by
   exact capacityOne_infimum_stage K
     (capacityOne_rootApproximation_of_stages inputs implementation K hK hcap)
 
 /-- PT1 as exposed through the main theorem input bundle. -/
 theorem capacityOne_pt1 (inputs : CapacityOneInputs)
-    (K : Set ℂ) (z : ℂ) (hz : z ∈ inputs.potentialTheory.pt1.greenDomain K) :
+    (K : Set ℂ) (hK : IsCompact K)
+    (hcap : inputs.potentialTheory.pt1.capacity K = 1)
+    (z : ℂ) (hz : z ∈ inputs.potentialTheory.pt1.greenDomain K) :
     logPotential (inputs.potentialTheory.pt1.equilibriumMeasure K) z =
       inputs.potentialTheory.pt1.greenFunction K z :=
-  inputs.theorems.pt1_equilibriumPotential_eq_green inputs.potentialTheory.pt1 K z hz
+  inputs.theorems.pt1_equilibriumPotential_eq_green inputs.potentialTheory.pt1 K
+    hK hcap z hz
 
 /-- PT1 q.e. access through the main theorem input bundle. -/
-theorem capacityOne_pt1_qe (inputs : CapacityOneInputs) (K : Set ℂ) :
+theorem capacityOne_pt1_qe (inputs : CapacityOneInputs) (K : Set ℂ)
+    (hK : IsCompact K) (hcap : inputs.potentialTheory.pt1.capacity K = 1) :
     ∃ N : Set ℂ, inputs.potentialTheory.pt3.isPolar N ∧
       ∀ z : ℂ, z ∈ K \ N →
         logPotential (inputs.potentialTheory.pt1.equilibriumMeasure K) z = 0 :=
-  inputs.theorems.pt1_equilibriumPotential_qe inputs.potentialTheory.pt1 K
+  inputs.theorems.pt1_equilibriumPotential_qe inputs.potentialTheory.pt1 K hK hcap
 
 /-- PT2 q.e. access through the main theorem input bundle. -/
 theorem capacityOne_pt2_qe (inputs : CapacityOneInputs)
-    (K : Set ℂ) (hK : IsCompact K) (a : ℂ)
+    (K : Set ℂ) (hK : IsCompact K)
+    (hcap : inputs.potentialTheory.pt1.capacity K = 1) (a : ℂ)
     (ha : a ∉ inputs.potentialTheory.pt1.filledHull K) :
     ∃ N : Set ℂ, inputs.potentialTheory.pt3.isPolar N ∧
       ∀ z : ℂ, z ∈ inputs.potentialTheory.pt1.filledHull K \ N →
         logPotential (inputs.potentialTheory.pt2.harmonicMeasure K a) z =
           Real.log ‖z - a‖ - inputs.potentialTheory.pt1.greenFunction K a :=
   inputs.theorems.pt2_balayagePotential_qe inputs.potentialTheory.pt2
-    inputs.potentialTheory.pt1 K hK a ha
+    inputs.potentialTheory.pt1 K hK hcap a ha
 
 /-- PT3 as exposed through the main theorem input bundle. -/
 theorem capacityOne_pt3 (inputs : CapacityOneInputs)
@@ -917,7 +923,7 @@ proofs or attributed imports, this statement becomes the fully verified
 capacity-one theorem by ordinary application. -/
 theorem capacityOne_conditional (inputs : CapacityOneInputs)
     (implementation : CapacityOneStageImplementation inputs) :
-    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.logCapacity K = 1 →
+    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.capacity K = 1 →
       strictLemniscateInfimum K = 0 := by
   intro K hK hcap
   exact capacityOne_fromStages inputs implementation K hK hcap
@@ -934,7 +940,7 @@ structure CapacityOneProofData where
 package. No dependency is implicit in this theorem's statement. -/
 theorem capacityOne_full (data : CapacityOneProofData) :
     ∀ K : Set ℂ, IsCompact K →
-      data.inputs.capacityGeometry.logCapacity K = 1 →
+      data.inputs.capacityGeometry.capacity K = 1 →
         strictLemniscateInfimum K = 0 := by
   intro K hK hcap
   exact capacityOne_conditional data.inputs data.stages K hK hcap
@@ -945,7 +951,7 @@ This is the shape that matches the zero-area boundary theorem imported from
 theorem capacityOne_conditional_closed :
     ∀ inputs : CapacityOneInputs,
     CapacityOneStageImplementation inputs →
-    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.logCapacity K = 1 →
+    ∀ K : Set ℂ, IsCompact K → inputs.capacityGeometry.capacity K = 1 →
       closedLemniscateInfimum K = 0 := by
   intro inputs implementation K hK hcap
   have h := capacityOne_conditional inputs implementation K hK hcap
@@ -955,7 +961,7 @@ theorem capacityOne_conditional_closed :
 /-- Closed-lemniscate companion of `capacityOne_full`. -/
 theorem capacityOne_full_closed (data : CapacityOneProofData) :
     ∀ K : Set ℂ, IsCompact K →
-      data.inputs.capacityGeometry.logCapacity K = 1 →
+      data.inputs.capacityGeometry.capacity K = 1 →
         closedLemniscateInfimum K = 0 := by
   intro K hK hcap
   exact capacityOne_conditional_closed data.inputs data.stages K hK hcap

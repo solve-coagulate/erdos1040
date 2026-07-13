@@ -2,7 +2,7 @@
 
 ## Status
 
-proven
+needs-check
 
 ## Statement
 
@@ -25,7 +25,9 @@ For every compact set `K subset C` with `cap(K)=1`,
 
 ## Imported Potential-Theory Facts
 
-The proof uses the following results in exactly the stated forms.
+The proof uses the following results in the capacity-one specializations
+stated below.  The assembly is a conditional proof candidate until each
+interface has been independently checked against its source.
 
 1. **Equilibrium/Green theorem.**  If `H` is compact, filled, and has
    `cap(H)=1`, its equilibrium probability measure `omega` satisfies

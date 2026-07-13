@@ -31,7 +31,7 @@ This page inventories the atomic library by role and status.
 | [`atoms/exterior-circle-harmonic-realization.md`](../atoms/exterior-circle-harmonic-realization.md) | proven | Positive exterior-circle sweep realization |
 | [`atoms/finite-exterior-circle-realization.md`](../atoms/finite-exterior-circle-realization.md) | proven | Finite-pole exterior-circle realization |
 | [`atoms/whole-measure-exterior-balayage.md`](../atoms/whole-measure-exterior-balayage.md) | proven | Fixed-exceptional-set Green balayage |
-| [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md) | proven | Full arbitrary capacity-one theorem |
+| [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md) | needs-check | Conditional arbitrary capacity-one reduction |
 | [`atoms/boundary-balayage-approximation.md`](../atoms/boundary-balayage-approximation.md) | proven | Conditional boundary-potential approximation |
 | [`atoms/equilibrium-density-approximation.md`](../atoms/equilibrium-density-approximation.md) | proven | Boundary-charge density replacement |
 | [`atoms/finite-energy-boundary-single-layer-uniqueness.md`](../atoms/finite-energy-boundary-single-layer-uniqueness.md) | proven | Fine-accessible finite-energy uniqueness |
@@ -50,7 +50,7 @@ This page inventories the atomic library by role and status.
 | [`atoms/polynomial-lemniscate-hull-theorem.md`](../atoms/polynomial-lemniscate-hull-theorem.md) | needs-check | Polynomial-lemniscate special case |
 | [`atoms/conclusion.md`](../atoms/conclusion.md) | reference | Long-note conclusion |
 | [`atoms/review-note-bottom-line.md`](../atoms/review-note-bottom-line.md) | reference | Review-note synthesis |
-| [`atoms/proposed-capacity-one-theorem.md`](../atoms/proposed-capacity-one-theorem.md) | proven | Main target theorem |
+| [`atoms/proposed-capacity-one-theorem.md`](../atoms/proposed-capacity-one-theorem.md) | needs-check | Main target theorem candidate |
 | [`strategies/recommended-next-attack.md`](../strategies/recommended-next-attack.md) | reference | Review-note triage |
 | [`open-questions/counterexample-strategy.md`](../open-questions/counterexample-strategy.md) | open | Counterexample framing |
 | [`open-questions/smooth-to-arbitrary-extension.md`](../open-questions/smooth-to-arbitrary-extension.md) | superseded | Extension of the smooth construction |

@@ -29,6 +29,7 @@ before opening it.
 - `investigations/`: chronological reasoning trails for new research attempts.
 - `index/`: navigation pages and project maps.
 - `index/source-bibliography.md`: provenance names for the original notes.
+- `paper/`: theorem-first and formalization LaTeX manuscripts, PDFs, and shared bibliography.
 - `scripts/extract-pdf-text.py`: helper for PDF text extraction.
 - `formalization/`: repository-local Lean/mathlib project and formalization
   plan.

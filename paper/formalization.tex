@@ -1,0 +1,440 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{fontspec}
+\setmonofont{Arial Unicode MS}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Lean}{\textsc{Lean}}
+\newcommand{\area}{\operatorname{area}}
+
+\title{\textbf{Formalizing an Exterior-Circle Proof of the\\
+Capacity-One Erdős--Herzog--Piranian Theorem}}
+\author{Ben Burns \and Codex (GPT-5)\\
+\small Independent research collaboration}
+\date{Research report draft --- \today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We report a Lean 4/mathlib formalization of a conditional reduction for the
+capacity-one Erdős--Herzog--Piranian polynomial-lemniscate problem.  The
+formalization covers the finite root-counting identities, planar logarithmic
+kernel estimates, Fourier realization on an exterior circle, finite balayage
+assembly, positive-potential reduction, empirical root approximation, and area
+transfer.  Its public theorem is conditional on four explicit interfaces:
+equilibrium/Green theory (PT1), one-pole exterior balayage (PT2), polar-nullness
+(PT3), and an entire separator (ENT).  We describe the interface design, the
+local proof decomposition, the axiom audit, and the remaining work required
+to replace the external interfaces by formal proofs or attributed formal
+imports.  The companion theorem paper contains the mathematical proof; this
+paper focuses on formalization as a confidence and reproducibility layer.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose and status}
+
+The companion theorem paper develops an exterior-circle proof of the assertion
+\[
+  \operatorname{cap}(K)=1\quad\Longrightarrow\quad \mu(K)=0,
+\]
+where $\mu(K)$ is the infimum of the areas of strict unit lemniscates of monic
+polynomials with roots in a compact set $K\subset\C$.  This paper records the
+formal verification architecture for that argument.
+
+The current artifact contains a compiled conditional theorem.  It does not
+claim an unconditional fully formalized theorem, because the four classical
+potential-theory inputs below have explicit structure declarations but are not
+yet proved in Lean in this repository.  The distinction is intentional:
+formal proof of the local chain is valuable, but it cannot by itself validate
+that an externally supplied interface has been correctly derived from the
+literature.
+
+The current status is therefore:
+\begin{itemize}[leftmargin=*]
+  \item local Lean theorem bodies compile in the pinned mathlib project;
+  \item the final theorem has only four explicit mathematical inputs;
+  \item the proof term uses only standard foundational Lean axioms internally;
+  \item PT1, PT2, PT3, and ENT remain the formalization boundary;
+  \item independent mathematical review and a clean boundary refactor remain
+    necessary before an unconditional publication claim.
+\end{itemize}
+
+\section{The theorem boundary}
+
+The target functional is defined by
+\[
+  \mu(K)=\inf\left\{\area\{z:|p(z)|<1\}:
+  p\text{ monic},\ \deg p\geq1,\ \operatorname{roots}(p)\subset K\right\}.
+\]
+The Lean target is a proposition of the form
+\begin{verbatim}
+capacityOneFourInterfaceStatement external :=
+  forall K : Set ℂ, IsCompact K -> external.pt1.capacity K = 1 ->
+    strictLemniscateInfimum K = 0
+\end{verbatim}
+
+The persistent audit module also prints the unfolded theorem shape:
+\begin{verbatim}
+theorem capacityOne_conditional_four_interfaces_expanded
+    (external : CapacityOneExternalInputs) :
+    forall K : Set ℂ, IsCompact K -> external.pt1.capacity K = 1 ->
+      strictLemniscateInfimum K = 0
+\end{verbatim}
+Thus the mathematical target is visibly quantified over every compact
+capacity-one set; the external bundle supplies only the four named inputs.
+
+The caller supplies one bundle:
+\begin{verbatim}
+structure CapacityOneExternalInputs where
+  pt3 : ExternalInputs.PT3
+  pt1 : CapacityGreen.PT1 pt3.isPolar
+  pt2 : GreenBalayage.PT2 pt3.isPolar
+  ent : EntireSeparator.ENT
+\end{verbatim}
+Thus the final theorem is a function from an explicit mathematical input
+bundle to the target proposition.  The bundle is not a declaration made with
+Lean's \texttt{axiom} command.
+
+\section{The four interfaces}
+
+\subsection{PT1}
+
+The PT1 structure contains capacity and filled-hull operations, compactness
+and boundary relations, an equilibrium probability measure supported on $K$
+for compact capacity-one $K$,
+an exterior Green function, positivity and continuity of that Green function,
+and quasi-everywhere equilibrium-potential identities on $K$ and its filled
+hull.  It also exposes the integrability needed by the finite-measure buffer.
+
+\subsection{PT2}
+
+The PT2 structure contains the exterior harmonic measure for each pole.  For
+compact capacity-one $K$, its fields provide probability, support on $K$, the
+quasi-everywhere identity
+\[
+  U^{\omega_a}(z)=\log|z-a|-g_K(a),
+\]
+the integrability needed for finite superpositions, and closure of the polar
+predicate under finite unions.
+
+\subsection{PT3}
+
+PT3 supplies the polar predicate used by PT1 and PT2 and the theorem
+\[
+  \operatorname{polar}(S)\Longrightarrow m_2(S)=0.
+\]
+Making the predicate a field of PT3 prevents PT1 and PT2 from silently using
+different notions of exceptionality.
+
+\subsection{ENT}
+
+ENT supplies an entire function real on the real axis, bounded on the rotated
+strip used by the separator, and divergent in positive real part along the
+positive real axis.  The real-part divergence is recorded separately from
+norm divergence because the separator proof requires a positive threshold.
+
+The exact declarations are reproduced below so that the dependency boundary
+can be audited from this paper without access to the repository.  The
+mathematical sources recorded by the repository are Saff for PT1
+\cite{Saff2010}, Saff--Totik and Pritsker for PT2
+\cite{SaffTotik1997,Pritsker2005}, Ransford for PT3
+\cite{Ransford1995}, and Krishnapur--Lundberg--Ramachandran for ENT
+\cite{KLR2025}.  These are source references, not claims of formally verified
+Lean imports.
+
+\section{Exact interface signatures and sources}
+\label{sec:exact-interface-signatures}
+
+The following blocks reproduce the current public Lean signatures.  The PT1
+capacity-one hypotheses are intentional: with the convention
+$U^\mu(z)=\int\log|z-w|\,d\mu(w)$, the general equilibrium constant is
+$\log\operatorname{cap}(K)$.  In the verbatim blocks, \verb|^c| is an ASCII
+rendering of Lean's superscript-complement notation, used for portable PDF
+output.
+
+The PT1 and PT2 probability and support fields are restricted to compact
+capacity-one sets. Without these restrictions, the compact empty set would
+force a probability measure supported
+on the empty set, making the interface inconsistent. The audit module also
+contains a separate capacity-zero PT1 sanity model whose declaration audit
+has no project axioms. This establishes only non-vacuity of the repaired
+record, not the genuine potential-theoretic interfaces needed by the theorem.
+
+\begin{verbatim}
+def capacityOneFourInterfaceStatement
+    (external : CapacityOneExternalInputs) : Prop :=
+  ∀ K : Set ℂ, IsCompact K -> external.pt1.capacity K = 1 ->
+    strictLemniscateInfimum K = 0
+
+theorem capacityOne_conditional_four_interfaces_draft
+    (external : CapacityOneExternalInputs) :
+    capacityOneFourInterfaceStatement external
+
+structure CapacityOneExternalInputs where
+  pt3 : ExternalInputs.PT3
+  pt1 : CapacityGreen.PT1 pt3.isPolar
+  pt2 : GreenBalayage.PT2 pt3.isPolar
+  ent : EntireSeparator.ENT
+
+structure CapacityGreen.PT1 (isPolar : Set ℂ → Prop) where
+  capacity : Set ℂ → ℝ
+  filledHull : Set ℂ → Set ℂ
+  filledHull_isCompact : ∀ K, IsCompact K -> IsCompact (filledHull K)
+  subset_filledHull : ∀ K, K ⊆ filledHull K
+  frontier_filledHull_subset : ∀ K, IsCompact K ->
+    frontier (filledHull K) ⊆ K
+  capacity_filledHull : ∀ K, IsCompact K ->
+    capacity (filledHull K) = capacity K
+  equilibriumMeasure : Set ℂ → Measure ℂ
+  equilibriumMeasure_isProbability : ∀ K, IsCompact K -> capacity K = 1 ->
+    IsProbabilityMeasure (equilibriumMeasure K)
+  equilibriumMeasure_supportedOnK : ∀ K, IsCompact K -> capacity K = 1 ->
+    equilibriumMeasure K K^c = 0
+  greenFunction : Set ℂ → ℂ → ℝ
+  greenDomain : Set ℂ → Set ℂ
+  greenDomain_eq_filledHull_compl : ∀ K,
+    greenDomain K = (filledHull K)^c
+  greenDomain_subset_compl : ∀ K, greenDomain K ⊆ K^c
+  greenFunction_pos_on_compl : ∀ K, IsCompact K -> capacity K = 1 ->
+    ∀ z ∉ filledHull K,
+    0 < greenFunction K z
+  greenFunction_continuousOn_compl : ∀ K, IsCompact K -> capacity K = 1 ->
+    ContinuousOn (greenFunction K) (filledHull K)^c
+  equilibriumPotential_qe : ∀ K, IsCompact K -> capacity K = 1 ->
+    ∃ N, isPolar N ∧ ∀ z ∈ K \ N,
+      logPotential (equilibriumMeasure K) z = 0
+  equilibriumPotential_filledHull_qe : ∀ K, IsCompact K -> capacity K = 1 ->
+    ∃ N, isPolar N ∧ ∀ z ∈ filledHull K \ N,
+      logPotential (equilibriumMeasure K) z = 0
+  equilibriumPotential_filledHull_qe_integrable :
+    ∀ K (hK : IsCompact K) (hcap : capacity K = 1),
+      ∀ z ∈ filledHull K \
+        Classical.choose (equilibriumPotential_filledHull_qe K hK hcap),
+        Integrable (fun w => Real.log ‖z - w‖) (equilibriumMeasure K)
+  equilibriumPotential_eq_green : ∀ K, IsCompact K -> capacity K = 1 ->
+    ∀ z ∈ greenDomain K,
+      logPotential (equilibriumMeasure K) z = greenFunction K z
+
+structure GreenBalayage.PT2 (isPolar : Set ℂ → Prop) where
+  harmonicMeasure : Set ℂ → ℂ → Measure ℂ
+  harmonicMeasure_isProbability :
+    ∀ (_pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      IsCompact K -> _pt1.capacity K = 1 -> ∀ a ∉ _pt1.filledHull K,
+        IsProbabilityMeasure (harmonicMeasure K a)
+  harmonicMeasure_supportedOnK :
+    ∀ (_pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      IsCompact K -> _pt1.capacity K = 1 -> ∀ a ∉ _pt1.filledHull K,
+        harmonicMeasure K a K^c = 0
+  balayagePotential_qe :
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      IsCompact K -> pt1.capacity K = 1 ->
+      ∀ a ∉ pt1.filledHull K, ∃ N, isPolar N ∧
+        ∀ z ∈ pt1.filledHull K \ N,
+          logPotential (harmonicMeasure K a) z =
+            Real.log ‖z - a‖ - pt1.greenFunction K a
+  balayagePotential_qe_integrable :
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+      (_hK : IsCompact K) (_hcap : pt1.capacity K = 1) (a : ℂ)
+      (_ha : a ∉ pt1.filledHull K),
+      ∀ z ∈ pt1.filledHull K \
+        Classical.choose (balayagePotential_qe pt1 K _hK _hcap a _ha),
+        Integrable (fun w => Real.log ‖z - w‖) (harmonicMeasure K a)
+  finitePolarUnion : ∀ exceptionalSets : Finset (Set ℂ),
+    (∀ S ∈ exceptionalSets, isPolar S) ->
+      isPolar (⋃ S ∈ exceptionalSets, S)
+
+structure ExternalInputs.PT3 where
+  isPolar : Set ℂ → Prop
+  polarSets_have_area_zero : ∀ S : Set ℂ,
+    isPolar S -> volume S = 0
+
+structure EntireSeparator.ENT where
+  E : ℂ → ℂ
+  E_isEntire : Differentiable ℂ E
+  E_realOnReal : ∀ x : ℝ, Complex.im (E x) = 0
+  stripBound : ℝ
+  E_boundedOnStrip : ∀ z : ℂ,
+    0 < z.re -> Real.pi / 2 ≤ |z.im| -> ‖E z‖ ≤ stripBound
+  E_re_tendsToInfinity :
+    Filter.Tendsto (fun x : ℝ => (E x).re) Filter.atTop Filter.atTop
+\end{verbatim}
+
+PT1 is compared with Saff's equilibrium and Green theory
+\cite[Theorem 1.12 and following discussion]{Saff2010}; PT2 with the
+exterior balayage results of Saff--Totik \cite[Theorem II.4.4, p.~115]{SaffTotik1997}
+and Pritsker \cite[Equation (5.11)]{Pritsker2005}; PT3 with Ransford
+\cite[Section 3.5]{Ransford1995}; and ENT with the construction preceding
+equation (7) in Krishnapur--Lundberg--Ramachandran \cite{KLR2025}.  The exact
+normalization, domains, exceptional sets, integrability hypotheses, and
+conversion steps remain to be checked field by field.
+
+\section{Local formalization architecture}
+
+The local proof is deliberately decomposed so each transition can be checked
+without importing a stage certificate.  The principal modules are:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Module & Formalized role \\
+\midrule
+\texttt{LogPotential} & logarithmic-potential convention and formulas \\
+\texttt{LogKernel} & local integrability and fixed-disk $L^1$ continuity \\
+\texttt{EmpiricalRoots} & integration formula for finite root measures \\
+\texttt{RootPolynomial} & monic factorization and a.e. log-product identity \\
+\texttt{AreaTransfer} & $L^1$ sublevel-set transfer by Chebyshev \\
+\texttt{RootApproximation} & $L^p$ kernel map and empirical-root bridge \\
+\texttt{CapacityOne} & target vocabulary and legacy migration scaffold \\
+\texttt{CapacityOneFourInterfaceDraft} & complete local conditional proof \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The proof order is:
+\begin{enumerate}[leftmargin=*]
+  \item construct the entire-function separator from ENT and PT1;
+  \item use Fourier algebra on an exterior circle to realize its centered
+    polynomial profile;
+  \item apply finitely many PT2 identities and PT3 to obtain a positive
+    measure on $K$ with a small nonpositive-potential set;
+  \item augment by equilibrium measure to create an exterior buffer;
+  \item apply the fixed-disk empirical-root approximation;
+  \item use the root-polynomial a.e. identity and area transfer to obtain
+    small strict lemniscates.
+\end{enumerate}
+
+No measure-level interchange of quasi-everywhere identities is used.  The
+finite-circle stage keeps the finitely many PT2 exceptional sets separate,
+takes their finite polar union, and only then applies PT3 to obtain planar
+area zero.
+
+\section{Selected formalization details}
+
+\subsection{Logarithmic kernels}
+
+The local kernel is the real-valued function
+\[
+  (z,a)\longmapsto \log|z-a|.
+\]
+The formalization proves local integrability in the plane and continuity in
+$L^1$ when the center moves in a compact set.  The fixed-disk kernel is then
+packaged as an $L^p$-valued map suitable for the Banach-valued strong-law
+bridge.  This separates the real-valued local integrals from the
+quasi-everywhere potential identities supplied by PT1 and PT2.
+
+\subsection{Normalization}
+
+The empirical roots sample the normalized probability measure
+\[
+  \mu_\tau=\tau(\C)^{-1}\tau.
+\]
+The formalization explicitly rescales the empirical $L^p$ average by
+$\tau(\C)$ before comparing it with the potential of the original finite
+measure $\tau$.  This prevents an otherwise easy mismatch between a probability
+potential and a finite-measure potential.
+
+\subsection{The final Lean theorem}
+
+The implementation contains the following theorem:
+\begin{verbatim}
+theorem capacityOne_conditional_four_interfaces_draft
+    (external : CapacityOneExternalInputs) :
+    capacityOneFourInterfaceStatement external := by
+  ...
+\end{verbatim}
+The complete source file is imported by the normal project target.  The
+separate audit module prints the theorem type, the bundle, and all four
+interfaces without adding an audit-specific assumption.
+
+\section{Axiom and dependency audit}
+
+Two audits are necessary and are kept separate.
+
+First, \texttt{\#print axioms} on the conditional theorem reports the
+foundational axioms used by the proof term:
+\begin{verbatim}
+depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+No project-defined axiom, \texttt{sorry}, or \texttt{admit} occurs in the local
+proof source.
+
+Second, the theorem type reports its mathematical parameters:
+\begin{verbatim}
+forall (external : CapacityOneExternalInputs),
+  capacityOneFourInterfaceStatement external
+\end{verbatim}
+The four external interfaces therefore do not appear in the first audit:
+they are explicit quantified arguments, not hidden global axioms.  If a
+temporary closed specialization supplies four declarations made with
+\texttt{axiom}, those names correctly appear in the specialized theorem's
+axiom list.  This is an audit demonstration, not part of the project proof.
+
+\section{What remains}
+
+The formalization is not complete in the strongest sense.  The remaining
+tasks are:
+\begin{enumerate}[leftmargin=*]
+  \item move the target proposition and external bundle into a small boundary
+    module and isolate the legacy scaffold;
+  \item prove PT1, PT2, PT3, and ENT in Lean, or import formally verified Lean
+    versions with exact provenance;
+  \item check every interface against the cited source, including signs,
+    capacity normalization, exceptional sets, and integrability;
+  \item obtain independent mathematical review of the human proof;
+  \item release the theorem-first paper and this formalization companion with
+    synchronized status statements.
+\end{enumerate}
+
+Until those tasks are complete, the accurate statement is that the repository
+contains a Lean-verified conditional theorem and a formalized local proof
+chain.  It does not contain a fully formalized unconditional theorem.
+
+\section{Reproducibility}
+
+The repository pins its Lean/mathlib environment and supplies the audit
+command
+\begin{verbatim}
+cd formalization
+../.elan/bin/lake env lean Formalization/EHP/CapacityOneAudit.lean
+\end{verbatim}
+The theorem-first mathematical manuscript is in \texttt{main.tex}; this paper
+is \texttt{formalization.tex}.  Both use the shared bibliography
+\texttt{references.bib}.  Generated auxiliary files are not part of the
+canonical source release.
+
+\section{Conclusion}
+
+The formalization makes the local proof transitions and the remaining
+mathematical dependencies inspectable.  Its purpose is to increase confidence
+in the theorem-first argument and to prevent hidden assumptions from entering
+the proof.  The next formalization milestone is not merely another compiler
+repair: it is the independent validation or formal proof of the four external
+interfaces.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

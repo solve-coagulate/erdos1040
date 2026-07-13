@@ -131,14 +131,15 @@ strip containment, then Taylor truncation on the closed disk. -/
 
 theorem separator_joint_integrable_pre
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (A c T : ℝ) (v : ℝ → ℂ → ℝ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (A c T : ℝ) (v : ℝ → ℂ → ℝ)
     (hvdef : ∀ α z, v α z =
       (external.ent.E (T + c * T * z * Complex.exp
         (α * Complex.I))).re) :
     Integrable (Function.uncurry v)
       ((volume.restrict (Set.uIoc (0 : ℝ) (2 * Real.pi))).prod
         (external.pt1.equilibriumMeasure K)) := by
-  letI := external.pt1.equilibriumMeasure_isProbability K
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
   let H : Set ℂ := external.pt1.filledHull K
   let f : ℝ → ℂ → ℝ := fun α z ↦
     (external.ent.E (T + c * T * z * Complex.exp
@@ -163,7 +164,7 @@ theorem separator_joint_integrable_pre
       (by
         intro z hzH hzK
         exact hzH (external.pt1.subset_filledHull K hzK))
-      (external.pt1.equilibriumMeasure_supportedOnK K)
+      (external.pt1.equilibriumMeasure_supportedOnK K hK hcap)
   rw [IntegrableOn, ← Measure.prod_restrict] at hfinite
   rw [hsupport] at hfinite
   have hpi : (0 : ℝ) ≤ 2 * Real.pi := by positivity
@@ -184,14 +185,15 @@ theorem integral_swap_rectangle_finite_pre
 
 theorem separator_angle_intervalIntegrable_pre
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (A c T : ℝ) (v : ℝ → ℂ → ℝ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (A c T : ℝ) (v : ℝ → ℂ → ℝ)
     (hvdef : ∀ α z, v α z =
       (external.ent.E (T + c * T * z * Complex.exp
         (α * Complex.I))).re) :
     IntervalIntegrable
       (fun α ↦ ∫ z, v α z ∂external.pt1.equilibriumMeasure K)
       volume (0 : ℝ) (2 * Real.pi) := by
-  letI := external.pt1.equilibriumMeasure_isProbability K
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
   let H : Set ℂ := external.pt1.filledHull K
   let f : ℝ → ℂ → ℝ := fun α z ↦
     (external.ent.E (T + c * T * z * Complex.exp
@@ -212,7 +214,7 @@ theorem separator_angle_intervalIntegrable_pre
       (by
         intro z hzH hzK
         exact hzH (external.pt1.subset_filledHull K hzK))
-      (external.pt1.equilibriumMeasure_supportedOnK K)
+      (external.pt1.equilibriumMeasure_supportedOnK K hK hcap)
   have hwhole : Continuous (fun α ↦
       ∫ z, v α z ∂external.pt1.equilibriumMeasure K) := by
     rw [← hsupport]
@@ -221,7 +223,7 @@ theorem separator_angle_intervalIntegrable_pre
 
 theorem separator_circle_average_fubini_pre
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (hcap : external.pt1.logCapacity K = 1)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (A c T : ℝ) (hc : c * A < 1 / 2) (hT : 0 < T)
     (v : ℝ → ℂ → ℝ)
     (hvdef : ∀ α z, v α z =
@@ -234,7 +236,7 @@ theorem separator_circle_average_fubini_pre
         ∫ α : ℝ in (0 : ℝ)..(2 * Real.pi),
           ∫ z, v α z ∂external.pt1.equilibriumMeasure K =
       (external.ent.E T).re := by
-  letI := external.pt1.equilibriumMeasure_isProbability K
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
   have hmean : ∀ z : ℂ,
       (⨍ α : ℝ in (0 : ℝ)..(2 * Real.pi),
         (external.ent.E (T + c * T * z * Complex.exp
@@ -256,7 +258,7 @@ theorem separator_circle_average_fubini_pre
     _ = ∫ z, (external.ent.E T).re
           ∂external.pt1.equilibriumMeasure K := by
       apply integral_congr_ae
-      filter_upwards [external.pt1.equilibriumMeasure_supportedOnK K]
+      filter_upwards [external.pt1.equilibriumMeasure_supportedOnK K hK hcap]
         with z hz
       have hzH : z ∈ external.pt1.filledHull K :=
         external.pt1.subset_filledHull K hz
@@ -292,7 +294,7 @@ theorem exists_integral_ge_average_pre
 
 theorem choose_separator_angle
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (hcap : external.pt1.logCapacity K = 1)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (A c T : ℝ) (hc : c * A < 1 / 2) (hT : 0 < T)
     (hTlarge : 0 < (external.ent.E T).re) :
     ∃ α : ℝ, 0 ≤ α ∧ α ≤ 2 * Real.pi ∧
@@ -308,13 +310,13 @@ theorem choose_separator_angle
           ∫ α : ℝ in (0 : ℝ)..(2 * Real.pi),
             ∫ z, v α z ∂external.pt1.equilibriumMeasure K =
         (external.ent.E T).re := by
-    have h_int := separator_joint_integrable_pre external K hK A c T v
+    have h_int := separator_joint_integrable_pre external K hK hcap A c T v
       (by intro α z; rfl)
     exact separator_circle_average_fubini_pre external K hK hcap A c T
       hc hT v (by intro α z; rfl) h_int
   obtain ⟨α, hαrange, hα⟩ :=
     exists_integral_ge_average_pre hmean
-      (separator_angle_intervalIntegrable_pre external K hK A c T v
+      (separator_angle_intervalIntegrable_pre external K hK hcap A c T v
         (by intro α z; rfl))
       (by positivity : 0 < 2 * Real.pi)
   exact ⟨α, hαrange, hα.1, hα.2⟩
@@ -384,7 +386,7 @@ theorem uniform_taylor_polynomial_on_closedBall
 
 theorem separator_circle_average_fubini
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (hcap : external.pt1.logCapacity K = 1)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (A c T : ℝ) (hc : c * A < 1 / 2) (hT : 0 < T)
     (v : ℝ → ℂ → ℝ)
     (hvdef : ∀ α z, v α z =
@@ -394,7 +396,7 @@ theorem separator_circle_average_fubini
         ∫ α : ℝ in (0 : ℝ)..(2 * Real.pi),
           ∫ z, v α z ∂external.pt1.equilibriumMeasure K =
       (external.ent.E T).re := by
-  let h_int := separator_joint_integrable_pre external K hK A c T v hvdef
+  let h_int := separator_joint_integrable_pre external K hK hcap A c T v hvdef
   exact separator_circle_average_fubini_pre external K hK hcap A c T hc hT v
     hvdef h_int
 
@@ -655,18 +657,19 @@ theorem constant_coefficient_removed (Q : Polynomial ℂ) :
 
 theorem centered_polynomial_constant_removal
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (Q : Polynomial ℂ) (z : ℂ) (hK : IsCompact K) :
+    (Q : Polynomial ℂ) (z : ℂ) (hK : IsCompact K)
+    (hcap : external.pt1.capacity K = 1) :
     centeredPolynomialPotentialExternal external K
         (Q - Polynomial.C (Q.coeff 0)) z =
         (Q.eval z).re - ∫ w, (Q.eval w).re
         ∂external.pt1.equilibriumMeasure K := by
-  letI := external.pt1.equilibriumMeasure_isProbability K
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
   unfold centeredPolynomialPotentialExternal
   rw [Polynomial.eval_sub, Polynomial.eval_C]
   simp only [map_sub, Complex.sub_re, Complex.ofReal_re]
   have hcont : Continuous (fun w : ℂ ↦ (Q.eval w).re) := by fun_prop
   have hKae : ∀ᵐ w ∂external.pt1.equilibriumMeasure K, w ∈ K := by
-    exact ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K)
+    exact ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K hK hcap)
   have hrestrict :
       (external.pt1.equilibriumMeasure K).restrict K =
         external.pt1.equilibriumMeasure K :=
@@ -702,7 +705,8 @@ theorem separator_strip_area_threshold
 
 theorem separator_sublevel_area_from_strip
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (P : Polynomial ℂ) (hK : IsCompact K) (A c T α : ℝ) (v : ℂ → ℝ)
+    (P : Polynomial ℂ) (hK : IsCompact K)
+    (hcap : external.pt1.capacity K = 1) (A c T α : ℝ) (v : ℂ → ℝ)
     (hvdef : ∀ z, v z = (external.ent.E
       (T + c * T * z * Complex.exp (α * Complex.I))).re) (m : ℝ)
     (hm : m = ∫ w, v w ∂external.pt1.equilibriumMeasure K)
@@ -723,7 +727,7 @@ theorem separator_sublevel_area_from_strip
     volume.real {z : ℂ | z ∈ external.pt1.filledHull K ∧
       centeredPolynomialPotentialExternal external K P z ≤
         (external.ent.E T).re / 8} < ε := by
-  letI := external.pt1.equilibriumMeasure_isProbability K
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
   have hcenter_subset :
       {z : ℂ | z ∈ external.pt1.filledHull K ∧
         centeredPolynomialPotentialExternal external K P z ≤
@@ -744,7 +748,7 @@ theorem separator_sublevel_area_from_strip
         |(Q.eval w).re + v w| < (external.ent.E T).re / 16 := by
       have hKae : ∀ᵐ w ∂external.pt1.equilibriumMeasure K, w ∈ K := by
         apply ae_iff.2
-        exact external.pt1.equilibriumMeasure_supportedOnK K
+        exact external.pt1.equilibriumMeasure_supportedOnK K hK hcap
       filter_upwards [hKae] with w hw
       have hwH : w ∈ external.pt1.filledHull K :=
         external.pt1.subset_filledHull K hw
@@ -761,7 +765,7 @@ theorem separator_sublevel_area_from_strip
           (external.pt1.equilibriumMeasure K).restrict K =
             external.pt1.equilibriumMeasure K := by
         apply Measure.restrict_eq_self_of_ae_mem
-        exact ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K)
+        exact ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K hK hcap)
       rw [← hrestrict]
       have hQcont : Continuous (fun w : ℂ ↦ (Q.eval w).re) := by fun_prop
       exact hQcont.continuousOn.integrableOn_compact hK
@@ -770,7 +774,7 @@ theorem separator_sublevel_area_from_strip
           (external.pt1.equilibriumMeasure K).restrict K =
             external.pt1.equilibriumMeasure K := by
         apply Measure.restrict_eq_self_of_ae_mem
-        exact ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K)
+        exact ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K hK hcap)
       rw [← hrestrict]
       have hvcont : Continuous v := by
         rw [show v = (fun w : ℂ ↦
@@ -818,7 +822,7 @@ theorem separator_sublevel_area_from_strip
 
 theorem separator_from_ENT_PT1_draft
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (hcap : external.pt1.logCapacity K = 1) :
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1) :
     SeparatorOutputConclusion external K := by
   intro ε hε
   obtain ⟨A, hApos, hHdisk⟩ :=
@@ -873,12 +877,12 @@ theorem separator_from_ENT_PT1_draft
         (Q.eval z).re - ∫ w, (Q.eval w).re
           ∂external.pt1.equilibriumMeasure K := by
     intro z
-    exact centered_polynomial_constant_removal external K Q z hK
+    exact centered_polynomial_constant_removal external K Q z hK hcap
   refine ⟨⟨P, (external.ent.E T).re / 8, hPzero, ?_, ?_, ?_⟩⟩
   · exact separator_threshold_pos external.ent T hTpos hTpositive
   · exact separator_sublevel_finite external K P
       ((external.ent.E T).re / 8) hK
-  · exact separator_sublevel_area_from_strip external K P hK A c T α v hvdef m
+  · exact separator_sublevel_area_from_strip external K P hK hcap A c T α v hvdef m
       (by rfl) Q hQapprox hcenter hHdisk ε hstrip hε
 
 /-! ## Local finite-circle/Fourier construction -/
@@ -1645,7 +1649,8 @@ theorem polynomial_log_circle_fourier_identity
   exact finite_fourier_sum_algebra P hPzero R hR z hzR hkernel
 
 theorem circle_log_kernel_product_integrable
-    (external : CapacityOneExternalInputs) (K : Set ℂ) (R : ℝ)
+    (external : CapacityOneExternalInputs) (K : Set ℂ) (hK : IsCompact K)
+    (hcap : external.pt1.capacity K = 1) (R : ℝ)
     (s : ℝ → ℝ) (hHcompact : IsCompact (external.pt1.filledHull K))
     (hR : 0 < R)
     (hcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R)
@@ -1658,7 +1663,7 @@ theorem circle_log_kernel_product_integrable
   let H : Set ℂ := external.pt1.filledHull K
   let f : ℝ → ℂ → ℝ := fun θ w ↦
     s θ * Real.log ‖Complex.circleMap 0 R θ - w‖
-  letI := external.pt1.equilibriumMeasure_isProbability K
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
   have hfcont : ContinuousOn (Function.uncurry f)
       (Set.uIcc (0 : ℝ) (2 * Real.pi) ×ˢ H) := by
     intro p hp
@@ -1692,7 +1697,7 @@ theorem circle_log_kernel_product_integrable
       external.pt1.equilibriumMeasure K := by
     apply Measure.restrict_eq_self_of_ae_mem
     have hKae : ∀ᵐ w ∂external.pt1.equilibriumMeasure K, w ∈ K :=
-      ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K)
+      ae_iff.2 (external.pt1.equilibriumMeasure_supportedOnK K hK hcap)
     exact hKae.mono (fun w hw => external.pt1.subset_filledHull K hw)
   rw [show Function.uncurry (fun θ w ↦
       s θ * Real.log ‖Complex.circleMap 0 R θ - w‖) =
@@ -1734,6 +1739,7 @@ theorem circle_log_kernel_product_integrable
 
 theorem circle_density_integrand_continuousOn
     (external : CapacityOneExternalInputs) (K H : Set ℂ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (R M : ℝ) (s : ℝ → ℝ) (hR : 0 < R)
     (hHcircle : ∀ z, z ∈ H → ‖z‖ < R)
     (hHullcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R)
@@ -1755,7 +1761,7 @@ theorem circle_density_integrand_continuousOn
   have hgreen : ContinuousOn
       (fun θ : ℝ ↦ external.pt1.greenFunction K
         (Complex.circleMap 0 R θ)) (Set.uIcc 0 (2 * Real.pi)) := by
-    apply (external.pt1.greenFunction_continuousOn_compl K).comp
+    apply (external.pt1.greenFunction_continuousOn_compl K hK hcap).comp
     · fun_prop
     · intro θ hθ
       intro hmem
@@ -1780,6 +1786,7 @@ theorem circle_density_integrand_continuousOn
 
 theorem circle_kernel_uniform_continuity
     (external : CapacityOneExternalInputs) (K H : Set ℂ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (R M : ℝ) (s : ℝ → ℝ) (hR : 0 < R)
     (hHcompact : IsCompact H) (η : ℝ) (hη : 0 < η)
     (hspos : ∀ θ, 0 < M + s θ) (hscont : Continuous s)
@@ -1812,7 +1819,7 @@ theorem circle_kernel_uniform_continuity
       have hgreenOn : ContinuousOn
           (fun θ : ℝ ↦ external.pt1.greenFunction K
             (Complex.circleMap 0 R θ)) (Set.uIcc 0 (2 * Real.pi)) := by
-        apply (external.pt1.greenFunction_continuousOn_compl K).comp
+        apply (external.pt1.greenFunction_continuousOn_compl K hK hcap).comp
         · fun_prop
         · intro θ hθ hmem
           have heq : ‖Complex.circleMap 0 R θ‖ = R := by
@@ -1867,7 +1874,8 @@ theorem circle_kernel_uniform_continuity
   exact hδf (θ, z) ⟨hθmem, hz⟩ (θ', z) ⟨hθ'mem, hz⟩ hdist
 
 theorem circle_equilibrium_fubini
-    (external : CapacityOneExternalInputs) (K : Set ℂ) (R : ℝ)
+    (external : CapacityOneExternalInputs) (K : Set ℂ) (hK : IsCompact K)
+    (hcap : external.pt1.capacity K = 1) (R : ℝ)
     (s : ℝ → ℝ)
     (hHcompact : IsCompact (external.pt1.filledHull K)) (hR : 0 < R)
     (hcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R)
@@ -1880,8 +1888,8 @@ theorem circle_equilibrium_fubini
         (∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
           s θ * Real.log ‖Complex.circleMap 0 R θ - w‖)
         ∂external.pt1.equilibriumMeasure K := by
-  letI := external.pt1.equilibriumMeasure_isProbability K
-  have h_int := circle_log_kernel_product_integrable external K R s
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
+  have h_int := circle_log_kernel_product_integrable external K hK hcap R s
     hHcompact hR hcircle hscont
   have hswap := intervalIntegral_integral_swap h_int
   have hpoint : ∀ θ : ℝ,
@@ -1916,7 +1924,8 @@ theorem circle_equilibrium_fubini
       simp [MeasureTheory.integral_const_mul]
 
 theorem integral_swap_circle_equilibrium
-    (external : CapacityOneExternalInputs) (K : Set ℂ) (R : ℝ)
+    (external : CapacityOneExternalInputs) (K : Set ℂ) (hK : IsCompact K)
+    (hcap : external.pt1.capacity K = 1) (R : ℝ)
     (s : ℝ → ℝ)
     (hHcompact : IsCompact (external.pt1.filledHull K)) (hR : 0 < R)
     (hcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R)
@@ -1929,11 +1938,12 @@ theorem integral_swap_circle_equilibrium
         (∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
           s θ * Real.log ‖Complex.circleMap 0 R θ - w‖)
         ∂external.pt1.equilibriumMeasure K := by
-  exact circle_equilibrium_fubini external K R s hHcompact hR hcircle hscont
+  exact circle_equilibrium_fubini external K hK hcap R s hHcompact hR hcircle hscont
 
 theorem equilibrium_green_circle_identity
     (external : CapacityOneExternalInputs) (K : Set ℂ) (R : ℝ)
-    (hHcompact : IsCompact (external.pt1.filledHull K)) (hR : 0 < R)
+    (hK : IsCompact K) (hHcompact : IsCompact (external.pt1.filledHull K))
+    (hcap : external.pt1.capacity K = 1) (hR : 0 < R)
     (hcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R) (P : Polynomial ℂ)
     (hPzero : P.coeff 0 = 0)
     (s : ℝ → ℝ) (hs : ∀ θ, s θ = -2 * ∑ n ∈ P.support,
@@ -1955,7 +1965,7 @@ theorem equilibrium_green_circle_identity
           (Complex.circleMap 0 R θ) =
         external.pt1.greenFunction K (Complex.circleMap 0 R θ) := by
     intro θ
-    exact external.pt1.equilibriumPotential_eq_green K
+    exact external.pt1.equilibriumPotential_eq_green K hK hcap
       (Complex.circleMap 0 R θ)
       (by rw [external.pt1.greenDomain_eq_filledHull_compl]
           exact hcircle_exterior θ)
@@ -1971,7 +1981,7 @@ theorem equilibrium_green_circle_identity
     intro θ
     exact (hs θ).symm
   have hFubini := integral_swap_circle_equilibrium
-    external K R s hHcompact hR hcircle hscont
+    external K hK hcap R s hHcompact hR hcircle hscont
   have hgreenEq :
       (2 * Real.pi)⁻¹ *
           ∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
@@ -1989,7 +1999,7 @@ theorem equilibrium_green_circle_identity
         (P.eval w).re := by
     have hKae : ∀ᵐ w ∂external.pt1.equilibriumMeasure K, w ∈ K := by
       apply ae_iff.2
-      exact external.pt1.equilibriumMeasure_supportedOnK K
+      exact external.pt1.equilibriumMeasure_supportedOnK K hK hcap
     filter_upwards [hKae] with w hw
     have hwR : ‖w‖ < R := hcircle w
       (external.pt1.subset_filledHull K hw)
@@ -2000,13 +2010,14 @@ theorem equilibrium_green_circle_identity
 
 theorem circle_average_green_eq_log_radius
     (external : CapacityOneExternalInputs) (K : Set ℂ) (R : ℝ)
-    (hHcompact : IsCompact (external.pt1.filledHull K)) (hR : 0 < R)
+    (hK : IsCompact K) (hHcompact : IsCompact (external.pt1.filledHull K))
+    (hcap : external.pt1.capacity K = 1) (hR : 0 < R)
     (hcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R) :
     (2 * Real.pi)⁻¹ *
         ∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
           external.pt1.greenFunction K (Complex.circleMap 0 R θ) =
       Real.log R := by
-  letI := external.pt1.equilibriumMeasure_isProbability K
+  letI := external.pt1.equilibriumMeasure_isProbability K hK hcap
   have hcircle_exterior : ∀ θ : ℝ,
       Complex.circleMap 0 R θ ∉ external.pt1.filledHull K := by
     intro θ hθ
@@ -2014,14 +2025,14 @@ theorem circle_average_green_eq_log_radius
     have heq : ‖Complex.circleMap 0 R θ‖ = R := by
       simp [norm_circleMap_zero, abs_of_pos hR]
     linarith
-  have hswap := integral_swap_circle_equilibrium external K R
+  have hswap := integral_swap_circle_equilibrium external K hK hcap R
     (fun _ ↦ (1 : ℝ)) hHcompact hR hcircle (by fun_prop)
   have hgreen : ∀ θ : ℝ,
       logPotential (external.pt1.equilibriumMeasure K)
           (Complex.circleMap 0 R θ) =
         external.pt1.greenFunction K (Complex.circleMap 0 R θ) := by
     intro θ
-    exact external.pt1.equilibriumPotential_eq_green K _
+    exact external.pt1.equilibriumPotential_eq_green K hK hcap _
       (by rw [external.pt1.greenDomain_eq_filledHull_compl]
           exact hcircle_exterior θ)
   calc
@@ -2036,7 +2047,7 @@ theorem circle_average_green_eq_log_radius
     _ = ∫ w, Real.log R ∂external.pt1.equilibriumMeasure K := by
       have hKae : ∀ᵐ w ∂external.pt1.equilibriumMeasure K, w ∈ K := by
         apply ae_iff.2
-        exact external.pt1.equilibriumMeasure_supportedOnK K
+        exact external.pt1.equilibriumMeasure_supportedOnK K hK hcap
       apply integral_congr_ae
       filter_upwards [hKae] with w hwK
       exact circleAverage_log_norm_sub_of_mem_closedBall (by
@@ -2050,13 +2061,14 @@ theorem circle_average_green_eq_log_radius
 
 theorem equilibrium_green_circle_mean_identity
     (external : CapacityOneExternalInputs) (K : Set ℂ) (R : ℝ)
-    (hHcompact : IsCompact (external.pt1.filledHull K)) (hR : 0 < R)
+    (hK : IsCompact K) (hHcompact : IsCompact (external.pt1.filledHull K))
+    (hcap : external.pt1.capacity K = 1) (hR : 0 < R)
     (hcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R) :
     (2 * Real.pi)⁻¹ *
         ∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
           external.pt1.greenFunction K (Complex.circleMap 0 R θ) =
       Real.log R := by
-  exact circle_average_green_eq_log_radius external K R hHcompact hR hcircle
+  exact circle_average_green_eq_log_radius external K R hK hHcompact hcap hR hcircle
 
 theorem centered_fourier_calc
     (P : Polynomial ℂ) (R : ℝ) (external : CapacityOneExternalInputs)
@@ -2257,7 +2269,8 @@ theorem finite_fourier_log_circle_identity
     (P : Polynomial ℂ) (hPzero : P.coeff 0 = 0)
     (R : ℝ) (external : CapacityOneExternalInputs)
     (K : Set ℂ)
-    (hK : IsCompact K) (hR : 0 < R)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (hR : 0 < R)
     (hHcircle : ∀ z, z ∈ external.pt1.filledHull K → ‖z‖ < R)
     (z : ℂ) (hz : z ∈ external.pt1.filledHull K)
     (s : ℝ → ℝ)
@@ -2276,9 +2289,9 @@ theorem finite_fourier_log_circle_identity
   have hpolyFourier := polynomial_log_circle_fourier_identity P hPzero R hR z
     hzR s hs
   have hgreenFourier := equilibrium_green_circle_identity external K R
-    (external.pt1.filledHull_isCompact K hK) hR hHcircle P hPzero s hs
+    hK (external.pt1.filledHull_isCompact K hK) hcap hR hHcircle P hPzero s hs
   have hgreenmean := equilibrium_green_circle_mean_identity external K R
-    (external.pt1.filledHull_isCompact K hK) hR hHcircle
+    hK (external.pt1.filledHull_isCompact K hK) hcap hR hHcircle
   have hscont : Continuous s := by
     have htrig : Continuous (fun θ : ℝ ↦ -2 * ∑ n ∈ P.support,
         (n : ℝ) * R ^ n *
@@ -2299,7 +2312,7 @@ theorem finite_fourier_log_circle_identity
   have hgreencont : ContinuousOn
       (fun θ : ℝ ↦ external.pt1.greenFunction K
         (Complex.circleMap 0 R θ)) (Set.uIcc 0 (2 * Real.pi)) := by
-    apply (external.pt1.greenFunction_continuousOn_compl K).comp
+    apply (external.pt1.greenFunction_continuousOn_compl K hK hcap).comp
     · fun_prop
     · intro θ hθ hmem
       have heq : ‖Complex.circleMap 0 R θ‖ = R := by
@@ -2377,6 +2390,7 @@ theorem positive_finite_partition_weights
 
 theorem uniform_continuity_on_compact_circle_kernel
     (external : CapacityOneExternalInputs) (K H : Set ℂ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (R M : ℝ) (s : ℝ → ℝ) (hR : 0 < R)
     (hHcompact : IsCompact H) (η : ℝ) (hη : 0 < η)
     (hspos : ∀ θ, 0 < M + s θ)
@@ -2388,11 +2402,12 @@ theorem uniform_continuity_on_compact_circle_kernel
         θ' ∈ Set.uIcc (0 : ℝ) (2 * Real.pi) → |θ - θ'| < δ →
         |circle_density_integrand external K R M s θ z -
           circle_density_integrand external K R M s θ' z| < η := by
-  exact circle_kernel_uniform_continuity external K H R M s hR hHcompact η
+  exact circle_kernel_uniform_continuity external K H hK hcap R M s hR hHcompact η
     hη hspos hscont hHcircle hHullcircle
 
 theorem tagged_circle_partition_uniform_error
     (external : CapacityOneExternalInputs) (K H : Set ℂ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (R : ℝ) (hR : 0 < R) (M : ℝ) (s : ℝ → ℝ) (η δ : ℝ)
     (hδ : ∀ z, z ∈ H → ∀ θ θ',
       θ ∈ Set.uIcc (0 : ℝ) (2 * Real.pi) →
@@ -2504,7 +2519,7 @@ theorem tagged_circle_partition_uniform_error
   let f : ℝ → ℝ := fun θ ↦
     circle_density_integrand external K R M s θ z
   have hfcont : ContinuousOn f (Set.uIcc (0 : ℝ) (2 * Real.pi)) := by
-    simpa [f] using circle_density_integrand_continuousOn external K H R M s
+    simpa [f] using circle_density_integrand_continuousOn external K H hK hcap R M s
       hR hHcircle hHullcircle hscont hz
   have hfint : IntervalIntegrable f volume 0 (2 * Real.pi) := by
     exact hfcont.intervalIntegrable
@@ -2674,6 +2689,7 @@ theorem tagged_circle_partition_uniform_error
 
 theorem finite_uniform_partition_of_circle
     (external : CapacityOneExternalInputs) (K H : Set ℂ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (R : ℝ) (hR : 0 < R) (M : ℝ) (s : ℝ → ℝ) (η : ℝ)
     (δ : ℝ) (hδpos : 0 < δ) (hspos : ∀ θ, 0 < M + s θ)
     (hδ : ∀ z, z ∈ H → ∀ θ θ',
@@ -2689,7 +2705,7 @@ theorem finite_uniform_partition_of_circle
         |discrete_circle_potential external K R partition.points
             (partition.arcWeights M s) z -
           circle_density_potential external K R M s z| < η := by
-  exact tagged_circle_partition_uniform_error external K H R hR M s η δ
+  exact tagged_circle_partition_uniform_error external K H hK hcap R hR M s η δ
     hδ hδpos hspos hHcompact hscont hHcircle hHullcircle
 
 theorem finite_partition_error
@@ -2713,11 +2729,12 @@ theorem finite_partition_error
 theorem finite_balayage_approximation_from_partition
     (external : CapacityOneExternalInputs) (K : Set ℂ)
     (P : Polynomial ℂ) (η R M : ℝ) (s : ℝ → ℝ) (hK : IsCompact K)
+    (hcap : external.pt1.capacity K = 1)
     {m : ℕ} (poles : Fin m → ℂ) (weights : Fin m → ℝ≥0∞)
     (hpartition : CirclePartitionData external K
       (external.pt1.filledHull K) P R M s η poles weights) :
     ∀ z, z ∈ external.pt1.filledHull K \ (⋃ i : Fin m,
-      Classical.choose (external.pt2.balayagePotential_qe external.pt1 K hK
+      Classical.choose (external.pt2.balayagePotential_qe external.pt1 K hK hcap
         (poles i) (hpartition.pole_exterior i))) →
       |logPotential
           (Measure.sum (fun i ↦ weights i •
@@ -2733,7 +2750,7 @@ theorem finite_balayage_approximation_from_partition
           Real.log ‖z - poles i‖ - external.pt1.greenFunction K (poles i) := by
       intro i
       exact (Classical.choose_spec
-        (external.pt2.balayagePotential_qe external.pt1 K hK (poles i)
+        (external.pt2.balayagePotential_qe external.pt1 K hK hcap (poles i)
           (hpartition.pole_exterior i))).2 z (by
             refine ⟨hz.1, ?_⟩
             intro hzi
@@ -2744,7 +2761,7 @@ theorem finite_balayage_approximation_from_partition
       intro i
       exact (integrable_smul_measure (hpartition.weights_positive i).ne'
         (hpartition.weights_finite i)).2
-        (external.pt2.balayagePotential_qe_integrable external.pt1 K hK
+        (external.pt2.balayagePotential_qe_integrable external.pt1 K hK hcap
           (poles i) (hpartition.pole_exterior i) z (by
             refine ⟨hz.1, ?_⟩
             intro hzi
@@ -2774,11 +2791,12 @@ theorem finite_pt2_potential_sum_eq_discrete
     (external : CapacityOneExternalInputs) (K : Set ℂ)
     (P : Polynomial ℂ) (R : ℝ) {m : ℕ}
     (poles : Fin m → ℂ) (weights : Fin m → ℝ≥0∞)
-    (hK : IsCompact K) (hpoles : ∀ i, poles i ∉ external.pt1.filledHull K)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (hpoles : ∀ i, poles i ∉ external.pt1.filledHull K)
     (hweights : ∀ i, weights i ≠ ⊤)
     (z : ℂ)
     (hz : z ∈ external.pt1.filledHull K \ (⋃ i : Fin m, Classical.choose
-      (external.pt2.balayagePotential_qe external.pt1 K hK (poles i)
+      (external.pt2.balayagePotential_qe external.pt1 K hK hcap (poles i)
         (hpoles i)))) :
     logPotential
         (Measure.sum (fun i ↦ weights i •
@@ -2789,7 +2807,7 @@ theorem finite_pt2_potential_sum_eq_discrete
         Real.log ‖z - poles i‖ - external.pt1.greenFunction K (poles i) := by
     intro i
     exact (Classical.choose_spec
-      (external.pt2.balayagePotential_qe external.pt1 K hK (poles i)
+      (external.pt2.balayagePotential_qe external.pt1 K hK hcap (poles i)
         (hpoles i))).2 z (by
           refine ⟨hz.1, ?_⟩
           intro hzi
@@ -2801,7 +2819,7 @@ theorem finite_pt2_potential_sum_eq_discrete
     by_cases hi0 : weights i = 0
     · simp [hi0]
     · exact (integrable_smul_measure hi0 (hweights i)).2
-        (external.pt2.balayagePotential_qe_integrable external.pt1 K hK
+        (external.pt2.balayagePotential_qe_integrable external.pt1 K hK hcap
           (poles i) (hpoles i) z (by
             refine ⟨hz.1, ?_⟩
             intro hzi
@@ -2826,6 +2844,7 @@ theorem finite_pt2_potential_sum_eq_discrete
 
 theorem finite_uniform_circle_partition
     (external : CapacityOneExternalInputs) (K H : Set ℂ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (P : Polynomial ℂ) (R : ℝ) (hR : 0 < R) (M : ℝ) (s : ℝ → ℝ)
     (hspos : ∀ θ, 0 < M + s θ)
     (hscont : Continuous s)
@@ -2843,10 +2862,10 @@ theorem finite_uniform_circle_partition
           |discrete_circle_potential external K R poles weights z -
             centeredPolynomialPotentialExternal external K P z| < η := by
   obtain ⟨δ, hδpos, hδ⟩ := uniform_continuity_on_compact_circle_kernel
-    external K H R M s hR hHcompact η hη hspos hscont
+    external K H hK hcap R M s hR hHcompact η hη hspos hscont
       (by intro z hz; exact hHcircle z hz) hHullcircle
   obtain ⟨partition, hmesh⟩ :=
-    finite_uniform_partition_of_circle external K H R hR M s η δ hδpos hspos hδ
+    finite_uniform_partition_of_circle external K H hK hcap R hR M s η δ hδpos hspos hδ
       hHcompact hscont hHcircle hHullcircle
   let poles := partition.points
   let weights := partition.arcWeights M s
@@ -3032,7 +3051,8 @@ theorem choose_positive_sublevel_margin
 
 theorem equilibrium_buffer_sublevel_control
     (external : CapacityOneExternalInputs) (K : Set ℂ) (ν : Measure ℂ)
-    (hK : IsCompact K) (m : ℕ) (hmpos : 0 < m) (B : ℝ) (hB : 0 < B)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (m : ℕ) (hmpos : 0 < m) (B : ℝ) (hB : 0 < B)
     (ρ : ℝ) (hρ : 0 < ρ)
     (Nν : Set ℂ) (hNνzero : volume Nν = 0)
     (hνintegrable : ∀ z, z ∈ external.pt1.filledHull K \ Nν →
@@ -3045,14 +3065,14 @@ theorem equilibrium_buffer_sublevel_control
         logPotential ((m : ℝ≥0∞) • ν + ENNReal.ofReal B •
           external.pt1.equilibriumMeasure K) z ≤ 1} < ρ := by
   let N₀ : Set ℂ := Classical.choose
-    (external.pt1.equilibriumPotential_filledHull_qe K)
+    (external.pt1.equilibriumPotential_filledHull_qe K hK hcap)
   have hNpolar : external.pt3.isPolar N₀ :=
     (Classical.choose_spec
-      (external.pt1.equilibriumPotential_filledHull_qe K)).1
+      (external.pt1.equilibriumPotential_filledHull_qe K hK hcap)).1
   have hNpot : ∀ z, z ∈ external.pt1.filledHull K \ N₀ →
       logPotential (external.pt1.equilibriumMeasure K) z = 0 :=
     (Classical.choose_spec
-      (external.pt1.equilibriumPotential_filledHull_qe K)).2
+      (external.pt1.equilibriumPotential_filledHull_qe K hK hcap)).2
   let N : Set ℂ := N₀ ∪ Nν
   have hN₀zero : volume N₀ = 0 :=
     polar_area_zero_real external.pt3 N₀ hNpolar
@@ -3074,7 +3094,7 @@ theorem equilibrium_buffer_sublevel_control
     rw [logPotential_eq_integral]
     have hνint := hνintegrable z ⟨hz.1, hzν⟩
     have hωint := external.pt1.equilibriumPotential_filledHull_qe_integrable
-      K z ⟨hz.1, hz₀⟩
+      K hK hcap z ⟨hz.1, hz₀⟩
     rw [integral_add_measure (hνint.smul_measure (by simp))
       (hωint.smul_measure ENNReal.ofReal_ne_top),
       integral_smul_measure, integral_smul_measure]
@@ -3152,7 +3172,8 @@ theorem integrable_logKernel_of_compact_support_at_exterior
 theorem logPotential_add_smul_on_exterior
     (external : CapacityOneExternalInputs) (K : Set ℂ) (ν : Measure ℂ)
     (z : ℂ) (hz : z ∉ external.pt1.filledHull K)
-    (hK : IsCompact K) (hνfinite : ν Set.univ < ⊤)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (hνfinite : ν Set.univ < ⊤)
     (hνnonzero : ν Set.univ ≠ 0) (hνsupported : ν Kᶜ = 0)
     {m : ℕ} {B : ℝ} (hB : 0 ≤ B) :
     logPotential ((m : ℝ≥0∞) • ν + ENNReal.ofReal B •
@@ -3166,9 +3187,9 @@ theorem logPotential_add_smul_on_exterior
       exact fun hzK ↦ hz (external.pt1.subset_filledHull K hzK))
   have hωint := integrable_logKernel_of_compact_support_at_exterior
     (external.pt1.equilibriumMeasure K) K hK (by
-      rw [(external.pt1.equilibriumMeasure_isProbability K).measure_univ]
+      rw [(external.pt1.equilibriumMeasure_isProbability K hK hcap).measure_univ]
       simp)
-      (external.pt1.equilibriumMeasure_supportedOnK K) z
+      (external.pt1.equilibriumMeasure_supportedOnK K hK hcap) z
       (by exact fun hzK ↦ hz (external.pt1.subset_filledHull K hzK))
   rw [logPotential_eq_integral,
     integral_add_measure (hνint.smul_measure (by simp))
@@ -3177,7 +3198,7 @@ theorem logPotential_add_smul_on_exterior
   change (m : ℝ) * logPotential ν z +
       (ENNReal.ofReal B).toReal *
         logPotential (external.pt1.equilibriumMeasure K) z = _
-  rw [external.pt1.equilibriumPotential_eq_green K z hzdomain]
+  rw [external.pt1.equilibriumPotential_eq_green K hK hcap z hzdomain]
   simp [ENNReal.toReal_natCast, ENNReal.toReal_ofReal, hB]
 
 theorem measureReal_union_lt_from_bounds
@@ -3266,7 +3287,8 @@ theorem exists_small_positive_complement_sublevel
 
 theorem green_exterior_small_sublevel
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (R : ℝ) (hR : 0 < R)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (R : ℝ) (hR : 0 < R)
     (δ : ℝ) (hδ : 0 < δ) :
     ∃ α : ℝ, 0 < α ∧
       volume.real {z : ℂ | z ∈ Metric.closedBall 0 R \
@@ -3278,11 +3300,11 @@ theorem green_exterior_small_sublevel
   have hHmeas : MeasurableSet H :=
     (external.pt1.filledHull_isCompact K hK).measurableSet
   have hgmeas : Measurable g := by
-    exact (external.pt1.greenFunction_continuousOn_compl K).measurable_piecewise
+    exact (external.pt1.greenFunction_continuousOn_compl K hK hcap).measurable_piecewise
       continuous_zero.continuousOn hHmeas.compl
   have hgpos : ∀ z, z ∉ H → 0 < g z := by
     intro z hz
-    simp [g, hz, external.pt1.greenFunction_pos_on_compl K z hz]
+    simp [g, hz, external.pt1.greenFunction_pos_on_compl K hK hcap z hz]
   obtain ⟨α, hα, hαarea⟩ := exists_small_positive_complement_sublevel H g R δ
     hHmeas hgmeas hgpos hR hδ
   refine ⟨α, hα, ?_⟩
@@ -3476,7 +3498,8 @@ theorem logarithmic_potential_lower_tail_small
 
 theorem exterior_buffer_for_positive_measure
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (ν : Measure ℂ) (hνfinite : ν Set.univ < ⊤)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
+    (ν : Measure ℂ) (hνfinite : ν Set.univ < ⊤)
     (hνnonzero : ν Set.univ ≠ 0) (hνsupported : ν Kᶜ = 0)
     (m : ℕ) (hmpos : 0 < m) (R : ℝ) (hR : 0 < R)
     (ε : ℝ) (hε : 0 < ε)
@@ -3489,7 +3512,7 @@ theorem exterior_buffer_for_positive_measure
         logPotential ((m : ℝ≥0∞) • ν + ENNReal.ofReal B •
           external.pt1.equilibriumMeasure K) z ≤ 1} < ε := by
   obtain ⟨α, hαpos, hαarea⟩ :=
-    green_exterior_small_sublevel external K hK R hR (ε / 4) (by linarith)
+    green_exterior_small_sublevel external K hK hcap R hR (ε / 4) (by linarith)
   obtain ⟨T, hTpos, hTarea⟩ :=
     logarithmic_potential_lower_tail_small external K ν hK hνfinite
       hνnonzero hνsupported m hmpos R hR α (ε / 4) hαpos (by linarith)
@@ -3526,7 +3549,7 @@ theorem exterior_buffer_for_positive_measure
         external.pt1.equilibriumMeasure K) z := by
     intro z hz hbad
     have hg : 0 < external.pt1.greenFunction K z :=
-      external.pt1.greenFunction_pos_on_compl K z hz.2
+      external.pt1.greenFunction_pos_on_compl K hK hcap z hz.2
     have hg2 : 2 * α ≤ external.pt1.greenFunction K z :=
       le_of_not_gt (by
         intro hglow
@@ -3537,7 +3560,7 @@ theorem exterior_buffer_for_positive_measure
         exact hbad (Or.inr ⟨⟨hz.1, hz.2⟩, hνlt⟩))
     have hsum := logPotential_add_smul_on_exterior (m := m) (B := B)
       external K ν z
-      hz.2 hK hνfinite hνnonzero hνsupported (by positivity)
+      hz.2 hK hcap hνfinite hνnonzero hνsupported (by positivity)
     have hscale : logPotential ((m : ℝ≥0∞) • ν) z =
         (m : ℝ) * logPotential ν z := by
       rw [logPotential_eq_integral, integral_smul_measure]
@@ -3624,6 +3647,7 @@ theorem finite_measure_add_smul
 
 theorem nonzero_measure_add_smul
     (external : CapacityOneExternalInputs) (K : Set ℂ)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (m : ℕ) (B ε : ℝ)
     (positive : PositivePotentialWitnessExternal external K ε)
     (hBpos : 0 < B) :
@@ -3632,7 +3656,7 @@ theorem nonzero_measure_add_smul
   rw [Measure.add_apply,
     Measure.smul_apply, Measure.smul_apply]
   have hprob : external.pt1.equilibriumMeasure K Set.univ = 1 :=
-    (external.pt1.equilibriumMeasure_isProbability K).measure_univ
+    (external.pt1.equilibriumMeasure_isProbability K hK hcap).measure_univ
   rw [hprob]
   simp [hBpos]
 
@@ -3640,13 +3664,13 @@ theorem supported_measure_add_equilibrium
     (external : CapacityOneExternalInputs) (K : Set ℂ)
     (m : ℕ) (B ε : ℝ)
     (positive : PositivePotentialWitnessExternal external K ε)
-    (hK : IsCompact K) :
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1) :
     ((m : ℝ≥0∞) • positive.measure + ENNReal.ofReal B •
       external.pt1.equilibriumMeasure K) Kᶜ = 0 := by
   rw [Measure.add_apply,
     Measure.smul_apply, Measure.smul_apply]
   simp [positive.supportedOnK,
-    external.pt1.equilibriumMeasure_supportedOnK K]
+    external.pt1.equilibriumMeasure_supportedOnK K hK hcap]
 
 theorem normalized_measure_isProbability
     (τ : Measure ℂ) (hτfinite : τ Set.univ < ⊤)
@@ -3760,7 +3784,7 @@ theorem empirical_root_lp_average_eq_prefix_of_cast
 
 theorem finite_circle_balayage_from_PT1_PT2_draft
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (hcap : external.pt1.logCapacity K = 1) :
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1) :
     FiniteBalayageOutputConclusion external K := by
   intro P η hPzero hη
   obtain ⟨R, hR, hHcircle⟩ :=
@@ -3779,7 +3803,7 @@ theorem finite_circle_balayage_from_PT1_PT2_draft
       circle_density_potential external K R M s z =
         centeredPolynomialPotentialExternal external K P z := by
     intro z hz
-    exact finite_fourier_log_circle_identity P hPzero R external K hK
+    exact finite_fourier_log_circle_identity P hPzero R external K hK hcap
       hR hHcircle z hz s (by
         intro θ
         rfl) M hspos
@@ -3793,13 +3817,13 @@ theorem finite_circle_balayage_from_PT1_PT2_draft
       fun_prop
     simpa [s] using htrig
   obtain ⟨m, hmpos, poles, weights, hpartition, happrox⟩ :=
-    finite_uniform_circle_partition external K (external.pt1.filledHull K) P
-      R hR M s hspos hscont hFourier
+    finite_uniform_circle_partition external K (external.pt1.filledHull K)
+      hK hcap P R hR M s hspos hscont hFourier
       (external.pt1.filledHull_isCompact K hK) hHcircle hHcircle η hη
   have happrox_balayage :=
-    finite_balayage_approximation_from_partition external K P η R M s hK
+    finite_balayage_approximation_from_partition external K P η R M s hK hcap
       poles weights hpartition
-  exact finiteBalayageOutput_of_finiteFourierApproximation external K P η hK
+  exact finiteBalayageOutput_of_finiteFourierApproximation external K P η hK hcap
     hmpos poles weights R hR
     (fun i ↦ hpartition.pole_on_circle i)
     (fun i ↦ hpartition.pole_exterior i)
@@ -3978,7 +4002,7 @@ theorem empirical_root_polynomial_log_ae
 theorem normalized_target_sublevel_bound
     (external : CapacityOneExternalInputs) (K : Set ℂ)
     (τ μ : Measure ℂ) (R : ℝ) (hK : IsCompact K)
-    (hcap : external.pt1.logCapacity K = 1)
+    (hcap : external.pt1.capacity K = 1)
     (hτfinite : τ Set.univ < ⊤) (hτnonzero : τ Set.univ ≠ 0)
     (hτsupported : τ Kᶜ = 0)
     (ε : ℝ) (hε : 0 < ε)
@@ -4319,7 +4343,7 @@ theorem root_prefix_area_data
     (τ μ : Measure ℂ) {n : ℕ} (ε δ : ℝ)
     (roots : Fin (n + 1) → ℂ) (R : ℝ)
     (hK : IsCompact K) (hR : 0 ≤ R)
-    (hcap : external.pt1.logCapacity K = 1)
+    (hcap : external.pt1.capacity K = 1)
     (hτfinite : τ Set.univ < ⊤) (hτnonzero : τ Set.univ ≠ 0)
     (hτsupported : τ Kᶜ = 0)
     (hμ : μ = (τ Set.univ)⁻¹ • τ)
@@ -4461,7 +4485,7 @@ theorem root_prefix_strict_area_bound
 
 theorem root_approximation_from_positive_output_draft
     (external : CapacityOneExternalInputs) (K : Set ℂ)
-    (hK : IsCompact K) (hcap : external.pt1.logCapacity K = 1)
+    (hK : IsCompact K) (hcap : external.pt1.capacity K = 1)
     (hpositive : PositivePotentialOutputConclusion external K) :
     RootApproximationStageConclusion K := by
   intro ε hε
@@ -4477,7 +4501,7 @@ theorem root_approximation_from_positive_output_draft
     intro z hz
     exact lt_of_lt_of_le (hHdisk₀ z hz) (by dsimp [R]; linarith)
   obtain ⟨B, hBpos, hbuffer⟩ :=
-    exterior_buffer_for_positive_measure external K hK positive.measure
+    exterior_buffer_for_positive_measure external K hK hcap positive.measure
       positive.finite_mass positive.nonzero_mass positive.supportedOnK
       m hmpos R hR (ε / 32) (by linarith)
       (by
@@ -4490,7 +4514,7 @@ theorem root_approximation_from_positive_output_draft
               (m : ℝ) * logPotential positive.measure z ≤ 1} < ε / 64 := by
           convert hmarea using 1 <;> ring
         have hbuffer64 := equilibrium_buffer_sublevel_control external K positive.measure
-          hK m hmpos B hB (ε / 64) (by linarith) positive.exceptional
+          hK hcap m hmpos B hB (ε / 64) (by linarith) positive.exceptional
           (polar_area_zero_real external.pt3 positive.exceptional
             positive.exceptional_isPolar)
           positive.potential_integrable_qe
@@ -4505,7 +4529,7 @@ theorem root_approximation_from_positive_output_draft
           (m : ℝ) * logPotential positive.measure z ≤ 1} < ε / 64 := by
       convert hmarea using 1 <;> ring
     simpa [target_potential, τ] using
-      (equilibrium_buffer_sublevel_control external K positive.measure hK m hmpos B
+      (equilibrium_buffer_sublevel_control external K positive.measure hK hcap m hmpos B
         hBpos (ε / 64) (by linarith) positive.exceptional
         (polar_area_zero_real external.pt3 positive.exceptional
           positive.exceptional_isPolar)
@@ -4534,11 +4558,11 @@ theorem root_approximation_from_positive_output_draft
         simpa [target_potential, τ] using hbuffer)
   have hτfinite : τ Set.univ < ⊤ := by
     exact finite_measure_add_smul external K m B (ε / 128) positive
-      (external.pt1.equilibriumMeasure_isProbability K) hBpos
+      (external.pt1.equilibriumMeasure_isProbability K hK hcap) hBpos
   have hτnonzero : τ Set.univ ≠ 0 := by
-    exact nonzero_measure_add_smul external K m B (ε / 128) positive hBpos
+    exact nonzero_measure_add_smul external K hK hcap m B (ε / 128) positive hBpos
   have hτsupported : τ Kᶜ = 0 := by
-    exact supported_measure_add_equilibrium external K m B (ε / 128) positive hK
+    exact supported_measure_add_equilibrium external K m B (ε / 128) positive hK hcap
   let μ : Measure ℂ := (τ Set.univ)⁻¹ • τ
   letI : IsProbabilityMeasure μ :=
     normalized_measure_isProbability τ hτfinite hτnonzero

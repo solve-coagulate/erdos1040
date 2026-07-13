@@ -30,28 +30,33 @@ that can later be filled by proofs or verified imports. -/
 structure PotentialTheoryTheorems (isPolar : Set ℂ → Prop) where
   /-- PT1 theorem statement. -/
   pt1_equilibriumPotential_qe :
-    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ) (hK : IsCompact K)
+      (hcap : pt1.capacity K = 1),
       ∃ N : Set ℂ, isPolar N ∧
         ∀ z : ℂ, z ∈ K \ N → logPotential (pt1.equilibriumMeasure K) z = 0
   /-- PT1 q.e. statement on the filled hull. -/
   pt1_equilibriumPotential_filledHull_qe :
-    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ) (hK : IsCompact K)
+      (hcap : pt1.capacity K = 1),
       ∃ N : Set ℂ, isPolar N ∧
         ∀ z : ℂ, z ∈ pt1.filledHull K \ N →
           logPotential (pt1.equilibriumMeasure K) z = 0
   /-- PT1 support statement. -/
   pt1_equilibriumMeasure_supportedOnK :
-    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ),
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ) (hK : IsCompact K)
+      (hcap : pt1.capacity K = 1),
       pt1.equilibriumMeasure K Kᶜ = 0
   /-- PT1 theorem statement: equality with the Green function. -/
   pt1_equilibriumPotential_eq_green :
-    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ) (z : ℂ),
+    ∀ (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ) (hK : IsCompact K)
+      (hcap : pt1.capacity K = 1) (z : ℂ),
       z ∈ pt1.greenDomain K →
         logPotential (pt1.equilibriumMeasure K) z = pt1.greenFunction K z
   /-- PT2 theorem statement. -/
   pt2_balayagePotential_qe :
     ∀ (pt2 : GreenBalayage.PT2 isPolar) (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ)
-      (hK : IsCompact K) (a : ℂ) (ha : a ∉ pt1.filledHull K),
+      (hK : IsCompact K) (hcap : pt1.capacity K = 1) (a : ℂ)
+      (ha : a ∉ pt1.filledHull K),
       ∃ N : Set ℂ, isPolar N ∧
         ∀ z : ℂ, z ∈ pt1.filledHull K \ N →
           logPotential (pt2.harmonicMeasure K a) z =
@@ -94,38 +99,43 @@ structure PotentialTheoryInputs where
 /-- Bundle-level accessor for PT1. -/
 theorem PotentialTheoryInputs.pt1_equilibriumPotential_eq_green
     (inputs : PotentialTheoryInputs) (K : Set ℂ) (z : ℂ)
+    (hK : IsCompact K) (hcap : inputs.pt1.capacity K = 1)
     (hz : z ∈ inputs.pt1.greenDomain K) :
     logPotential (inputs.pt1.equilibriumMeasure K) z = inputs.pt1.greenFunction K z :=
-  inputs.theorems.pt1_equilibriumPotential_eq_green inputs.pt1 K z hz
+  inputs.theorems.pt1_equilibriumPotential_eq_green inputs.pt1 K hK hcap z hz
 
 /-- Bundle-level accessor for the PT1 q.e. statement. -/
 theorem PotentialTheoryInputs.pt1_equilibriumPotential_qe
-    (inputs : PotentialTheoryInputs) (K : Set ℂ) :
+    (inputs : PotentialTheoryInputs) (K : Set ℂ) (hK : IsCompact K)
+    (hcap : inputs.pt1.capacity K = 1) :
     ∃ N : Set ℂ, inputs.pt3.isPolar N ∧
       ∀ z : ℂ, z ∈ K \ N → logPotential (inputs.pt1.equilibriumMeasure K) z = 0 :=
-  inputs.theorems.pt1_equilibriumPotential_qe inputs.pt1 K
+  inputs.theorems.pt1_equilibriumPotential_qe inputs.pt1 K hK hcap
 
 theorem PotentialTheoryInputs.pt1_equilibriumPotential_filledHull_qe
-    (inputs : PotentialTheoryInputs) (K : Set ℂ) :
+    (inputs : PotentialTheoryInputs) (K : Set ℂ) (hK : IsCompact K)
+    (hcap : inputs.pt1.capacity K = 1) :
     ∃ N : Set ℂ, inputs.pt3.isPolar N ∧
       ∀ z : ℂ, z ∈ inputs.pt1.filledHull K \ N →
         logPotential (inputs.pt1.equilibriumMeasure K) z = 0 :=
-  inputs.theorems.pt1_equilibriumPotential_filledHull_qe inputs.pt1 K
+  inputs.theorems.pt1_equilibriumPotential_filledHull_qe inputs.pt1 K hK hcap
 
 theorem PotentialTheoryInputs.pt1_equilibriumMeasure_supportedOnK
-    (inputs : PotentialTheoryInputs) (K : Set ℂ) :
+    (inputs : PotentialTheoryInputs) (K : Set ℂ) (hK : IsCompact K)
+    (hcap : inputs.pt1.capacity K = 1) :
     inputs.pt1.equilibriumMeasure K Kᶜ = 0 :=
-  inputs.theorems.pt1_equilibriumMeasure_supportedOnK inputs.pt1 K
+  inputs.theorems.pt1_equilibriumMeasure_supportedOnK inputs.pt1 K hK hcap
 
 /-- Bundle-level accessor for the PT2 q.e. statement. -/
 theorem PotentialTheoryInputs.pt2_balayagePotential_qe
     (inputs : PotentialTheoryInputs) (K : Set ℂ) (hK : IsCompact K)
-    (a : ℂ) (ha : a ∉ inputs.pt1.filledHull K) :
+    (hcap : inputs.pt1.capacity K = 1) (a : ℂ)
+    (ha : a ∉ inputs.pt1.filledHull K) :
     ∃ N : Set ℂ, inputs.pt3.isPolar N ∧
       ∀ z : ℂ, z ∈ inputs.pt1.filledHull K \ N →
         logPotential (inputs.pt2.harmonicMeasure K a) z =
           Real.log ‖z - a‖ - inputs.pt1.greenFunction K a :=
-  inputs.theorems.pt2_balayagePotential_qe inputs.pt2 inputs.pt1 K hK a ha
+  inputs.theorems.pt2_balayagePotential_qe inputs.pt2 inputs.pt1 K hK hcap a ha
 
 /-- Bundle-level accessor for PT3. -/
 theorem PotentialTheoryInputs.pt3_polarSets_have_area_zero
@@ -164,41 +174,43 @@ theorem PotentialTheoryInputs.ent_re_tendsToInfinity
 /-- PT1, exposed as a theorem-shaped wrapper. -/
 theorem pt1_equilibriumPotential_eq_green
     {isPolar : Set ℂ → Prop} (pt1 : CapacityGreen.PT1 isPolar)
-    (K : Set ℂ) (z : ℂ) (hz : z ∈ pt1.greenDomain K) :
+    (K : Set ℂ) (hK : IsCompact K) (hcap : pt1.capacity K = 1)
+    (z : ℂ) (hz : z ∈ pt1.greenDomain K) :
     logPotential (pt1.equilibriumMeasure K) z = pt1.greenFunction K z :=
-  pt1.equilibriumPotential_eq_green K z hz
+  pt1.equilibriumPotential_eq_green K hK hcap z hz
 
 /-- PT1 q.e. theorem wrapper. -/
 theorem pt1_equilibriumPotential_qe
     {isPolar : Set ℂ → Prop} (pt1 : CapacityGreen.PT1 isPolar)
-    (K : Set ℂ) :
+    (K : Set ℂ) (hK : IsCompact K) (hcap : pt1.capacity K = 1) :
     ∃ N : Set ℂ, isPolar N ∧
       ∀ z : ℂ, z ∈ K \ N → logPotential (pt1.equilibriumMeasure K) z = 0 :=
-  pt1.equilibriumPotential_qe K
+  pt1.equilibriumPotential_qe K hK hcap
 
 theorem pt1_equilibriumPotential_filledHull_qe
     {isPolar : Set ℂ → Prop} (pt1 : CapacityGreen.PT1 isPolar)
-    (K : Set ℂ) :
+    (K : Set ℂ) (hK : IsCompact K) (hcap : pt1.capacity K = 1) :
     ∃ N : Set ℂ, isPolar N ∧
       ∀ z : ℂ, z ∈ pt1.filledHull K \ N →
         logPotential (pt1.equilibriumMeasure K) z = 0 :=
-  pt1.equilibriumPotential_filledHull_qe K
+  pt1.equilibriumPotential_filledHull_qe K hK hcap
 
 theorem pt1_equilibriumMeasure_supportedOnK
     {isPolar : Set ℂ → Prop} (pt1 : CapacityGreen.PT1 isPolar)
-    (K : Set ℂ) : pt1.equilibriumMeasure K Kᶜ = 0 :=
-  pt1.equilibriumMeasure_supportedOnK K
+    (K : Set ℂ) (hK : IsCompact K) (hcap : pt1.capacity K = 1) :
+    pt1.equilibriumMeasure K Kᶜ = 0 :=
+  pt1.equilibriumMeasure_supportedOnK K hK hcap
 
 /-- PT2 q.e. theorem wrapper. -/
 theorem pt2_balayagePotential_qe
     {isPolar : Set ℂ → Prop} (pt2 : GreenBalayage.PT2 isPolar)
     (pt1 : CapacityGreen.PT1 isPolar) (K : Set ℂ) (hK : IsCompact K)
-    (a : ℂ) (ha : a ∉ pt1.filledHull K) :
+    (hcap : pt1.capacity K = 1) (a : ℂ) (ha : a ∉ pt1.filledHull K) :
     ∃ N : Set ℂ, isPolar N ∧
       ∀ z : ℂ, z ∈ pt1.filledHull K \ N →
         logPotential (pt2.harmonicMeasure K a) z =
           Real.log ‖z - a‖ - pt1.greenFunction K a :=
-  pt2.balayagePotential_qe pt1 K hK a ha
+  pt2.balayagePotential_qe pt1 K hK hcap a ha
 
 /-- PT3, exposed as a theorem-shaped wrapper. -/
 theorem pt3_polarSets_have_area_zero (pt3 : ExternalInputs.PT3)
@@ -220,10 +232,6 @@ theorem ent_boundedOnStrip (ent : EntireSeparator.ENT) (z : ℂ)
     (hre : 0 < z.re) (him : Real.pi / 2 ≤ |z.im|) :
     ‖ent.E z‖ ≤ ent.stripBound :=
   ent.E_boundedOnStrip z hre him
-
-theorem ent_tendsToInfinity (ent : EntireSeparator.ENT) :
-    Filter.Tendsto (fun x : ℝ ↦ ‖ent.E x‖) Filter.atTop Filter.atTop :=
-  ent.E_tendsToInfinity
 
 theorem ent_re_tendsToInfinity (ent : EntireSeparator.ENT) :
     Filter.Tendsto (fun x : ℝ ↦ (ent.E x).re) Filter.atTop Filter.atTop :=

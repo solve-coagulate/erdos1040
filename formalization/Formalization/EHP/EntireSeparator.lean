@@ -31,8 +31,6 @@ structure ENT where
   /-- The separator is bounded on the chosen strip. -/
   E_boundedOnStrip :
     ∀ z : ℂ, 0 < z.re → Real.pi / 2 ≤ |z.im| → ‖E z‖ ≤ stripBound
-  /-- The separator diverges along the positive real axis. -/
-  E_tendsToInfinity : Filter.Tendsto (fun x : ℝ ↦ ‖E x‖) Filter.atTop Filter.atTop
   /-- On the real axis the separator grows to positive infinity, not merely in
   absolute value. This is the sign convention used by the strip argument. -/
   E_re_tendsToInfinity :
@@ -68,17 +66,6 @@ theorem circleAverage_re_affine_entire (E : ℂ → ℂ) (hE : Differentiable �
   rw [ContinuousLinearMap.circleAverage_comp_comm Complex.reCLM hf]
   rw [circleAverage_affine_entire E hE A B]
   rfl
-
-/-- Growth along the positive real axis supplies arbitrarily large positive
-parameters for the separator construction. -/
-theorem exists_pos_real_norm_gt (ent : ENT) (C : ℝ) :
-    ∃ T : ℝ, 0 < T ∧ C < ‖ent.E T‖ := by
-  have hlarge : ∀ᶠ T : ℝ in Filter.atTop, C < ‖ent.E T‖ :=
-    ent.E_tendsToInfinity (eventually_gt_atTop C)
-  have hpos : ∀ᶠ T : ℝ in Filter.atTop, 0 < T :=
-    eventually_atTop.2 ⟨1, fun T hT => lt_of_lt_of_le zero_lt_one hT⟩
-  rcases (hlarge.and hpos).exists with ⟨T, hTlarge, hTpos⟩
-  exact ⟨T, hTpos, hTlarge⟩
 
 /-- The positive real part supplies arbitrarily large positive separator
 parameters. -/

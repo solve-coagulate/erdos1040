@@ -9,6 +9,122 @@ This page selects the next research target. It is a work-ordering device, not ev
 3. Work on one precise proposition or counterexample at a time.
 4. At the end, promote the durable result or record the exact blocker under the promotion rules in [`investigations/README.md`](../investigations/README.md).
 
+## Current Formalization and Publication Roadmap
+
+### Status now
+
+The repository contains a compiled Lean theorem
+`capacityOne_conditional_four_interfaces_draft`, conditional on four explicit
+external interfaces: PT1, PT2, PT3, and ENT. The local construction chain is
+proved and the full Lake build passes. The four interfaces are structured
+mathematical inputs, not project-defined Lean axioms; they are not yet proved
+in this repository. The human proof candidate is internally documented but is
+not independently refereed and does not yet establish publication priority.
+
+The 2026-07-13 audit repaired the most serious identified boundary issue:
+the PT1 zero-potential/Green fields and PT2 balayage identity now require
+compact `K` with `capacity K = 1`, and the ambiguous `logCapacity` field was
+renamed to `capacity`. The remaining domain and literature correspondence of
+the probability/support fields still needs expert review.
+
+The persistent audit entry point is
+[`formalization/Formalization/EHP/CapacityOneAudit.lean`](../formalization/Formalization/EHP/CapacityOneAudit.lean).
+It prints the target theorem, the external-input bundle, all four interface
+definitions, and the proof-term axiom audit.
+
+### Phase 1: clean the formalization boundary
+
+1. Move the target proposition, strict-lemniscate infimum, and
+   `CapacityOneExternalInputs` into a small boundary module.
+2. Keep PT1, PT2, PT3, and ENT in their own modules.
+3. Move or isolate the legacy `CapacityOneInputs` and stage-implementation
+   scaffold so it cannot be mistaken for the final dependency boundary.
+4. Keep the audit module as a read-only overview and update it whenever the
+   public theorem boundary changes.
+
+### Phase 2: formalize or attribute the external interfaces
+
+For each of PT1, PT2, PT3, and ENT:
+
+1. State the exact mathematical theorem required by the proof.
+2. Compare its normalization, domain, exceptional sets, and finiteness
+   hypotheses with the cited literature.
+3. Either prove it in Lean, import a formally verified Lean result with clear
+   provenance, or retain it explicitly as an attributed conditional input.
+4. Record the result in an atom/investigation and update the audit module.
+
+The current field-by-field checklist is
+[`index/lean-interface-correspondence.md`](lean-interface-correspondence.md).
+It records that the PT1 probability and support fields now have the compact
+capacity-one hypotheses intended by the theorem and paper appendix; exact
+source correspondence remains to be completed.
+
+The separate human-proof and Lean staging workspaces are organized under
+[`dependency-proofs/`](../dependency-proofs/) and
+`formalization/Formalization/EHP/Dependencies/`. Each dependency must be
+completed independently before an adapter is added to the unconditional
+theorem path.
+
+Literature acceptance alone is not a Lean proof. A completed unconditional
+formalization requires these interfaces to be proved or formally imported;
+until then, the correct status is “Lean-verified conditional theorem.”
+
+### Phase 3: independent mathematical review
+
+Have the human proof and the four interface statements checked independently,
+especially the logarithmic-potential convention, PT1/PT2 q.e. identities,
+polar exceptional sets, circle/Fourier normalization, and the ENT growth
+hypotheses. The review must check semantic correspondence, not merely whether
+the Lean code compiles.
+
+### Phase 4: paper and full-verification package
+
+The theorem-first manuscript is now in [`paper/main.tex`](../paper/main.tex):
+it contains the precise theorem, a complete human-readable proof conditional
+on PT1--PT3 and ENT, the dependency table, and the formalization record.  The
+formalization companion is in [`paper/formalization.tex`](../paper/formalization.tex).
+The remaining submission work is to:
+
+- the precise capacity-one theorem;
+- the human proof in readable mathematical form;
+- a dependency table for PT1, PT2, PT3, and ENT;
+- the Lean theorem and module map;
+- an explicit distinction between proved Lean infrastructure and external
+  inputs;
+- limitations, open formalization work, and source attribution.
+
+Only after the external interfaces are resolved should the paper claim an
+unconditional fully formalized theorem. The repository may describe the
+conditional result and proof candidate earlier, provided the qualification is
+prominent.
+
+### Phase 5: public release and priority record
+
+The current conditional work can be released publicly now as a research
+workbench, with conservative wording such as “Lean-verified conditional proof
+relative to PT1–PT3 and ENT.” A GitHub repository provides a public development
+history. For a citable archival record, create a tagged release and deposit
+that exact version in an archival repository such as Zenodo to obtain a DOI.
+The DOI identifies a fixed version and date; it does not certify correctness.
+
+Do not claim an unconditional theorem, publication priority, or complete
+formal verification until the human proof has received appropriate review and
+the four external interfaces have been proved or formally imported. Credit can
+still attach now to the proof strategy, formalization, dependency analysis,
+and public research artifact, with those claims stated precisely.
+
+### Completion criteria
+
+The project is ready to present as a fully verified theorem only when:
+
+- the clean boundary modules contain no legacy scaffold inputs;
+- PT1, PT2, PT3, and ENT are proved or formally imported and attributed;
+- the human proof has independent mathematical review;
+- the full Lean build and audit module pass without project-defined axioms,
+  `sorry`, or `admit`;
+- the paper, README, bibliography, and archival release agree on the exact
+  theorem status.
+
 ## Completed Audit: Green-Level Route
 
 ### Result

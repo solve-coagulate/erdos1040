@@ -13,9 +13,19 @@ in `CapacityOneFourInterfaceDraft.lean`, which is now in the normal Lake import
 graph. This map specifies the exact interfaces and remaining mathematical
 review obligations.
 
+The field-by-field audit is maintained in
+[`index/lean-interface-correspondence.md`](lean-interface-correspondence.md).
+That page records the actual current Lean types, including remaining domain
+mismatches, and is the authoritative checklist for resolving PT1--PT3 and ENT.
+
+The separate proof workspaces are documented in
+[`dependency-proofs/README.md`](../dependency-proofs/README.md), with isolated
+Lean staging modules under `Formalization/EHP/Dependencies/`. These modules
+are deliberately outside the conditional theorem's import path.
+
 ## Target Theorem
 
-For compact `K : Set ℂ`, if `logCapacity K = 1`, then the infimum of the
+For compact `K : Set ℂ`, if `capacity K = 1`, then the infimum of the
 Lebesgue areas of strict unit lemniscates of monic polynomials whose roots lie
 in `K` is zero.
 
