@@ -45,6 +45,20 @@ approval for those downloads). Later builds use the local installation and
 cache. The ignored `../.codex/` directory is only local Codex session
 configuration; it is not required by the project.
 
+## Audit overview
+
+For a compact read-only overview of the capacity-one theorem boundary, run:
+
+```sh
+cd formalization
+../.elan/bin/lake env lean Formalization/EHP/CapacityOneAudit.lean
+```
+
+This prints the target theorem type, `CapacityOneExternalInputs`, the PT1/PT2/
+PT3/ENT interface structures, and the foundational `#print axioms` result.
+The audit module is deliberately outside the normal `Formalization` import
+graph and introduces no axioms.
+
 ## Current boundary
 
 The human proof is documented in
