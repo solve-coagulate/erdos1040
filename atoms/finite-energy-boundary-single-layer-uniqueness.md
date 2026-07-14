@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the argument depends on finite-energy
+definitions, quasi-continuity, fine non-thinness, a q.e. maximum principle,
+and strict energy positivity. Its depth-first proof tree is
+[`finite-energy-uniqueness-proof-tree.md`](../dependency-proofs/local-analytic/finite-energy-uniqueness-proof-tree.md).
+
 ## Statement
 
 Let `H=closure(Omega)` be filled with `cap(H)=1`, let `B=partial H`, and let

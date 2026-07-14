@@ -46,6 +46,23 @@ The exact source-to-Lean handoff and acceptance criteria are in
 [`source-import-packet.md`](source-import-packet.md).
 The Lean-shaped construction order and source boundary are recorded in
 [`implementation-proof-draft.md`](implementation-proof-draft.md).
+The bottom-up human atoms are now separated under [`atoms/`](atoms/): A6
+filled-hull geometry, A6 capacity invariance, A7 equilibrium/Frostman, and A9
+Green theory. These are the mathematical work queue. The existing Lean
+geometry and adapter drafts remain conditional audit artifacts until the
+source leaves of these atoms are proved or formally imported.
+
+A6 is recursively decomposed in
+[`atoms/A6-filled-hull-geometry-proof-tree.md`](atoms/A6-filled-hull-geometry-proof-tree.md)
+and [`atoms/A6-capacity-invariance-proof-tree.md`](atoms/A6-capacity-invariance-proof-tree.md).
+The first unresolved leaves are the planar complement-component theorem and
+the capacity/outer-boundary or Green-normalization theorem.
+
+A7 and A9 are likewise decomposed in
+[`atoms/A7-equilibrium-frostman-proof-tree.md`](atoms/A7-equilibrium-frostman-proof-tree.md)
+and [`atoms/A9-green-theory-proof-tree.md`](atoms/A9-green-theory-proof-tree.md).
+Their source obligations include equilibrium-measure existence, support,
+q.e. identities, Green regularity, and the shared potential conventions.
 Before an implementation is attempted, read the shared boundary migration in
 [`../boundary-refactor.md`](../boundary-refactor.md): the source q.e. identity
 and extended-potential finiteness must share one named exceptional set, which

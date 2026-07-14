@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the exponential normalization is elementary,
+but the claim depends on Green regularity, a q.e. maximum-principle argument,
+and outer-boundary capacity invariance. Its depth-first proof tree is
+[`green-level-capacity-proof-tree.md`](../dependency-proofs/local-analytic/green-level-capacity-proof-tree.md).
+
 ## Statement
 
 Let `H` be a filled compact set with `cap(H)=1`, let `Omega=C\H`, and let

@@ -4,6 +4,12 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: this short corollary depends on A4/A7 and the
+positive-potential endgame. Its depth-first proof tree is
+[`zero-area-hull-proof-tree.md`](../dependency-proofs/local-analytic/zero-area-hull-proof-tree.md).
+
 ## Statement
 
 If `K` is compact, `cap(K)=1`, and the filled hull `H` has area zero, then

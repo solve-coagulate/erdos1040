@@ -4,6 +4,11 @@
 
 reference
 
+## Evidence type
+
+`source-audit`: literature-status record, not a proof of the capacity-one
+theorem.
+
 ## Statement
 
 As of 2026-07-10, the arbitrary-compact capacity-one assertion

@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+conditional-human-assembly; see the
+[depth-first proof tree](../dependency-proofs/local-analytic/equilibrium-density-separator-proof-tree.md).
+The displayed reduction is not a closed local proof and does not establish
+existence of the bounded-density separators.
+
 ## Statement
 
 Let `K subset C` be compact with `cap(K)=1`, let `H=bK`, and let `omega` be

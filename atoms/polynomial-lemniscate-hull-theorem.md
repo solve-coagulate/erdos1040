@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`source-required composite`: the cited paper statements and composition have
+not been independently checked against the exact project definitions.
+
 ## Statement
 
 Let `q` be a monic polynomial of degree `d`, let

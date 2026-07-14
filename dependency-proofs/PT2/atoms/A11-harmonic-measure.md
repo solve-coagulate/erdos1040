@@ -1,0 +1,48 @@
+# A11 atom: exterior harmonic measure
+
+## Status
+
+`source-required`
+
+The measure-theoretic probability and support consequences are elementary
+once the balayage theorem is available, but harmonic-measure/balayage
+existence is not locally proved or formally imported.
+
+The recursive decomposition is recorded in the
+[depth-first proof tree](A11-harmonic-measure-proof-tree.md).
+
+## Statement
+
+Let `K` be compact with positive capacity, `H = filledHull(K)`,
+`Ω = ℂ \ H`, and `a ∈ Ω`. There is a measure `ω_a` on the outer boundary
+`frontier(H)` such that `ω_a` is a probability measure and is the balayage of
+`δ_a` from `Ω` to `∂Ω`. The support transfers to `K` through
+`frontier(H) ⊆ K`.
+
+## Human proof/translation
+
+Apply the unbounded-domain balayage theorem to the point mass `δ_a`. Mass
+preservation gives probability. The theorem's support is on `∂Ω`; A6
+identifies this with the frontier of the filled hull, and PT1 transfers that
+frontier into `K`. Calling the resulting measure “harmonic measure” is a
+definition/identification, not a second independent theorem.
+
+## Dependencies
+
+- A6 filled-hull geometry and exterior-domain identification;
+- existence and mass preservation of balayage on an unbounded Greenian
+  domain;
+- source outer-boundary/support theorem;
+- source/project boundary convention.
+
+## Source obligation
+
+Check Saff Section 3, equations (3.14)–(3.16), including the hypotheses on
+the domain and source measure. Match its `∂D` and `Dᶜ` notation to the
+project's `frontier(H)` and whole filled hull. Saff–Totik II.4.4 and
+Pritsker (5.11) are cross-checks, not substitutes for this domain audit.
+
+## Acceptance test
+
+The completed atom must supply probability and exact support for the selected
+PT1 exterior domain. A total function named `harmonicMeasure` is not evidence.

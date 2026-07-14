@@ -4,6 +4,10 @@
 
 reference
 
+## Evidence type
+
+`reference`: source-note roadmap and review instructions, not proof evidence.
+
 ## Content
 
 The source note is explicitly framed as a research note and a proof skeleton for adversarial checking. It decomposes the proof into:

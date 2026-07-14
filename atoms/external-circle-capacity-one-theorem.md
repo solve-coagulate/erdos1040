@@ -4,6 +4,12 @@
 
 needs-check
 
+## Evidence type
+
+`conditional-human-assembly`: this is an end-to-end assembly, not a checked
+unconditional theorem. Its dependencies carry the individual source and leaf
+blockers.
+
 ## Statement
 
 For every compact set `K subset C` with `cap(K)=1`,

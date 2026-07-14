@@ -4,6 +4,11 @@
 
 superseded
 
+## Evidence type
+
+`historical-composite`: an archived assembly whose common-core dependency is
+failed; it is not the active conditional Lean regression artifact.
+
 ## Statement
 
 The long note assembled a proof of `mu(K)=0` from small-area deletion, obstruction-to-representation, `L^1` cone separation, exterior control, and discretization. That assembly also depends on the common-core/corridor deletion route.

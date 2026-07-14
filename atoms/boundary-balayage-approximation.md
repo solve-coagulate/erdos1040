@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the result depends on boundary single-layer
+uniqueness, `C(B)` annihilator duality, one-pole balayage, and a q.e. maximum
+principle. Its depth-first proof tree is
+[`boundary-balayage-approximation-proof-tree.md`](../dependency-proofs/local-analytic/boundary-balayage-approximation-proof-tree.md).
+
 ## Statement
 
 Let `H=closure(Omega)` be filled, let `B=partial H`, and let `omega` be the

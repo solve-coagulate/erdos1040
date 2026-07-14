@@ -37,9 +37,10 @@ local-integrability/finite-a.e. theorem supplies such a point. The set S union
 T lies in the minus-infinity locus of u+v. The proof must preserve the
 non-identically-minus-infinity condition.
 
-Finite-union closure belongs in PT2 because the main interface uses it to
-combine finitely many one-pole exceptional sets. PT3 supplies the shared
-predicate and the area-null theorem.
+Finite-union closure is a shared PT3 consequence because the main PT2 proof
+uses it to combine finitely many one-pole exceptional sets. PT3 supplies the
+shared predicate and the area-null theorem; PT2 must not carry a duplicate
+opaque finite-union input.
 
 ## Singleton witness for A14
 
@@ -59,11 +60,15 @@ remaining A14 input is only polar-set invisibility of the source measure.
 
 ## Lean work packages
 
-1. Define an extended-real subharmonic predicate on open disks.
-2. Prove local integrability away from the identically-minus-infinity case.
-3. Prove the minus-infinity level set is null.
-4. Lift disk-local nullness to the plane by countable exhaustion.
-5. Prove finite-union closure or import it with an explicit source adapter.
+1. Close the A3 local-integrability proof tree, including its negative-part
+   theorem.
+2. Close the A3 addition tree, including endpoint arithmetic and circle-mean
+   addition.
+3. Close the logarithmic singleton witness using the extended-real kernel.
+4. Prove the minus-infinity level set is null and lift disk-local nullness to
+   the plane by countable exhaustion.
+5. Derive finite-union closure from A3 addition; do not introduce a duplicate
+   PT2 contract.
 
 Until these are complete, ExternalInputs.PT3 must remain an explicit
 interface. No degenerate predicate or global axiom is an acceptable

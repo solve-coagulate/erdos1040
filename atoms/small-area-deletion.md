@@ -4,6 +4,11 @@
 
 tentative
 
+## Evidence type
+
+`blocked-historical-composite`: the recorded route depends on the failed
+common-core claim and is not an active proof dependency.
+
 ## Statement
 
 Given a common-core point x in the source note, deleting a thin corridor from x to the exterior of H is claimed to produce a compact set L subset H with area(H \ L) arbitrarily small and no representing measure for the equilibrium state supported on L.

@@ -4,6 +4,11 @@
 
 failed
 
+## Evidence type
+
+`failed-source-route`: the cited source argument is not accepted; the review
+record identifies a hull mismatch. See the failure notes below.
+
 ## Statement
 
 Let H be compact and polynomially convex, let A = P(H), and let phi be a state on A. The source note claims that the representing probability measures for phi have a common point in the ordinary planar polynomial hulls of their supports.

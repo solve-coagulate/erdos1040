@@ -43,6 +43,25 @@ The proof-body translation is recorded in
 the four classical subharmonic source facts from the locally constructed
 area-nullness, singleton-polar, and finite-union theorems.
 
+The bottom-up human atoms are recorded separately under
+[`atoms/`](atoms/): A3 local extended-real integrability, A3 addition, the
+A3/A14 logarithmic singleton witness, A4 area-nullness, and A5 finite-union
+closure. These records are the mathematical work queue. The Lean staging
+modules remain audit surfaces only until the source-required A3 atoms have
+local proofs or verified imports.
+
+The A3 atoms are recursively decomposed in
+[`atoms/A3-local-integrability-proof-tree.md`](atoms/A3-local-integrability-proof-tree.md)
+and [`atoms/A3-subharmonic-addition-proof-tree.md`](atoms/A3-subharmonic-addition-proof-tree.md).
+The singleton witness has its own tree at
+[`atoms/A3-logarithmic-singleton-proof-tree.md`](atoms/A3-logarithmic-singleton-proof-tree.md).
+The derived A4 and A5 results are decomposed at
+[`atoms/A4-polar-area-nullness-proof-tree.md`](atoms/A4-polar-area-nullness-proof-tree.md)
+and [`atoms/A5-finite-polar-union-proof-tree.md`](atoms/A5-finite-polar-union-proof-tree.md).
+The first unresolved classical leaf is the negative-part local-integrability
+theorem; the addition tree separately records its extended-real endpoint and
+circle-integral obligations. Neither is hidden behind a new interface.
+
 The derived `isPolar` predicate is source-independent. The source package is
 passed only to the theorems that establish the area, singleton, and finite-
 union results, so the Lean definition has no unused source parameter.

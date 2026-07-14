@@ -4,6 +4,10 @@
 
 reference
 
+## Evidence type
+
+`review-checklist`: an audit prompt, not a proof or verified source theorem.
+
 ## Content
 
 The source note asks a reviewer to verify:

@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`source-required`: the cited supercritical result has not been independently
+imported or formalized in this repository.
+
 ## Statement
 
 Let `K` be a compact subset of `C` with `cap(K)>1`. Then

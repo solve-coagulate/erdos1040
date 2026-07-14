@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`conditional-human-assembly`: a proposed target and route summary, not a
+proved theorem; see its dependency records for actual evidence.
+
 ## Statement
 
 The source note proposes that for every compact K in C with cap(K) = 1, one has mu(K) = 0.

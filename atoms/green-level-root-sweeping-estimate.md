@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: this estimate depends on the Green-level tree,
+A12 one-pole balayage, A15 polarity, and a case split between exterior-level
+and boundary roots. The threshold limitation is independently recorded in
+[`failed-approaches/green-level-capacity-lift-alone.md`](../failed-approaches/green-level-capacity-lift-alone.md).
+
 ## Statement
 
 Let `L_t=partial(H union {g<=t})` be the outer Green level boundary.  Suppose

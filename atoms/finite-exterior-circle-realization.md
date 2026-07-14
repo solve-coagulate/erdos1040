@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the finite discretization is explicit, but the
+Fourier expansion, compact-product continuity, A11/A12 one-pole source atom,
+and A5 finite-union atom remain separate dependencies. Its depth-first proof
+tree is [`finite-exterior-circle-proof-tree.md`](../dependency-proofs/local-analytic/finite-exterior-circle-proof-tree.md).
+
 ## Statement
 
 Let `K` be compact with `cap(K)=1`, let `H=bK`, and let `omega` be its

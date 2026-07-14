@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: this is an end-to-end route assembly depending
+on the obstruction-representation, L¹ cone, exterior-buffer, root-counting,
+area-transfer, normalization, and polynomial-boundary trees. Its depth-first
+tree is [`obstruction-deletion-proof-tree.md`](../dependency-proofs/local-analytic/obstruction-deletion-proof-tree.md).
+
 ## Statement
 
 Let `K subset C` be compact with `cap(K)=1`, let `H=bK`, and let `omega` be
@@ -41,5 +48,6 @@ arbitrarily small area. Root-counting approximation and area transfer then
 produce a monic polynomial with roots in `K` and arbitrarily small unit
 lemniscate area.
 
-Thus the stated deletion property is a complete sufficient condition for the
-arbitrary compact capacity-one theorem, with no remaining analytic gap.
+Thus the stated deletion property is a sufficient conditional route. It has
+no additional conceptual step, but its dependent proof trees must be closed
+before it is described as a formalization-ready theorem.

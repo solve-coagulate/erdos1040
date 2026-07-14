@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`source-required`: the cited smooth-boundary theorem has not been imported or
+independently formalized here.
+
 ## Statement
 
 Let `Omega` be a bounded open subset of `C` with `C^2`-smooth boundary, let

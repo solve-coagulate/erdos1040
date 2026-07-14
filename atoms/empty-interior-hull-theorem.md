@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the result depends on Mergelyan, Riesz
+representation uniqueness, support/disk measure facts, and the composite
+obstruction-deletion theorem. Its depth-first proof tree is
+[`empty-interior-hull-proof-tree.md`](../dependency-proofs/local-analytic/empty-interior-hull-proof-tree.md).
+
 ## Statement
 
 Let `K subset C` be compact with `cap(K)=1`, and let `H=bK`. If

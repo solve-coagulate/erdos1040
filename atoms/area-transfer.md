@@ -4,6 +4,11 @@
 
 proven
 
+## Evidence type
+
+`local-proof`: the human inclusion/Chebyshev argument and checked local Lean
+declaration are both recorded in the source section below.
+
 ## Statement
 
 If `v_N -> v` in `L^1(D)` on a finite-area domain `D` and
@@ -15,7 +20,14 @@ for all sufficiently large `N`.
 
 ## Source
 
-- Source: long LaTeX note (see `index/source-bibliography.md`)
+- Historical provenance: the long LaTeX note (see
+  [`index/source-bibliography.md`](../index/source-bibliography.md)).
+- Human proof: the two-set inclusion and Chebyshev estimate written below.
+- Lean proof: [`AreaTransfer.lean`](../formalization/Formalization/EHP/AreaTransfer.lean).
+- Detailed proof trail: [`2026-07-12-lean-empirical-strong-law.md`](../investigations/2026-07-12-lean-empirical-strong-law.md).
+
+The source note is provenance only. The `proven` status is justified by the
+local argument and checked Lean declaration, not by the citation.
 
 ## Dependencies
 

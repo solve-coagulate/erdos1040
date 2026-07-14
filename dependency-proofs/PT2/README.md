@@ -42,6 +42,12 @@ harmonic-measure assumption.
 The Lean-shaped construction order and named-witness boundary are recorded in
 [`implementation-proof-draft.md`](implementation-proof-draft.md).
 
+The bottom-up human atoms are now separated under [`atoms/`](atoms/): A11
+exterior harmonic measure, A12 one-pole balayage, and A13 the shared
+exceptional-set/finiteness witness. These records are the mathematical work
+queue; the staged PT2 modules remain conditional audit artifacts until their
+source leaves are proved or formally imported.
+
 Saff’s equations (3.14)--(3.16) are the active source for the unbounded-domain
 one-pole identity and the mass/support facts. Saff--Totik, Theorem II.4.4,
 and Pritsker, equation (5.11), remain normalization and notation
@@ -50,3 +56,10 @@ conversion, and the source/project polarity match remain open.
 
 No PT2 mathematical implementation is currently claimed; the source
 decomposition and adapter wiring have been directly checked.
+
+A11–A13 are recursively decomposed in
+[`atoms/A11-harmonic-measure-proof-tree.md`](atoms/A11-harmonic-measure-proof-tree.md),
+[`atoms/A12-one-pole-balayage-proof-tree.md`](atoms/A12-one-pole-balayage-proof-tree.md),
+and [`atoms/A13-shared-exceptional-witness-proof-tree.md`](atoms/A13-shared-exceptional-witness-proof-tree.md).
+The trees keep domain identification, mass/support, sign conversion, genuine
+potential finiteness, and one-set exceptional semantics separate.

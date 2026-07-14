@@ -4,6 +4,14 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the real-algebraic argument is complete at the
+composite level, but its polynomial-coercivity, section-nullness,
+measurability, and Fubini leaves still require independent checks. The
+depth-first proof tree is
+[`polynomial-level-boundary-proof-tree.md`](../dependency-proofs/local-analytic/polynomial-level-boundary-proof-tree.md).
+
 ## Statement
 
 If `p` is a nonconstant complex polynomial and `r>0`, then

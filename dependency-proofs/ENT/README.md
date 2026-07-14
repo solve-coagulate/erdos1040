@@ -30,6 +30,12 @@ conversion and theorem-facing constructors.
 The exact source boundary and proof order are recorded in
 [`implementation-proof-draft.md`](implementation-proof-draft.md).
 
+The bottom-up human atoms are now separated under [`atoms/`](atoms/): A1 the
+separator construction itself, which remains source-required, and A2 the
+local ratio-to-positive-real-growth consequence. The staged ENT source and
+adapter modules remain conditional audit artifacts until A1 is proved or
+formally imported.
+
 The initial source comparison is the construction preceding equation (7) in
 Krishnapur--Lundberg--Ramachandran, which attributes the ingredient to
 Nazarov--Polterovich--Sodin, *Sign and area in nodal geometry of Laplace
@@ -43,3 +49,8 @@ The NPS source cited there is archived in
 
 No ENT mathematical implementation is currently claimed; the source package
 and adapter wiring have been directly checked.
+
+A1 is recursively decomposed in
+[`atoms/A1-separator-entire-function-proof-tree.md`](atoms/A1-separator-entire-function-proof-tree.md).
+Its unresolved leaves are construction convergence, the translated strip
+estimate, and the real-axis asymptotic remainder.

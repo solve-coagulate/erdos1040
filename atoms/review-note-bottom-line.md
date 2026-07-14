@@ -4,6 +4,10 @@
 
 reference
 
+## Evidence type
+
+`reference`: review-note synthesis, not proof evidence.
+
 ## Content
 
 The review note says the original uploaded proof does not close because the common-core theorem confuses the `P(H)` hull with the ordinary polynomial hull. It then reframes the remaining work around positive potentials on almost all of `K`, the absence of absolutely continuous logarithmic obstructions after small deletion, and a Green-level balayage route.

@@ -4,6 +4,14 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the proof compresses q.e. boundary maximum
+principles, equilibrium normalization, harmonic continuation, differentiation
+under the integral, Laurent coefficient extraction, and polynomial extension.
+Its depth-first proof tree is
+[`obstruction-representation-proof-tree.md`](../dependency-proofs/local-analytic/obstruction-representation-proof-tree.md).
+
 ## Statement
 
 Let `K` be compact with `cap(K)=1`, let `H=bK`, and let `omega` be the

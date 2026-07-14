@@ -4,6 +4,12 @@
 
 proven
 
+## Evidence type
+
+`local-proof`: this is only positive-scalar order arithmetic. Its convergence
+context is a dependency of the surrounding theorem, not part of the set
+equality itself.
+
 ## Content
 
 If `M_N>0` and `(1/M_N)log|P_N|` converges in `L^1` to a potential `U^tau`,

@@ -4,6 +4,12 @@
 
 proven
 
+## Evidence type
+
+`source-required composite`: the claim is a one-pole source theorem plus
+domain, sign, exceptional-set, and support translations. Its depth-first proof
+tree is [`one-pole-balayage-proof-tree.md`](../dependency-proofs/local-analytic/one-pole-balayage-proof-tree.md).
+
 ## Statement
 
 Let `H` be filled with `cap(H)=1`, put `Omega=C\H`, and let `g` be its

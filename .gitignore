@@ -2,6 +2,7 @@
 .DS_Store
 .elan/
 .cache/
+.obsidian/
 .codex/
 paper/*.aux
 paper/*.bbl

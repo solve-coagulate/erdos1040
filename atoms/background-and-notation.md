@@ -4,6 +4,10 @@
 
 reference
 
+## Evidence type
+
+`reference`: notation only; it is not a mathematical proof or dependency.
+
 ## Content
 
 - `mu(K)`: infimum of the planar area of `{|p| < 1}` over monic polynomials with zeros in `K`

@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the proof uses filled-hull topology,
+maximum-modulus on components, capacity invariance, and infimum monotonicity.
+Its depth-first proof tree is
+[`outer-boundary-root-reduction-proof-tree.md`](../dependency-proofs/local-analytic/outer-boundary-root-reduction-proof-tree.md).
+
 ## Statement
 
 Let `K subset C` be compact and let `H=bK` be its filled polynomial hull. Put

@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the parameter choice is elementary, but the
+proof depends on A9 Green positivity/continuity, local logarithmic `L¹`
+integrability, continuity from above, and a tail estimate. Its depth-first
+proof tree is [`exterior-buffer-proof-tree.md`](../dependency-proofs/local-analytic/exterior-buffer-proof-tree.md).
+
 ## Statement
 
 Let `K` be compact with `cap(K)=1`, let `H=bK`, let `omega` be its

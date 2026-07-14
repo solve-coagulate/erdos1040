@@ -4,6 +4,12 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the finite-circle construction is tracked by
+[`finite-exterior-circle-proof-tree.md`](../dependency-proofs/local-analytic/finite-exterior-circle-proof-tree.md);
+the alternative whole-measure route remains source-dependent.
+
 ## Statement
 
 Let `K` be compact with `cap(K)=1`, let `H=bK`, let `omega` be its equilibrium

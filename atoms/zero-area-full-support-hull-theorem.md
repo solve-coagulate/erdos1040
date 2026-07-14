@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`conditional-human-assembly`: the stated special case depends on several
+separate composite atoms and has no closed local proof.
+
 ## Statement
 
 Let `K subset C` be compact with `cap(K)=1`, let `H=bK`, put

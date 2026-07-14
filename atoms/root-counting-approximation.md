@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the composite argument is written, but its
+lower-level logarithmic-kernel and empirical-measure leaves are not yet all
+individually checked. The depth-first proof tree is
+[`root-counting-proof-tree.md`](../dependency-proofs/local-analytic/root-counting-proof-tree.md).
+
 ## Statement
 
 Let `tau` be a finite positive Borel measure of positive total mass supported

@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`source-required composite`: the human argument depends on a general
+whole-measure Green-balayage theorem, fixed exceptional-set semantics, and
+extended-real conversion. Its depth-first proof tree is
+[`whole-measure-balayage-proof-tree.md`](../dependency-proofs/local-analytic/whole-measure-balayage-proof-tree.md).
+
 ## Statement
 
 Let `H` be a compact nonpolar set with connected complement

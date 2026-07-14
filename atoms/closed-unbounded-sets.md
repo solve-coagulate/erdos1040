@@ -4,6 +4,11 @@
 
 tentative
 
+## Evidence type
+
+`source-summary`: the statement is recorded from the source note and has no
+local proof or verified imported theorem.
+
 ## Statement
 
 The source note claims that if F is closed and unbounded, then mu(F) = 0 by taking widely separated roots in F so that the unit lemniscate has arbitrarily small area.

@@ -4,6 +4,14 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the endgame bookkeeping is written, but the
+interior measure limit, equilibrium q.e. step, exterior buffer, root-counting,
+area-transfer, root-bound, and polynomial-level leaves must be closed
+independently. The depth-first proof tree is
+[`positive-potential-zero-proof-tree.md`](../dependency-proofs/local-analytic/positive-potential-zero-proof-tree.md).
+
 ## Statement
 
 Let `K` be compact with `cap(K)=1` and `H` its filled polynomial hull. Assume that, for every `epsilon > 0`, there is a finite positive measure `nu` supported on `K` such that
@@ -50,5 +58,6 @@ polynomial's level set `{|P_n|=1}` has area zero, this equals the area of the
 strict lemniscate used in the definition of `mu(K)`; see
 [`atoms/polynomial-level-boundary-zero-area.md`](polynomial-level-boundary-zero-area.md).
 
-The argument is formalization-ready once the four listed, now-proved analytic
-lemmas are imported.
+The argument is formalization-ready only after the linked proof trees and
+their source/API leaves are individually closed; the composite paragraph is
+not itself evidence that those dependencies are proved.

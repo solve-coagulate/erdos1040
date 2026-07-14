@@ -10,6 +10,8 @@ separate archived-source text comparison is in
 [`investigations/2026-07-14-source-text-audit.md`](../investigations/2026-07-14-source-text-audit.md).
 The source-import/formalization handoff map is in
 [`source-import-packets.md`](source-import-packets.md).
+The A-item to atom/source/status crosswalk is in
+[`atom-source-status-audit.md`](atom-source-status-audit.md).
 
 | ID | Package | Required fact | Source or local derivation | Current status |
 | --- | --- | --- | --- | --- |

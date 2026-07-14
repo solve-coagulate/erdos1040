@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`source-required composite`: this is a corollary assembly of the cited smooth
+theorem, not a local proof.
+
 ## Statement
 
 Let `K subset C` be compact with `cap(K)=1`, and let `H=bK`. Suppose that

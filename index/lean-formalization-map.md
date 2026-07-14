@@ -2,6 +2,12 @@
 
 ## Purpose
 
+**Workflow status:** this page is a historical map of the frozen conditional
+integration boundary, not a work order. Do not add interfaces, enlarge records,
+or write adapters from this page. Current work starts from the human proof
+trees and A1--A15 source ledger in
+[`dependency-proofs/atom-source-status-audit.md`](../dependency-proofs/atom-source-status-audit.md).
+
 This is a proof-engineering contract for the detailed human proof in
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
 The repository now has a local mathlib project in `formalization/` and a
@@ -32,12 +38,13 @@ For compact `K : Set ℂ`, if `capacity K = 1`, then the infimum of the
 Lebesgue areas of strict unit lemniscates of monic polynomials whose roots lie
 in `K` is zero.
 
-## Imported Theorem Interfaces
+## Frozen Historical Conditional Interfaces
 
-Each interface below must be formalized or imported with precisely these
-hypotheses and conclusions. The corresponding Lean boundary modules now
-encode them as theorem-shaped structures rather than opaque one-word
-placeholders.
+Each interface below is preserved only so the conditional theorem remains a
+stable regression artifact. It is not a new formalization target. Any future
+unconditional work must first close the corresponding human proof atoms and
+their source obligations; only then may completed mathematics replace an
+interface in a separately reviewed change.
 
 | ID | Interface | Human source |
 | --- | --- | --- |
@@ -53,7 +60,10 @@ carry that gap explicitly as a named imported interface or dedicated local
 theorem file. It should not be hidden as a premise inside the final capacity-
 one theorem.
 
-## New Lean Modules
+## Existing/Frozen Lean Modules
+
+The following modules document the existing conditional boundary and compiled
+local infrastructure. They are not a queue for adding more interface layers.
 
 ### `EHP/LogPotential`
 
@@ -145,19 +155,20 @@ scaffold.
   differentiability witness for the entire separator
 - `EHP/ExternalInputs` for the remaining generic explicit classical input PT3
 
-## Formalization Order
+## Current Bottom-Up Order
 
-1. Develop `LogPotential` and prove root approximation and area transfer.
-   These are conventional measure and analysis proofs.
-2. Formalize the strict-versus-closed lemniscate conversion via the
-   polynomial level-boundary theorem.
-3. Formalize PT1 and the exterior-buffer consequence.
-4. Formalize PT2 by regular exhaustion.  The final proof needs only a finite
-   superposition of poles, so the exceptional set is a finite union of polar
-   sets; no measure-level q.e. interchange is required.
-5. Add ENT as a proved analytic theorem or as a separately audited imported
-   theorem, then formalize the separator calculation.
-6. Assemble `CapacityOne` without any additional classical-analysis imports.
+1. Select one A1--A15 atom from the dependency audit.
+2. Read its depth-first tree and source-import packet.
+3. Close the human leaves recursively, down to elementary mathematics,
+   Mathlib-supported results, or an exact verified external theorem.
+4. Record the exact blocker if a leaf is not locally provable; do not encode
+   it as another Lean interface.
+5. Formalize only a closed local atom, and audit its proof dependencies.
+6. Integrate completed atoms only in a separately reviewed replacement of the
+   frozen conditional input.
+
+The existing four-interface theorem may be checked as a regression test, but
+it must not drive this order or acquire new contracts.
 
 ## Completion Criterion
 

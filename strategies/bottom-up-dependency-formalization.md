@@ -138,6 +138,8 @@ older atoms whose source sections point only to the raw note or review PDF.
 
 This is a concrete follow-up task, not merely a style preference:
 
+The current A-item crosswalk is [`dependency-proofs/atom-source-status-audit.md`](../dependency-proofs/atom-source-status-audit.md).
+
 1. audit every non-template file in `atoms/`;
 2. assign an evidence type (`local-proof`, `source-derived`,
    `conditional-assembly`, `historical`, or `failed-route`);

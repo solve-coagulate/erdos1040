@@ -4,6 +4,13 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the ENT source is only one dependency; angular
+averaging, strip-area geometry, Taylor approximation, and centering remain
+separate leaves. Its depth-first proof tree is
+[`universal-separator-proof-tree.md`](../dependency-proofs/local-analytic/universal-separator-proof-tree.md).
+
 ## Statement
 
 Let `H` be a bounded compact set and let `omega` be any probability measure on

@@ -1,0 +1,54 @@
+# A1 atom: separator entire-function construction
+
+## Status
+
+`source-required`
+
+This is the remaining genuine ENT source obligation. The repository has
+matched the KLR contract to its NPS provenance, but has not proved or
+formally imported the construction.
+
+The recursive decomposition is recorded in the
+[depth-first proof tree](A1-separator-entire-function-proof-tree.md).
+
+## Statement
+
+There exist an entire function `E : ℂ → ℂ` and a constant `c₁ ≥ 0` such that:
+
+1. `Im(E(x)) = 0` for every real `x`;
+2. `‖E(z)‖ ≤ c₁` whenever `Re(z) > 0` and `|Im(z)| ≥ π/2`;
+3. `E(x) / exp(exp(x)) → 1` as real `x → +∞`.
+
+The current theorem uses only these three clauses. Taylor-coefficient bounds
+from the source belong to a separate quantitative approximation argument and
+must not be added to the interface unless a later proof actually needs them.
+
+## Human source decomposition
+
+The exact normalized statement is reported immediately before equation (7) in
+Krishnapur–Lundberg–Ramachandran, which attributes the construction to
+Nazarov–Polterovich–Sodin, Section 6. The local source audit records the
+distinction: NPS supplies the construction/estimates, while KLR supplies the
+contract as used here. The clauses should be checked separately for whether
+they are direct source conclusions or require a translation of variables,
+strip, or asymptotic notation.
+
+No elementary proof of the construction is currently available in the
+repository. If it is formalized, the next human atoms are the NPS construction
+formula, convergence/entirety of its series, real-axis symmetry, strip bound,
+and real-axis asymptotic. Until those are supplied, A1 remains one attributed
+external leaf rather than an adapter to be reshaped.
+
+## Source records
+
+- KLR exact contract: `dependency-proofs/ENT/source-normalization.md`;
+- NPS provenance and equations (6.3)–(6.4):
+  `raw/references/nps-section-6-audit.md`;
+- archived source provenance: `raw/references/README.md`.
+
+## Acceptance test
+
+Either prove the construction bottom-up from the NPS formula, or import a
+formally verified theorem whose definitions and constants match all three
+clauses exactly. A source PDF or a compiled `KLRSource` record alone is not
+acceptance evidence.

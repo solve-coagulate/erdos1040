@@ -4,6 +4,11 @@
 
 reference
 
+## Evidence type
+
+`reference`: literature/context summary; individual claims require the
+listed paper records rather than this page alone.
+
 ## Content
 
 - Erdős Problem #1040 asks whether `mu(F)` is determined by transfinite diameter and whether `mu(F)=0` whenever transfinite diameter is at least one.

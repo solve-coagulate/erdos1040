@@ -4,6 +4,14 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the composite argument is written, but its
+Hahn–Banach, `L¹`/`L∞` duality, logarithmic-kernel integrability, and
+normalization leaves still require independent checks. The depth-first proof
+tree is
+[`l1-cone-separation-proof-tree.md`](../dependency-proofs/local-analytic/l1-cone-separation-proof-tree.md).
+
 ## Statement
 
 Let `L` be a compact planar set of finite area and put `X=L^1(L,dA)`.

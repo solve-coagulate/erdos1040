@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`definition`: terminology for the obstruction route; it does not prove that
+such measures exist or have the stated properties.
+
 ## Statement
 
 A probability measure lambda supported on L is called an obstruction if U^lambda(a) <= 0 for quasi-every a in K, after redefining on polar exceptional sets if necessary.

@@ -4,6 +4,14 @@
 
 proven
 
+## Evidence type
+
+`conditional-human-assembly`: the result depends on atomic measure
+approximation, local logarithmic `L¹` continuity, full-support ball
+positivity, bounded restriction densities, and diagonalization. Its
+depth-first proof tree is
+[`equilibrium-density-approximation-proof-tree.md`](../dependency-proofs/local-analytic/equilibrium-density-approximation-proof-tree.md).
+
 ## Statement
 
 Let `S` be a compact set, let `omega` be a finite positive measure with

@@ -4,6 +4,10 @@
 
 tentative
 
+## Evidence type
+
+`strategy-reference`: dependency navigation only; it is not an atomic theorem.
+
 ## Statement
 
 The capacity-one proof skeleton is organized as a chain of strategies: common-core, corridor deletion, obstruction-to-representation, L1 cone separation, exterior buffer, discretization, and area transfer.

@@ -4,6 +4,11 @@
 
 reference
 
+## Evidence type
+
+`reference`: statement of the review note's purpose, not mathematical proof
+evidence.
+
 ## Content
 
 The review note states that it is investigating Erdős Problem #1040 in the remaining difficult compact capacity-one case and that it is intended to help determine whether `mu(K)=0` can be proved for arbitrary compact `K` with `cap(K)=1`.

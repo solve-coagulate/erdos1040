@@ -4,6 +4,11 @@
 
 needs-check
 
+## Evidence type
+
+`source-required`: the paper citation is provenance; the exact theorem and
+its hypotheses have not been independently checked or imported.
+
 ## Statement
 
 There are absolute constants `c,C>0` such that, for all sufficiently large

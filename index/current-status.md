@@ -48,6 +48,26 @@ The PT3 subharmonic API target is separately specified in
 [`dependency-proofs/PT3/lean-api-draft.md`](../dependency-proofs/PT3/lean-api-draft.md);
 it explicitly excludes `+∞` and uses signed extended-real local integrability
 rather than applying the ordinary Bochner `L¹` API to `EReal`.
+The human proof atoms for this PT3 work are now separated under
+[`dependency-proofs/PT3/atoms/`](../dependency-proofs/PT3/atoms/): A3 local
+extended-real integrability, A3 addition, the A3/A14 logarithmic singleton
+witness, A4 area-nullness, and A5 finite-union closure. These are the current
+mathematical work queue; Lean staging does not upgrade their status.
+PT1 has now been decomposed in the same way under
+[`dependency-proofs/PT1/atoms/`](../dependency-proofs/PT1/atoms/) for A6
+filled-hull geometry and capacity invariance, A7 equilibrium/Frostman, and A9
+Green theory.
+PT2 is now decomposed under
+[`dependency-proofs/PT2/atoms/`](../dependency-proofs/PT2/atoms/) for A11
+harmonic measure, A12 one-pole balayage, and A13 shared exceptional-set
+finiteness.
+ENT is now decomposed under
+[`dependency-proofs/ENT/atoms/`](../dependency-proofs/ENT/atoms/) for A1’s
+source-required separator construction and A2’s local asymptotic consequence.
+The shared A10/A14/A15 work is decomposed under
+[`dependency-proofs/shared/atoms/`](../dependency-proofs/shared/atoms/) for
+kernel conversion, source finiteness, source-measure atomlessness, and
+polarity convention matching.
 PT1 and PT2 now also have field-by-field adapter contracts in their package
 directories, including totalization rules and the exact source-domain checks.
 PT1 now also has a dedicated source-import packet in
@@ -406,12 +426,14 @@ and realizes a harmonic-polynomial separator on the filled hull.
 
 ## Immediate next step
 
-The next implementation target is the genuine PT3 source theory: prove or
-formally import the local extended-real integrability, subharmonic-addition,
-and logarithmic-singleton theorems for the concrete `SubharmonicOn` core. The
-separator, finite exterior-circle realization, positive-potential construction,
-root approximation, and infimum conclusion now compile. The intended module
-order and scope are in
+The next mathematical target is the genuine PT3 source theory: write and
+close the human proof atoms for local extended-real integrability,
+subharmonic-addition, and the logarithmic-singleton theorem. Only after those
+leaves are locally proved or backed by a verified import should any Lean proof
+be written. The separator, finite exterior-circle realization,
+positive-potential construction, root approximation, and infimum conclusion
+that already compile are historical conditional/regression infrastructure.
+The bottom-up order and scope are in
 [`formalization/README.md`](../formalization/README.md) and
 [`index/lean-formalization-map.md`](lean-formalization-map.md).
 

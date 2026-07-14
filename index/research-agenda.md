@@ -44,24 +44,25 @@ definitions, and the proof-term axiom audit.
    more adapter or interface code.
 3. Create reusable proof atoms down to statements supported by Mathlib or a
    separately audited external theorem.
-4. Develop the atoms bottom-up in Lean, keeping source audits and local proofs
-   visibly separate.
+4. Prove the human atoms bottom-up first; only then formalize them in Lean
+   when their dependencies are genuinely local or formally verified.
 5. Keep PT1, PT2, PT3, and ENT in their own dependency packages; use the
    detailed handoff in [`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md).
 
-### Phase 2: formalize or attribute the dependency atoms and interfaces
+### Phase 2: close dependency atoms; formalize selectively
 
-For each A-item and then each of PT1, PT2, PT3, and ENT:
+For each A-item in the source/status ledger:
 
 1. State the exact mathematical theorem or lemma required by the proof.
 2. Decompose it into human proof atoms and identify the first genuinely
    external node.
 3. Compare its normalization, domain, exceptional sets, and finiteness
    hypotheses with the cited literature.
-4. Either prove each node in Lean, import a formally verified Lean result with clear
-   provenance, or retain it explicitly as an attributed conditional input.
-5. Record the result in an atom/investigation and update the dependency
-   package and audit register.
+4. Prove each node locally, or record an exact verified-import requirement or
+   blocker. Do not create a new Lean interface for an unresolved node.
+5. Formalize a node in Lean only after its human proof and dependencies are
+   closed, then record the result in an atom/investigation and update the
+   dependency audit.
 
 The current field-by-field checklist is
 [`index/lean-interface-correspondence.md`](lean-interface-correspondence.md).
@@ -69,11 +70,11 @@ It records that the PT1 probability and support fields now have the compact
 capacity-one hypotheses intended by the theorem and paper appendix; exact
 source correspondence remains to be completed.
 
-The separate human-proof and Lean staging workspaces are organized under
+The separate human-proof and historical Lean staging workspaces are organized under
 [`dependency-proofs/`](../dependency-proofs/) and
 `formalization/Formalization/EHP/Dependencies/`. Each dependency must be
-completed independently before an adapter is added to the unconditional
-theorem path.
+completed independently before any replacement of a conditional input is
+considered. No new adapter is a substitute for that completion.
 The refactored Lean boundary is now split into shared-kernel, PT3, PT1, PT2,
 ENT, and external-bundle draft modules; the module map is maintained in the
 dependency package README.
@@ -101,9 +102,9 @@ obligations are still explicit.
 
 Literature acceptance alone is not a Lean proof. A compiled adapter is not a
 proof of the cited source theorem. A completed unconditional formalization
-requires the relevant proof trees and interfaces to be proved or formally
-imported; until then, the correct status is “Lean-verified conditional
-theorem.”
+requires the relevant proof trees and their leaves to be proved or formally
+imported; the existing interfaces are only the frozen regression boundary.
+Until then, the correct status is “Lean-verified conditional theorem.”
 
 ### Phase 3: independent mathematical review
 

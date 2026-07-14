@@ -16,8 +16,9 @@ Each folder should contain:
 1. a source and normalization note;
 2. a proof plan with exact intermediate lemmas;
 3. investigations recording attempted arguments and failures;
-4. only then, a Lean implementation that constructs the corresponding
-boundary structure without `axiom`, `sorry`, or `admit`.
+4. only then, a Lean implementation of an individual closed local atom. Do
+   not construct a new boundary structure merely to package an unresolved
+   citation; the existing PT1/PT2/PT3/ENT boundary is frozen for regression.
 
 The shared interface migration is recorded in
 [`boundary-refactor.md`](boundary-refactor.md). It is part of the dependency
@@ -31,6 +32,8 @@ The complete remaining-assumption inventory is
 [`assumption-register.md`](assumption-register.md).
 The compact source-to-field ledger is
 [`source-theorem-ledger.md`](source-theorem-ledger.md).
+The complete A1–A15 proof-tree and leaf-closure matrix is
+[`atom-proof-tree-index.md`](atom-proof-tree-index.md).
 The theorem-versus-adapter field-usage classification is in
 [`field-usage-audit.md`](field-usage-audit.md).
 The field-by-field mapping from the current Lean records to those drafts is
@@ -54,6 +57,13 @@ its directly checked Lean proof draft.
 The A15 source-capacity/project-polar equivalence and named exceptional-set
 adapter are drafted in
 `formalization/Formalization/EHP/Dependencies/PolarConvention.lean.draft`.
+
+The shared human proof trees are
+[`shared/atoms/A10-source-finiteness-proof-tree.md`](shared/atoms/A10-source-finiteness-proof-tree.md),
+[`shared/atoms/A14-source-atomlessness-proof-tree.md`](shared/atoms/A14-source-atomlessness-proof-tree.md),
+and [`shared/atoms/A15-polar-convention-proof-tree.md`](shared/atoms/A15-polar-convention-proof-tree.md).
+They identify the first source leaves for componentwise finiteness,
+atomlessness, and polarity-convention equivalence.
 
 The current source-normalized drafts are:
 
