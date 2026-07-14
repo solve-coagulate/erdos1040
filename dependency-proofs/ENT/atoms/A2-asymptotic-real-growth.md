@@ -2,7 +2,7 @@
 
 ## Status
 
-`local-proof`
+`proven`
 
 This is independent of the ENT construction once A1 supplies its asymptotic
 clause. The source asymptotic itself remains A1 and is not being relabelled as
@@ -52,3 +52,18 @@ Prove the ratio-to-`atTop` theorem for the exact real/complex coercions used by
 the project. The proof must use real-part growth, not merely
 `‖E(x)‖ → ∞`, and must compile without an A1 source-contract parameter once
 its hypotheses are passed as ordinary theorem assumptions.
+
+## Lean proof
+
+[`A2AsymptoticRealGrowth.lean`](../../../formalization/Formalization/EHP/Dependencies/A2AsymptoticRealGrowth.lean)
+
+The theorem was checked narrowly with the repository-local pinned toolchain;
+the command exited successfully (`0`):
+
+```sh
+ELAN_HOME="$PWD/../.elan" \
+XDG_CACHE_HOME="$PWD/../.cache" \
+PATH="$ELAN_HOME/bin:$PATH" \
+../.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lake env lean \
+  Formalization/EHP/Dependencies/A2AsymptoticRealGrowth.lean
+```

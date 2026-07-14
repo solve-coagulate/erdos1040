@@ -1,16 +1,20 @@
 ---
 name: proof-loop
-description: Advance one selected mathematical dependency atom at a time by writing a local Lean proof, narrowly checking it with the repository toolchain, and stopping after one verified advancement. Use for bottom-up formalisation work; never use it to build whole interfaces or complete an entire A-item.
+description: Advance one selected mathematical dependency atom at a time by writing a local Lean proof, narrowly checking it with the repository toolchain, and completing a bounded batch of at most five verified advancements. Repeat the skill until the dependency or A-item is complete; never attempt the whole A-item in one batch.
 ---
 
 # One proof loop
 
-This skill performs exactly one Ralph-loop iteration for one selected
-dependency. It does not produce a broad research report or attempt to finish
-an entire A-item.
+This skill performs a bounded batch of up to five Ralph-loop iterations for
+one selected dependency. Each iteration handles only one atom or one precise
+source-decomposition step. Repeated batches are the intended way to complete
+the dependency or A-item; do not consume one fresh worker context per atom.
 
-Use `$lean-lake` for every Lean command. Apply both skills only to the selected
-dependency and atom.
+Use `$lean-lake` for every Lean command. Before the first check, read
+`skills/lean-lake/SKILL.md` directly if the skill is not automatically
+available. The exact skill name is `$lean-lake`, not `$lake-lean`; use the
+repository-local `.elan/bin/lake` command and environment specified there.
+Apply both skills only to the selected dependency and atom.
 
 ## Procedure
 
@@ -31,8 +35,10 @@ dependency and atom.
 8. Mark the atom `proven` only after the narrow check exits successfully. If
    it does not, use `needs-check` or `verification pending`; never claim that
    it compiled or was formally verified.
-9. Stop immediately. Do not continue to another atom, refactor neighbouring
-   interfaces, or write a roadmap.
+9. Count this as one completed advancement. If fewer than five advancements
+   have been completed in this batch, return to step 2 and select the next
+   smallest unresolved node. Otherwise stop. Do not refactor neighbouring
+   interfaces or write a roadmap.
 
 If the next node is cited from external mathematics, do not treat that
 citation as an import endpoint. First recover the exact source statement or
