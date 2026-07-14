@@ -1121,8 +1121,11 @@ theorem capacityOne_conditional_four_interfaces_draft
 The source contains no project-defined \texttt{axiom}, \texttt{sorry}, or
 \texttt{admit}.  The audit command
 \begin{verbatim}
+export ELAN_HOME="$PWD/.elan"
+export XDG_CACHE_HOME="$PWD/.cache"
+export PATH="$ELAN_HOME/bin:$PATH"
 cd formalization
-../.elan/bin/lake env lean Formalization/EHP/CapacityOneAudit.lean
+lake env lean Formalization/EHP/CapacityOneAudit.lean
 \end{verbatim}
 prints the theorem type, all four interface structures, and
 \begin{verbatim}

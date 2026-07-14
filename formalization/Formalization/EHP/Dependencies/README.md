@@ -37,8 +37,11 @@ materializes the required staging `.olean` files in ignored build directories.
 For a single manual audit, the underlying command is:
 
 ```sh
+export ELAN_HOME="$PWD/.elan"
+export XDG_CACHE_HOME="$PWD/.cache"
+export PATH="$ELAN_HOME/bin:$PATH"
 cd formalization
-../.elan/bin/lake env lean Formalization/EHP/Dependencies/Audit.lean
+lake env lean Formalization/EHP/Dependencies/Audit.lean
 ```
 
 This audit prints the canonical shared kernel, its componentwise finiteness

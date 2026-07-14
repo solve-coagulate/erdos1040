@@ -423,8 +423,11 @@ chain.  It does not contain a fully formalized unconditional theorem.
 The repository pins its Lean/mathlib environment and supplies the audit
 command
 \begin{verbatim}
+export ELAN_HOME="$PWD/.elan"
+export XDG_CACHE_HOME="$PWD/.cache"
+export PATH="$ELAN_HOME/bin:$PATH"
 cd formalization
-../.elan/bin/lake env lean Formalization/EHP/CapacityOneAudit.lean
+lake env lean Formalization/EHP/CapacityOneAudit.lean
 \end{verbatim}
 The theorem-first mathematical manuscript is in \texttt{main.tex}; this paper
 is \texttt{formalization.tex}.  Both use the shared bibliography
@@ -436,9 +439,9 @@ canonical source release.
 The formalization makes the local proof transitions and the remaining
 mathematical dependencies inspectable.  Its purpose is to increase confidence
 in the theorem-first argument and to prevent hidden assumptions from entering
-the proof.  The next formalization milestone is not merely another compiler
-repair: it is the independent validation or formal proof of the four external
-interfaces.
+the proof.  The immediate implementation target is the genuine PT3
+extended-real subharmonic source theory and polar-convention bridge, followed
+by the remaining PT1, PT2, and ENT source packages.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

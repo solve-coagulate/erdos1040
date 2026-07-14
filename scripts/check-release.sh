@@ -32,6 +32,25 @@ if [[ "$FINAL" == true ]]; then
     echo 'Final release check failed: CITATION.cff is missing.' >&2
     exit 1
   }
+  [[ -f RELEASE_NOTES.md ]] || {
+    echo 'Final release check failed: RELEASE_NOTES.md is missing.' >&2
+    exit 1
+  }
+  [[ -f RELEASE_VERIFICATION.md ]] || {
+    echo 'Final release check failed: RELEASE_VERIFICATION.md is missing.' >&2
+    exit 1
+  }
+  if grep -Eq 'release candidate|date pending|not yet eligible' \
+      RELEASE_NOTES.md RELEASE_VERIFICATION.md; then
+    echo 'Final release check failed: release-note or verification placeholders remain.' >&2
+    exit 1
+  fi
+  manifest_version="$(sed -n 's/^version = "\([^"]*\)"/\1/p' formalization/lakefile.toml)"
+  notes_version="$(sed -n 's/^# v\([^ ]*\).*/\1/p' RELEASE_NOTES.md)"
+  [[ -n "$manifest_version" && "$manifest_version" == "$notes_version" ]] || {
+    echo 'Final release check failed: release notes and Lean manifest versions differ.' >&2
+    exit 1
+  }
   if grep -q '\\today' paper/main.tex paper/formalization.tex; then
     echo 'Final release check failed: replace \\today with the fixed release date.' >&2
     exit 1
@@ -72,6 +91,7 @@ if [[ "$FINAL" == true ]]; then
     echo 'Final release check failed: the Git worktree is not clean.' >&2
     exit 1
   }
+  printf 'Verified release commit: %s\n' "$(git rev-parse HEAD)"
 fi
 
 printf '%s\n' 'Conditional release-candidate checks completed successfully.'

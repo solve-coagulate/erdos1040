@@ -21,7 +21,9 @@ assumptions are in
 [`dependency-proofs/assumption-register.md`](dependency-proofs/assumption-register.md).
 
 Release preparation and reproducibility instructions are in
-[`RELEASE.md`](RELEASE.md).
+[`RELEASE.md`](RELEASE.md). Draft `v0.1.0` release notes and the latest dated
+verification record are in [`RELEASE_NOTES.md`](RELEASE_NOTES.md) and
+[`RELEASE_VERIFICATION.md`](RELEASE_VERIFICATION.md).
 
 ## Start here
 

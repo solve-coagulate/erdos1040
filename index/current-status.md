@@ -433,7 +433,10 @@ conditional implication given those interfaces.
 The repository may be released as a conditional research artifact using the
 qualification "Lean-verified conditional reduction relative to PT1--PT3 and
 ENT." The reproducibility commands, required metadata decisions, and tagging
-checklist are maintained in [`RELEASE.md`](../RELEASE.md). A public tag must
+checklist are maintained in [`RELEASE.md`](../RELEASE.md). The proposed
+`v0.1.0` notes and latest dated candidate evidence are in
+[`RELEASE_NOTES.md`](../RELEASE_NOTES.md) and
+[`RELEASE_VERIFICATION.md`](../RELEASE_VERIFICATION.md). A public tag must
 not be created until the maintainer has selected a license and citation,
 chosen a version and fixed release date, run the final release check from a
 clean worktree, and confirmed that every public surface preserves the
