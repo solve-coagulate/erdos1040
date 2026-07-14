@@ -11,6 +11,31 @@ preserved as an integration test. New work on the difficult mathematics should
 proceed independently, from human-readable proof atoms down to Mathlib-level
 facts, and only then be migrated into the main theorem.
 
+## No-new-interface rule
+
+The existing PT1/PT2/PT3/ENT interfaces are frozen historical boundaries for
+the conditional theorem. Do not create new external Lean interfaces, enlarge
+existing records, or write adapters around an unproved citation as a way of
+making progress.
+
+For a new dependency, first write and check the human proof atom. Write Lean
+only once the atom is genuinely local and its dependencies are available in
+the repository or in an explicitly verified import. If the atom cannot yet be
+proved, record the exact blocker as `source-required`, `blocked`, or an open
+question. Do not encode the blocker as another interface.
+
+The working rule is:
+
+```text
+human proof atom
+  -> locally provable with available mathematics?
+       yes: formalize bottom-up in Lean
+       no: record the exact mathematical blocker
+```
+
+The current conditional theorem remains useful as a frozen regression artifact
+only. It must not dictate further interface construction.
+
 This responds to a process problem identified during review: much recent work
 improved Lean interfaces, adapters, staging modules, and axiom audits, but did
 not always expose the bottom-up proof structure needed to formalize PT1, PT2,
@@ -164,20 +189,21 @@ because an adapter compiles.
 
 1. Freeze the current conditional theorem and run it only as an integration
    regression test.
-2. Start with PT3, because its source surface is comparatively isolated and
+2. Do not add new Lean interfaces or widen existing external records.
+3. Start with PT3, because its source surface is comparatively isolated and
    its local consequences feed PT1 and PT2.
-3. Prove the concrete subharmonic atoms: local extended-real integrability,
+4. Prove the concrete subharmonic atoms: local extended-real integrability,
    addition of witnesses, and the logarithmic singleton witness.
-4. Promote the resulting polar-area and finite-union theorems into PT3.
-5. Develop A10, A14, and A15 as explicit shared packages rather than hiding
+5. Promote the resulting polar-area and finite-union theorems into PT3.
+6. Develop A10, A14, and A15 as local shared proofs rather than hiding
    them inside PT1/PT2 adapters.
-6. Develop PT1 from filled-hull geometry through capacity invariance,
+7. Develop PT1 from filled-hull geometry through capacity invariance,
    equilibrium/Frostman theory, and Green normalization.
-7. Develop PT2 from harmonic measure through the one-pole identity and the
+8. Develop PT2 from harmonic measure through the one-pole identity and the
    common exceptional-set conditions.
-8. Treat ENT separately: isolate the actual KLR/NPS construction, then prove
+9. Treat ENT separately: isolate the actual KLR/NPS construction, then prove
    the elementary asymptotic and separator consequences locally.
-9. Only after a package has a completed human proof and corresponding Lean
+10. Only after a package has a completed human proof and corresponding Lean
    atoms should it be migrated into the main theorem boundary.
 
 At every stage, record a blocker if a source theorem does not imply the exact

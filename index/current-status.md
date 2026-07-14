@@ -9,6 +9,11 @@ human-readable proof trees and reusable atoms, working bottom-up to
 Mathlib-supported facts. The full handoff is
 [`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md).
 
+The explicit rule is: no new external Lean interfaces, enlarged interface
+records, or citation adapters. First prove a dependency as a human atom using
+available mathematics; only then write its local Lean proof. If that cannot be
+done, record the exact blocker instead of encoding it as another interface.
+
 The repository has an internally audited **human proof candidate** and a
 compiled conditional Lean theorem for the arbitrary compact capacity-one
 theorem. It is not an independently refereed result or a claim of publication
