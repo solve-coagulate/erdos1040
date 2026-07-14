@@ -15,13 +15,11 @@ when Re z > 0 and |Im z| >= pi/2, and satisfies E(x) ~ exp(exp(x)) as real x
 tends to plus infinity. It also records a Taylor coefficient estimate used
 by KLR's quantitative construction.
 
-The underlying NPS article cited by KLR is now archived locally as
-`raw/references/nazarov-polterovich-sodin-2005.pdf`; its provenance, DOI, and
-SHA-256 are recorded in `raw/references/README.md`. The local copy is an audit
-resource, not a formal proof import.
-The precise comparison is recorded in
-`raw/references/nps-section-6-audit.md`: NPS supplies the construction and
+The underlying NPS article cited by KLR supplies the construction and
 estimates (6.3)--(6.4), while KLR supplies the exact normalized ENT statement.
+The curated comparison and recursive proof dossier are recorded in
+[`investigations/2026-07-15-source-proof-tree.md`](investigations/2026-07-15-source-proof-tree.md)
+and [`index/source-bibliography.md`](../../index/source-bibliography.md).
 The adapter does not silently identify those two source statements.
 
 The current Lean interface uses the first two analytic properties and the

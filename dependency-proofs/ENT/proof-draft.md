@@ -13,16 +13,15 @@ result. KLR attributes the construction to Nazarov--Polterovich--Sodin,
 in KLR is recorded for provenance but is not silently added to the current
 boundary because the conditional theorem does not use it.
 
-The cited NPS version is archived at
-`raw/references/nazarov-polterovich-sodin-2005.pdf`; the archive records its
-DOI and hash. This preserves the exact provenance used by the adapter without
-turning the PDF into an unexamined formal import.
-The archived KLR TeX source explicitly states the three active source clauses:
+The curated NPS/KLR provenance and recursive source dossier are linked from
+`source-normalization.md`; this preserves attribution without treating a
+source document as an unexamined formal import.
+The KLR source explicitly states the three active source clauses:
 `E` is real on the real line, `|E(z)| ≤ c_1` on the right-half-plane strip,
 and `E(x) \sim e^{e^x}` on the real axis. The source comparison is separated in
-`raw/references/nps-section-6-audit.md`: NPS equations (6.3)--(6.4) establish
-the construction provenance, while the exact real-axis and translated-strip
-contract remains the KLR statement used as the adapter input.
+the source dossier: NPS equations (6.3)--(6.4) establish the construction
+provenance, while the exact real-axis and translated-strip contract remains
+the KLR statement used as the adapter input.
 
 ## Source contract
 

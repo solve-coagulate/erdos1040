@@ -34,7 +34,11 @@ dependency and atom.
 9. Stop immediately. Do not continue to another atom, refactor neighbouring
    interfaces, or write a roadmap.
 
-If no local atom can be written, record one precise decomposition or blocker
-and stop. A citation alone is not progress. One small Lean proof with a
-successful narrow check is the desired unit of progress; full-project
-compilation is a separate activity.
+If the next node is cited from external mathematics, do not treat that
+citation as an import endpoint. First recover the exact source statement or
+construction into a curated repository record, then decompose it into smaller
+human proof atoms and continue the loop on the first locally provable child.
+Only record a blocker when the source statement or the next proof obligation
+cannot currently be recovered or meaningfully decomposed. A citation alone is
+not progress. One small Lean proof with a successful narrow check is the
+desired unit of progress; full-project compilation is a separate activity.

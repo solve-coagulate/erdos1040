@@ -26,7 +26,11 @@ The working library is the curated record in `atoms/`, `strategies/`, `failed-ap
 - Keep strategy pages separate from claim pages.
 - Update the index when the structure or status changes in a meaningful way.
 - Start new work from `index/research-agenda.md`, then read the linked atom, strategy, and failure records before attempting a proof.
-- Record each substantive new attempt in `investigations/` using its template. An investigation is a reasoning trail, not an atomic claim.
+- Record each substantive new attempt in an `investigations/` directory using
+  its template. End-to-end EHP research belongs in the top-level
+  `investigations/`; source decomposition and proof work for a dependency
+  belongs under `dependency-proofs/<package>/investigations/`. An
+  investigation is a reasoning trail, not an atomic claim.
 - End an investigation by promoting durable output to an atom, failure record, or open question, or by recording its exact blocker as inconclusive.
 
 ## Suggested status labels
@@ -48,6 +52,21 @@ For files in `investigations/`, use `in-progress` or `inconclusive` when no math
 - Use `index/source-bibliography.md` for source provenance names instead of raw-file links.
 - Use `index/pdf-extraction.md` for the local PDF text extraction workflow.
 - Use `scripts/extract-pdf-text.py` when you need to extract text from a PDF.
+
+## Repository-local skills
+
+Codex may not discover skills under this repository automatically. Before
+starting a task, inspect `./skills/` for a matching local skill and read its
+`SKILL.md` when the task fits. The current local skills are:
+
+- [`skills/lean-lake/SKILL.md`](skills/lean-lake/SKILL.md) for the pinned
+  repository-local Lean/Elan/Lake toolchain and narrow file checks;
+- [`skills/proof-loop/SKILL.md`](skills/proof-loop/SKILL.md) for one-atom,
+  bottom-up formalization iterations.
+
+Use the exact skill names `$lean-lake` and `$proof-loop`; do not substitute
+`$lake-lean` or a global Lean workflow. The skill instructions are part of the
+repository workflow, not optional background documentation.
 
 ## Current focus
 

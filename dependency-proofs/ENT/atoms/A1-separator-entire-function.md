@@ -2,7 +2,7 @@
 
 ## Status
 
-`source-required`
+`source-needed-for-decomposition`
 
 This is the remaining genuine ENT source obligation. The repository has
 matched the KLR contract to its NPS provenance, but has not proved or
@@ -42,13 +42,13 @@ external leaf rather than an adapter to be reshaped.
 ## Source records
 
 - KLR exact contract: `dependency-proofs/ENT/source-normalization.md`;
-- NPS provenance and equations (6.3)–(6.4):
-  `raw/references/nps-section-6-audit.md`;
-- archived source provenance: `raw/references/README.md`.
+- NPS construction and recursive source dossier:
+  [`../investigations/2026-07-15-source-proof-tree.md`](../investigations/2026-07-15-source-proof-tree.md);
+- curated bibliography and provenance:
+  [`../../../index/source-bibliography.md`](../../../index/source-bibliography.md).
 
 ## Acceptance test
 
-Either prove the construction bottom-up from the NPS formula, or import a
-formally verified theorem whose definitions and constants match all three
-clauses exactly. A source PDF or a compiled `KLRSource` record alone is not
-acceptance evidence.
+Prove the construction bottom-up from the recovered NPS formula. A source
+reference, an opaque formal import, or a compiled `KLRSource` record alone is
+not acceptance evidence.

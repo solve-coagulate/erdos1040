@@ -31,8 +31,11 @@ The exact source boundary and proof order are recorded in
 [`implementation-proof-draft.md`](implementation-proof-draft.md).
 
 The bottom-up human atoms are now separated under [`atoms/`](atoms/): A1 the
-separator construction itself, which remains source-required, and A2 the
-local ratio-to-positive-real-growth consequence. The staged ENT source and
+separator construction itself, which remains source-needed-for-decomposition,
+and A2 the local ratio-to-positive-real-growth consequence. ENT-specific
+source audits and reasoning trails belong under
+[`investigations/`](investigations/), not the top-level EHP investigation
+directory. The staged ENT source and
 adapter modules remain conditional audit artifacts until A1 is proved or
 formally imported.
 
@@ -43,14 +46,17 @@ eigenfunctions*, Section 6 (arXiv:math/0402412; DOI
 10.1353/ajm.2005.0030). Norm divergence must not be substituted for positive
 real-part divergence.
 
-The NPS source cited there is archived in
-`raw/references/nazarov-polterovich-sodin-2005.pdf`, with its hash and DOI in
-`raw/references/README.md`.
+The curated NPS/KLR provenance is maintained through
+[`index/source-bibliography.md`](../../index/source-bibliography.md) and
+[`source-normalization.md`](source-normalization.md). Retired source archives
+are not working references.
 
 No ENT mathematical implementation is currently claimed; the source package
 and adapter wiring have been directly checked.
 
 A1 is recursively decomposed in
-[`atoms/A1-separator-entire-function-proof-tree.md`](atoms/A1-separator-entire-function-proof-tree.md).
-Its unresolved leaves are construction convergence, the translated strip
-estimate, and the real-axis asymptotic remainder.
+[`atoms/A1-separator-entire-function-proof-tree.md`](atoms/A1-separator-entire-function-proof-tree.md),
+with the current source dossier in
+[`investigations/2026-07-15-source-proof-tree.md`](investigations/2026-07-15-source-proof-tree.md).
+Its unresolved leaves are the Cauchy-transform construction, translated strip
+estimate, real symmetry, and real-axis asymptotic remainder.

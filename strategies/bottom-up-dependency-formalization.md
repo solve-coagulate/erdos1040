@@ -18,19 +18,24 @@ the conditional theorem. Do not create new external Lean interfaces, enlarge
 existing records, or write adapters around an unproved citation as a way of
 making progress.
 
-For a new dependency, first write and check the human proof atom. Write Lean
-only once the atom is genuinely local and its dependencies are available in
-the repository or in an explicitly verified import. If the atom cannot yet be
-proved, record the exact blocker as `source-required`, `blocked`, or an open
-question. Do not encode the blocker as another interface.
+For a new dependency, first write and check the human proof atom. If a needed
+atom is cited externally, recover the exact source statement and decompose it
+into smaller human atoms; do not treat an opaque verified import as the
+endpoint. Write Lean only once the selected atom is genuinely local and its
+children are available in the repository. If the source or its proof cannot
+yet be recovered, record the exact blocker as `source-needed-for-decomposition`,
+`blocked`, or an open question. Do not encode the blocker as another
+interface.
 
 The working rule is:
 
 ```text
-human proof atom
-  -> locally provable with available mathematics?
-       yes: formalize bottom-up in Lean
-       no: record the exact mathematical blocker
+source citation or imported theorem
+  -> recover exact statement and definitions
+  -> recursively decompose its proof into human atoms
+  -> locally provable leaf with available mathematics?
+       yes: formalize that leaf bottom-up in Lean
+       no: record the exact source-recovery or mathematical blocker
 ```
 
 The current conditional theorem remains useful as a frozen regression artifact
@@ -57,8 +62,9 @@ entire-function package.
 
 These are not global Lean axioms. They are explicit records passed to the
 conditional theorem, which is the correct packaging for an integration test.
-They are nevertheless mathematical assumptions until their fields are proved
-or formally imported.
+They are nevertheless mathematical assumptions until their fields are rebuilt
+from atomized local proofs. A source theorem may be used as provenance while
+decomposing it, but an opaque imported theorem is not completion evidence.
 
 ## Proof-tree rule
 
@@ -75,15 +81,15 @@ published source or proposed source theorem
 ```
 
 An atom must not consist only of “this follows from Saff/Ransford/KLR.” It
-must contain a local proof, identify a smaller external theorem, or be marked
-explicitly as an unresolved source obligation. Each atom records:
+must contain a local proof, recursively identify smaller proof atoms, or be
+marked explicitly as a source-recovery blocker. Each atom records:
 
 1. exact statement and quantifiers;
 2. definitions, signs, normalizations, and domain hypotheses;
 3. the human proof or precise external theorem still required;
 4. dependencies on other atoms;
 5. the intended Lean declaration or file;
-6. status: `proven`, `needs-check`, `source-required`, `blocked`, or
+6. status: `proven`, `needs-check`, `source-needed-for-decomposition`, `blocked`, or
    `superseded`;
 7. an acceptance test, such as a special case, normalization check, or
    `#print axioms` result.
@@ -144,8 +150,9 @@ The current A-item crosswalk is [`dependency-proofs/atom-source-status-audit.md`
 2. assign an evidence type (`local-proof`, `source-derived`,
    `conditional-assembly`, `historical`, or `failed-route`);
 3. make the status agree with the evidence (`proven` only for a supplied
-   proof or verified import; otherwise use `needs-check`, `source-required`,
-   `tentative`, `open`, `failed`, or `superseded`);
+   local proof and successful narrow Lean check; otherwise use `needs-check`,
+   `source-needed-for-decomposition`, `tentative`, `open`, `failed`, or
+   `superseded`);
 4. replace bibliography-only source descriptions with direct links to the
    human proof, investigation, Lean declaration, or exact external theorem;
 5. update `index/claim-index.md`, `index/source-coverage.md`, and
@@ -221,7 +228,8 @@ Report these achievements separately:
 - human proof written;
 - local elementary lemma proved;
 - Lean atom compiled without project axioms or `sorryAx`;
-- source theorem formally imported or proved in Lean;
+- source theorem fully decomposed into proof atoms and those atoms proved in
+  Lean;
 - dependency package integrated into the main theorem.
 
 The current repository has achieved many local-lemma and integration

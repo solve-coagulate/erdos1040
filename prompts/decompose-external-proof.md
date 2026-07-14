@@ -74,8 +74,10 @@ For every node and child:
    enough to identify it, with page/equation/theorem references;
 5. check that the source actually supplies the required hypotheses and
    conclusion, including translations of variables and normalisations;
-6. stop at the first genuinely external leaf and record precisely what must
-   be imported or proved.
+6. do not stop merely because a node is cited. Recover the source statement,
+   turn it into a repository-local proof record, and decompose it further.
+   Stop only at a genuinely inaccessible source or a precise mathematical
+   mismatch, and record that blocker.
 
 Do not call a source theorem “proved” because its statement is plausible or
 because an adapter type-checks. Do not use `axiom`, `sorry`, `admit`, or
@@ -107,7 +109,7 @@ variable translation, normalisation/sign changes, and any missing hypothesis.
 
 ### 3. Depth-first proof tree
 
-Give numbered nodes. Mark each node `local`, `source-required`, `needs-check`,
+Give numbered nodes. Mark each node `local`, `source-needed-for-decomposition`, `needs-check`,
 or `blocked`. Include dependencies and the first unresolved leaf on every
 branch. Separate construction, entirety/convergence, real symmetry, strip
 boundedness, and real asymptotics.
@@ -127,15 +129,19 @@ List every leaf with one of these outcomes:
 - `closed-local`: human proof complete and Lean proof supplied;
 - `existing-local`: already proved in the repository, with a direct link;
 - `decompose-further`: not yet a leaf; list the next children;
-- `source-required`: exact external theorem or construction still needed;
+- `source-needed-for-decomposition`: exact source statement or construction
+  still needs to be recovered and decomposed;
 - `blocked`: source or mathematical mismatch prevents progress.
 
-### 6. Source-import dossier
+### 6. Source dossier and recursive decomposition
 
-For every external leaf, provide the exact cited result, definitions,
-hypotheses, conclusion, page/equation/theorem reference, and the evidence
-needed for a verified import. If the source uses a construction indirectly,
-trace it back to the construction rather than citing only KLR's restatement.
+For every source-dependent node, provide the exact cited result, definitions,
+hypotheses, conclusion, page/equation/theorem reference, and a decomposition
+of that result into smaller proof atoms. If the source uses a construction
+indirectly, trace it back to the construction rather than treating the
+restatement as an import endpoint. A verified external theorem may be recorded
+as provenance, but it does not replace decomposing the theorem into atoms for
+this workflow.
 
 ### 7. Counterchecks
 

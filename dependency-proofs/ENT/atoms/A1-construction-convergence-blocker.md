@@ -2,21 +2,23 @@
 
 ## Status
 
-`source-required`
+`needs-check`
 
 ## Precise blocker
 
-The next non-wrapper node in the A1 proof tree is to prove that the
-Nazarov--Polterovich--Sodin separator construction converges locally uniformly
-on every compact subset of `ℂ`, and hence defines an entire function. The
-repository records the construction's provenance and target contract, but does
-not contain the construction formula together with coefficient or term bounds
-that would establish compact-uniform convergence, nor a formally verified
-import of that result.
+The exact NPS construction has now been recovered from Section 6.1, pp.
+25--26 of the archived PDF and recorded in the A1 source dossier. It is not
+yet a closed leaf: the source invokes the Cauchy-transform/`∂̄` identity and
+the boundedness of the transform with “readily follows” estimates. Those
+analytic facts must be split into local lemmas before a Lean proof can begin.
 
-Consequently, no local Lean proof can be written from the current hypotheses
-without introducing an unsupported source theorem or an interface. The next
-advance requires the exact NPS formula and verified convergence estimates.
+This is not permission to import the whole NPS result as an opaque theorem.
+The next children are: construction of a conjugation-symmetric cutoff; decay
+and absolute integrability of the layer integral; the Cauchy-transform
+`∂̄` identity; boundedness of `u`; and the resulting entirety, strip estimate,
+and real-axis asymptotic. The source formula is a finite-area integral, not a
+series, so “local uniform convergence of a series” is not the correct first
+leaf.
 
 ## Source records
 
@@ -24,7 +26,9 @@ advance requires the exact NPS formula and verified convergence estimates.
 - [`A1 separator atom`](A1-separator-entire-function.md)
 - [`ENT source normalisation`](../source-normalization.md)
 - [`source theorem ledger`](../../source-theorem-ledger.md)
+- [`A1 source dossier and recursive audit`](../investigations/2026-07-15-source-proof-tree.md)
 
 ## Verification
 
-No Lean check was run: this node is source-required and has no proof file.
+No Lean check was run: this node is a source-recovery/decomposition task and
+has no proof file yet.

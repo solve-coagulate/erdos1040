@@ -30,16 +30,41 @@ Leaves/source obligation:
 - exact KLR-to-project variable translation;
 - proof that the translated constant is finite and nonnegative.
 
-### 2. Prove the series/function is entire
+### 2. Recover and prove the NPS Cauchy-transform construction
 
-If the construction is given by a series or limit of entire functions:
+NPS §6.1, pp. 25--26, defines `Π'`, `Π''`, a smooth cutoff `χ`,
+
+```text
+u(z) = (1/π) ∬_{Π''\Π'} exp(exp ζ) ∂̄χ(ζ)/(z−ζ) dA(ζ),
+E(z) = χ(z) exp(exp z) − u(z).
+```
+
+The source states `∂̄u = exp(exp z)∂̄χ`, hence `E` is entire, and says that
+`u` is bounded because `|exp(exp ζ)|=exp(e^x cos y)` decays rapidly in the
+layer. This is a finite-area integral construction, not a power-series leaf.
+
+Children:
+
+1. construct a conjugation-symmetric cutoff with bounded `∂̄χ`;
+2. prove a layer majorant and local integrability of the Cauchy kernel;
+3. prove the normalized Cauchy-transform `∂̄` identity;
+4. prove uniform boundedness of `u`.
+
+Only after these children are closed can one apply the analytic regularity
+theorem to obtain entirety. The exact recursive audit is in
+[`2026-07-15-source-proof-tree.md`](../investigations/2026-07-15-source-proof-tree.md).
+
+The former series-oriented decomposition is retained only as a later,
+separate leaf for NPS’s Taylor coefficient estimate, which is not part of A1.
+
+If a construction is instead given by a series or limit of entire functions:
 
 1. Prove local uniform convergence on every compact subset of `ℂ`.
 2. Apply the Weierstrass theorem to obtain an entire limit.
 3. If the source uses products, prove nonvanishing/convergence conditions
    required by the product theorem instead.
 
-Leaves/source obligation:
+Leaves/source obligation for that separate quantitative route:
 
 - coefficient or term bounds sufficient for compact-uniform convergence;
 - the exact complex-analysis convergence theorem used;
@@ -96,9 +121,10 @@ growth from the ratio asymptotic by its independent elementary proof.
 
 ## Honest status
 
-`source-required`.
+`source-needed-for-decomposition`.
 
 The contract translation and A2 consequence are local bookkeeping. The
-construction's convergence, strip estimate, and asymptotic remainder are the
-unresolved source leaves. A source PDF or a compiled source record is not
-acceptance evidence without these checks or a verified import.
+construction's Cauchy-transform identity, boundedness, symmetry, strip
+estimate, and asymptotic remainder still require recursive proof atoms. The
+curated source dossier is provenance and decomposition input, not acceptance
+evidence or an opaque import.
