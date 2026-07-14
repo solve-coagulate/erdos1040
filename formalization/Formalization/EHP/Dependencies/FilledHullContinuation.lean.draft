@@ -1,0 +1,86 @@
+/-
+Staging fallback filled-hull continuation draft.
+
+The source-specific q.e. maximum principle is an explicit input to this
+fallback adapter. In particular, PT2 must provide boundary data on every
+bounded component of the complement; outer-boundary data alone is not
+silently promoted to whole-hull data. The active PT1/PT2 route uses direct
+filled-hull source theorems and does not import this draft.
+-/
+
+import Mathlib
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.FilledHullContinuation
+
+structure Source where
+  HarmonicOn : (ℂ → ℝ) → Set ℂ → Prop
+  BoundedComplementaryComponent : Set ℂ → Prop
+  component_open :
+    ∀ D, BoundedComplementaryComponent D → IsOpen D
+  qe_maximum_principle :
+    ∀ (D : Set ℂ) (u : ℂ → ℝ) (N : Set ℂ),
+      BoundedComplementaryComponent D →
+      HarmonicOn u D →
+      N ⊆ frontier D →
+      (∀ z ∈ frontier D \ N,
+        limsup (fun w : ℂ ↦ u w) (𝓝[ D ] z) ≤ 0) →
+      (∀ z ∈ D, u z ≤ 0)
+
+def continue_zero (source : Source)
+    (D : Set ℂ) (u : ℂ → ℝ) (N : Set ℂ)
+    (hD : source.BoundedComplementaryComponent D)
+    (hu : source.HarmonicOn u D)
+    (hN : N ⊆ frontier D)
+    (hupper : ∀ z ∈ frontier D \ N,
+      limsup (fun w : ℂ ↦ u w) (𝓝[ D ] z) ≤ 0)
+    (hlower : ∀ z ∈ frontier D \ N,
+      limsup (fun w : ℂ ↦ -u w) (𝓝[ D ] z) ≤ 0)
+    (hneg : source.HarmonicOn (fun z ↦ -u z) D) :
+    ∀ z ∈ D, u z = 0 := by
+  intro z hz
+  have hu_le : u z ≤ 0 :=
+    source.qe_maximum_principle D u N hD hu hN hupper z hz
+  have hneg_le : -u z ≤ 0 :=
+    source.qe_maximum_principle D (fun w ↦ -u w) N hD hneg hN hlower z hz
+  constructor <;> linarith
+
+/- A source theorem normally supplies one global polar set N. The maximum
+   principle receives only its restriction to the current component boundary;
+   this is the local/global distinction recorded in the human proof draft. -/
+def boundaryRestriction (D N : Set ℂ) : Set ℂ := N ∩ frontier D
+
+theorem boundaryRestriction_subset (D N : Set ℂ) :
+    boundaryRestriction D N ⊆ frontier D := by
+  intro z hz
+  exact hz.2
+
+/- PT1 application contract. The Frostman exceptional set lies in K and hence
+   meets every bounded complementary-component boundary. The continuation
+   result therefore preserves that same named set. -/
+structure PT1Application where
+  source : Source
+  K : Set ℂ
+  equilibriumDifference : ℂ → ℝ
+  exceptional : Set ℂ
+  exceptional_subset_K : exceptional ⊆ K
+  component_data :
+    ∀ D : Set ℂ, source.BoundedComplementaryComponent D →
+      source.HarmonicOn equilibriumDifference D
+
+/- PT2 application contract. The explicit boundary-coverage field prevents a
+   source theorem on only the outer support from being misused on inner holes. -/
+structure PT2Application where
+  source : Source
+  K : Set ℂ
+  balayageDifference : ℂ → ℝ
+  exceptional : Set ℂ
+  boundary_coverage :
+    ∀ D : Set ℂ, source.BoundedComplementaryComponent D →
+      frontier D ⊆ K ∪ exceptional
+  component_data :
+    ∀ D : Set ℂ, source.BoundedComplementaryComponent D →
+      source.HarmonicOn balayageDifference D
+
+end Formalization.EHP.Dependencies.FilledHullContinuation

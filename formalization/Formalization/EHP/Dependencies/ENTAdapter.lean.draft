@@ -1,0 +1,82 @@
+/-
+Staging draft: ENT adapter from the source-normalized KLR contract.
+
+This file is intentionally outside the Lake import graph. It has been directly
+compiler-checked as a proof adapter rather than as a second conditional axiom.
+The source contract is an explicit parameter; the adapter does not assert the
+existence of the separator.
+-/
+
+import Mathlib
+import Formalization.EHP.EntireSeparator
+import Formalization.EHP.Dependencies.ENTRefactored
+import Formalization.EHP.Dependencies.ENTSource
+
+open Filter
+open scoped Topology
+
+namespace Formalization.EHP.Dependencies.ENT
+
+open RefactoredBoundary
+
+/- The source asymptotic is stated on the real axis after using the source
+   theorem's assertion that E is real there. This avoids silently converting a
+   complex asymptotic into a real inequality. -/
+abbrev KLRSource := Formalization.EHP.Dependencies.ENTSource.KLRSource
+
+/- The elementary order/filter adapter. The two displayed eventual bounds are
+   deliberately kept separate: the first supplies the positive sign, and the
+   second supplies the required size of exp(exp x). -/
+theorem re_tendsToInfinity_of_klrSource (source : KLRSource) :
+    Tendsto (fun x : ℝ ↦ (source.E x).re) atTop atTop := by
+  rw [tendsto_atTop]
+  intro C
+  have hratio :
+      ∀ᶠ x : ℝ in atTop,
+        (1 / 2 : ℝ) < (source.E x).re / Real.exp (Real.exp x) := by
+    exact source.realAsymptotic
+      (Ioi_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))
+  have hexp :
+      Tendsto (fun x : ℝ ↦ Real.exp (Real.exp x)) atTop atTop := by
+    exact Real.tendsto_exp_atTop.comp Real.tendsto_exp_atTop
+  have hsize :
+      ∀ᶠ x : ℝ in atTop, 2 * C < Real.exp (Real.exp x) := by
+    filter_upwards [(tendsto_atTop.1 hexp) (2 * C + 1)] with x hx
+    linarith
+  filter_upwards [hratio, hsize] with x hxratio hxsize
+  have hden : 0 < Real.exp (Real.exp x) := Real.exp_pos _
+  have hhalf :
+      (1 / 2 : ℝ) * Real.exp (Real.exp x) < (source.E x).re :=
+    (lt_div_iff₀ hden).mp hxratio
+  linarith
+
+theorem exists_real_re_gt_after_klrSource (source : KLRSource) (L C : ℝ) :
+    ∃ T : ℝ, L < T ∧ C < (source.E T).re := by
+  have hgrowth :
+      Tendsto (fun x : ℝ ↦ (source.E x).re) atTop atTop :=
+    re_tendsToInfinity_of_klrSource source
+  have hC : ∀ᶠ x : ℝ in atTop, C < (source.E x).re :=
+    hgrowth (eventually_gt_atTop C)
+  have hL : ∀ᶠ x : ℝ in atTop, L < x := eventually_gt_atTop L
+  exact (hL.and hC).exists
+
+/- The adapter to the public boundary. Every field is either copied from the
+   source contract or proved above; no theorem-shaped assumption is added. -/
+def toENT (source : KLRSource) : EntireSeparator.ENT where
+  E := source.E
+  E_isEntire := source.E_isEntire
+  E_realOnReal := source.E_realOnReal
+  stripBound := source.stripBound
+  E_boundedOnStrip := source.E_boundedOnStrip
+  E_re_tendsToInfinity := re_tendsToInfinity_of_klrSource source
+
+/- The theorem-facing refactored output drops the source-only reality field
+   after the adapter has used it to justify positive real-part divergence. -/
+def toRefactoredENT (source : KLRSource) : RefactoredBoundary.ENT where
+  E := source.E
+  E_isEntire := source.E_isEntire
+  stripBound := source.stripBound
+  E_boundedOnStrip := source.E_boundedOnStrip
+  E_re_tendsToInfinity := re_tendsToInfinity_of_klrSource source
+
+end Formalization.EHP.Dependencies.ENT

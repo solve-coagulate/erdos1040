@@ -1,0 +1,51 @@
+/-
+PT1 equilibrium/Green source contract.
+
+The geometry and capacity maps are parameters here. This module contains only
+the classical equilibrium and exterior Green assertions needed by the PT1
+adapter, with positive-capacity source hypotheses visible on every field. The
+adapter specializes the resulting `log(capacity)` identities to capacity one.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.PT1Refactored
+import Formalization.EHP.Dependencies.PT1Geometry
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PT1Equilibrium
+
+open RefactoredBoundary
+
+structure Source
+    (pt3 : PT3)
+    (kernel : PotentialKernel)
+    (geometry : PT1Geometry.Source)
+    (capacity : Set ℂ → ℝ) where
+  equilibriumMeasureOf : Set ℂ → Measure ℂ
+  equilibriumMeasureOf_isProbability :
+    ∀ E : Set ℂ, IsCompact E → 0 < capacity E →
+      IsProbabilityMeasure (equilibriumMeasureOf E)
+  equilibriumMeasureOf_supportedOnOuterBoundary :
+    ∀ E : Set ℂ, IsCompact E → 0 < capacity E →
+      equilibriumMeasureOf E (frontier (geometry.exterior E))ᶜ = 0
+  greenFunction : Set ℂ → ℂ → ℝ
+  greenFunction_pos_on_filledHull :
+    ∀ K : Set ℂ, IsCompact K → 0 < capacity K →
+      ∀ z : ℂ, z ∉ geometry.filledHull K → 0 < greenFunction K z
+  greenFunction_continuousOn_filledHull_compl :
+    ∀ K : Set ℂ, IsCompact K → 0 < capacity K →
+      ContinuousOn (greenFunction K) (geometry.filledHull K)ᶜ
+  equilibriumPotentialWitness :
+    ∀ E : Set ℂ, IsCompact E → 0 < capacity E →
+      ExtendedQEPotentialWitness pt3.isPolar (equilibriumMeasureOf E)
+        E (kernel.extendedLogPotential (equilibriumMeasureOf E))
+        (fun _ ↦ (Real.log (capacity E) : EReal))
+  equilibriumExteriorIdentity :
+    ∀ K : Set ℂ, IsCompact K → 0 < capacity K →
+      ∀ z : ℂ, z ∈ (geometry.filledHull K)ᶜ →
+        kernel.extendedLogPotential
+            (equilibriumMeasureOf (geometry.filledHull K)) z =
+          ((Real.log (capacity K) + greenFunction K z : ℝ) : EReal)
+
+end Formalization.EHP.Dependencies.PT1Equilibrium

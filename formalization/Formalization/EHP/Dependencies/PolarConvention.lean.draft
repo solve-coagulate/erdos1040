@@ -1,0 +1,104 @@
+/-
+Staging polar-convention adapter draft.
+
+The project predicate is defined through a nontrivial extended-real
+subharmonic witness.  Sources may instead define quasi-everywhere by outer
+logarithmic capacity zero.  The adapter must prove both directions of the
+equivalence before importing any source exceptional set.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.PT3Refactored
+import Formalization.EHP.Dependencies.PotentialKernelIntegrability
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PolarConvention
+
+open RefactoredBoundary
+open PotentialKernelIntegrability
+
+def SourceCapacityZero (capOuter : Set ℂ → ℝ) (S : Set ℂ) : Prop :=
+  capOuter S = 0
+
+structure Source (pt3 : PT3) where
+  capOuter : Set ℂ → ℝ
+  sourceIsPolar : Set ℂ → Prop
+  polar_implies_capacity_zero :
+    ∀ S : Set ℂ, sourceIsPolar S → SourceCapacityZero capOuter S
+  capacity_zero_implies_polar :
+    ∀ S : Set ℂ, SourceCapacityZero capOuter S → sourceIsPolar S
+  sourcePolar_iff_projectPolar :
+    ∀ S : Set ℂ, sourceIsPolar S ↔ pt3.isPolar S
+
+theorem source_isPolar_iff_capacity_zero
+    {pt3 : PT3} (source : Source pt3) (S : Set ℂ) :
+    source.sourceIsPolar S ↔ SourceCapacityZero source.capOuter S := by
+  constructor
+  · exact source.polar_implies_capacity_zero S
+  · exact source.capacity_zero_implies_polar S
+
+/- A source q.e. statement must retain one exceptional set for the identity,
+   canonical kernel finiteness, and atomlessness.  Real integrability and the
+   EReal/Bochner conversion are derived by the shared local kernel bridge. -/
+structure SourceExtendedQEWitness
+    {pt3 : PT3} (source : Source pt3)
+    (μ : Measure ℂ)
+    (domain : Set ℂ)
+    (target : ℂ → EReal) where
+  exceptional : Set ℂ
+  exceptional_capacity_zero :
+    SourceCapacityZero source.capOuter exceptional
+  extended_identity_off_exceptional :
+    ∀ z : ℂ, z ∈ domain \ exceptional →
+      RefactoredBoundary.extendedLogPotential μ z = target z
+  kernel_integrals_finite_off_exceptional :
+    ∀ z : ℂ, z ∈ domain \ exceptional →
+      RefactoredBoundary.logKernelFinite μ z
+  atomless_off_exceptional :
+    ∀ z : ℂ, z ∈ domain \ exceptional →
+      μ {z} = 0
+
+def SourceExtendedQEWitness.toExtendedWitness
+    {pt3 : PT3} {source : Source pt3}
+    {μ : Measure ℂ}
+    {domain : Set ℂ}
+    {target : ℂ → EReal}
+    (witness : SourceExtendedQEWitness source μ domain target) :
+    RefactoredBoundary.ExtendedQEPotentialWitness pt3.isPolar μ domain
+      (RefactoredBoundary.extendedLogPotential μ) target where
+  exceptional := witness.exceptional
+  exceptional_isPolar := by
+    have h_source : source.sourceIsPolar witness.exceptional :=
+      source.capacity_zero_implies_polar _ witness.exceptional_capacity_zero
+    exact (source.sourcePolar_iff_projectPolar _).mp h_source
+  extended_identity_off_exceptional :=
+    witness.extended_identity_off_exceptional
+  kernel_integrals_finite_off_exceptional :=
+    witness.kernel_integrals_finite_off_exceptional
+  atomless_off_exceptional :=
+    witness.atomless_off_exceptional
+
+def SourceExtendedQEWitness.toProjectWitness
+    {pt3 : PT3} {source : Source pt3}
+    {μ : Measure ℂ}
+    {domain : Set ℂ}
+    {target : ℂ → EReal}
+    (witness : SourceExtendedQEWitness source μ domain target) :
+    RefactoredBoundary.QEPotentialWitness pt3.isPolar μ domain
+      (RefactoredBoundary.extendedLogPotential μ) target := by
+  exact extendedWitness_to_realWitness
+    witness.toExtendedWitness
+
+/- This named theorem is the final source/project convention boundary. -/
+theorem source_qe_to_project_witness
+    {pt3 : PT3} (source : Source pt3)
+    {μ : Measure ℂ}
+    {domain : Set ℂ}
+    {target : ℂ → EReal}
+    (witness : SourceExtendedQEWitness source μ domain target) :
+    Nonempty (RefactoredBoundary.QEPotentialWitness pt3.isPolar μ domain
+      (RefactoredBoundary.extendedLogPotential μ) target) := by
+  exact ⟨witness.toProjectWitness⟩
+
+end Formalization.EHP.Dependencies.PolarConvention

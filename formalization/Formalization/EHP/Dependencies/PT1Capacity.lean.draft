@@ -1,0 +1,28 @@
+/-
+PT1 capacity staging package.
+
+This module separates logarithmic-capacity invariance from the elementary
+filled-hull topology and from equilibrium/Green theory. The equality in
+`capacity_filledHull` is a classical source theorem; this file records its
+exact guarded interface and does not manufacture a capacity function.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.PT1Geometry
+
+namespace Formalization.EHP.Dependencies.PT1Capacity
+
+structure Source (geometry : PT1Geometry.Source) where
+  capacity : Set ℂ → ℝ
+  capacity_filledHull :
+    ∀ K : Set ℂ, IsCompact K →
+      capacity (geometry.filledHull K) = capacity K
+
+theorem Source.capacity_filledHull_eq_one
+    (source : Source geometry) (K : Set ℂ)
+    (hK : IsCompact K) (hcap : source.capacity K = 1) :
+    source.capacity (geometry.filledHull K) = 1 := by
+  rw [source.capacity_filledHull K hK]
+  exact hcap
+
+end Formalization.EHP.Dependencies.PT1Capacity

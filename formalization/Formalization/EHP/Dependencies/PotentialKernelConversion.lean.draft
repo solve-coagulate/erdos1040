@@ -1,0 +1,150 @@
+/-
+Staging shared kernel-conversion draft.
+
+The classical logarithmic kernel is extended-real at its singularity.  The
+current theorem-facing code uses a real Bochner integral instead, so this
+adapter must be proved before a source q.e. identity is represented by the
+real-valued PT1/PT2 fields.  The local conversion lemmas are directly
+checked; genuine source-potential semantics remain external.
+-/
+
+import Mathlib
+import Formalization.EHP.LogPotential
+import Formalization.EHP.Dependencies.RefactoredKernel
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PotentialKernelConversion
+
+open RefactoredBoundary
+
+noncomputable section
+
+def coeLogKernel (z w : ℂ) : EReal :=
+  (Real.log ‖z - w‖ : EReal)
+
+/- This is the local analytic bridge. The current mathlib checkout supplies
+   EReal measurability, Bochner integration over `ℝ`, and nonnegative
+   `lintegral`, but not a signed EReal measure integral. The definition below
+   builds one from positive and negative parts. The API fields are the local
+   theorems still to be proved about that definition; they are not global
+   assumptions about the EHP. -/
+structure SignedERealIntegralAPI where
+  congr_ae :
+    ∀ {f g : ℂ → EReal} {μ : Measure ℂ},
+      f =ᵐ[μ] g → signedERealIntegral f μ = signedERealIntegral g μ
+  coe_integral_of_integrable :
+    ∀ (f : ℂ → ℝ) (μ : Measure ℂ), Integrable f μ →
+      signedERealIntegral (fun w ↦ (f w : EReal)) μ =
+        ((∫ w, f w ∂μ : ℝ) : EReal)
+
+/- The first part of the local implementation is purely measure-theoretic.
+   It is worth recording it separately because PT1 and PT2 must use the same
+   a.e. congruence theorem, including at the logarithmic singularity. -/
+theorem signedERealIntegral_congr_ae
+    {f g : ℂ → EReal} {μ : Measure ℂ}
+    (h : f =ᵐ[μ] g) :
+    signedERealIntegral f μ = signedERealIntegral g μ := by
+  unfold signedERealIntegral
+  have hpos :
+      (∫⁻ w, (f w).toENNReal ∂μ) = ∫⁻ w, (g w).toENNReal ∂μ := by
+    simpa only [Function.comp_apply] using
+      (lintegral_congr_ae (h.fun_comp (fun x : EReal ↦ x.toENNReal)))
+  have hneg :
+      (∫⁻ w, (-f w).toENNReal ∂μ) = ∫⁻ w, (-g w).toENNReal ∂μ := by
+    simpa only [Function.comp_apply] using
+      (lintegral_congr_ae (h.fun_comp (fun x : EReal ↦ (-x).toENNReal)))
+  rw [hpos, hneg]
+
+/- This is the complete positive/negative-part proof of the real coercion
+   theorem.  The draft deliberately uses `max f 0` and `max (-f) 0`, rather
+   than any pointwise convention for `Real.log 0`.  The two max-functions are
+   integrable by domination by `‖f‖`; the two nonnegative lintegrals are then
+   converted by `ofReal_integral_eq_lintegral_ofReal`. -/
+theorem signedERealIntegral_coe_integral_of_integrable
+    (f : ℂ → ℝ) (μ : Measure ℂ) (hfi : Integrable f μ) :
+    signedERealIntegral (fun w ↦ (f w : EReal)) μ =
+      ((∫ w, f w ∂μ : ℝ) : EReal) := by
+  let fpos : ℂ → ℝ := fun w ↦ max (f w) 0
+  let fneg : ℂ → ℝ := fun w ↦ max (-f w) 0
+  have hpos : Integrable fpos μ := by
+    simpa [fpos] using hfi.pos_part
+  have hneg : Integrable fneg μ := by
+    simpa [fneg] using hfi.neg_part
+  have hpos_nonneg : 0 ≤ᵐ[μ] fpos :=
+    Filter.Eventually.of_forall (fun w ↦ le_max_right _ _)
+  have hneg_nonneg : 0 ≤ᵐ[μ] fneg :=
+    Filter.Eventually.of_forall (fun w ↦ le_max_right _ _)
+  have hpos_lintegral :
+      ∫⁻ w, ENNReal.ofReal (fpos w) ∂μ =
+        ENNReal.ofReal (∫ w, fpos w ∂μ) := by
+    exact (ofReal_integral_eq_lintegral_ofReal hpos hpos_nonneg).symm
+  have hneg_lintegral :
+      ∫⁻ w, ENNReal.ofReal (fneg w) ∂μ =
+        ENNReal.ofReal (∫ w, fneg w ∂μ) := by
+    exact (ofReal_integral_eq_lintegral_ofReal hneg hneg_nonneg).symm
+  have hpos_kernel :
+      (fun w ↦ ((f w : EReal).toENNReal)) =ᵐ[μ]
+        (fun w ↦ ENNReal.ofReal (fpos w)) := by
+    filter_upwards [] with w
+    simp [fpos, ENNReal.ofReal_max]
+  have hneg_kernel :
+      (fun w ↦ ((-(f w : EReal)).toENNReal)) =ᵐ[μ]
+        (fun w ↦ ENNReal.ofReal (fneg w)) := by
+    filter_upwards [] with w
+    simp [fneg, ENNReal.ofReal_max]
+  have hdecomp :
+      (∫ w, fpos w ∂μ) - (∫ w, fneg w ∂μ) = ∫ w, f w ∂μ := by
+    rw [← integral_sub hpos hneg]
+    congr 1
+    funext w
+    dsimp [fpos, fneg]
+    by_cases hw : 0 ≤ f w
+    · rw [max_eq_left hw, max_eq_right (neg_nonpos.mpr hw)]
+      ring
+    · have hw' : f w ≤ 0 := le_of_not_ge hw
+      rw [max_eq_right hw', max_eq_left (neg_nonneg.mpr hw')]
+      ring
+  unfold signedERealIntegral
+  rw [lintegral_congr_ae hpos_kernel, lintegral_congr_ae hneg_kernel,
+    hpos_lintegral, hneg_lintegral]
+  have hpos_integral : 0 ≤ ∫ w, fpos w ∂μ :=
+    integral_nonneg_of_ae hpos_nonneg
+  have hneg_integral : 0 ≤ ∫ w, fneg w ∂μ :=
+    integral_nonneg_of_ae hneg_nonneg
+  simpa only [EReal.coe_ennreal_ofReal, max_eq_left hpos_integral,
+    max_eq_left hneg_integral, EReal.coe_sub] using congrArg
+    (fun x : ℝ ↦ (x : EReal)) hdecomp
+
+/- This constructor is intentionally a draft rather than part of the Lake
+   graph.  Once the exact coercion simplifications above are checked, both
+   fields of the shared API are discharged by local measure theory, with no
+   PT1/PT2 theorem hidden in the constructor. -/
+theorem signedERealIntegralAPI_draft : SignedERealIntegralAPI where
+  congr_ae := signedERealIntegral_congr_ae
+  coe_integral_of_integrable := signedERealIntegral_coe_integral_of_integrable
+
+theorem logKernelE_ae_eq_coeLogKernel
+    {μ : Measure ℂ} {z : ℂ}
+    (h_atom : μ {z} = 0) :
+    logKernelE z =ᵐ[μ] coeLogKernel z := by
+  have h_off : ∀ᵐ w ∂μ, w ≠ z := by
+    /- The measurable exceptional set is exactly the singleton `{z}`. -/
+    simpa only [ae_iff, not_ne_iff, Set.setOf_eq_eq_singleton] using h_atom
+  filter_upwards [h_off] with w hw
+  simp [logKernelE, coeLogKernel, hw]
+
+theorem extendedLogPotential_eq_coe_logPotential
+    (api : SignedERealIntegralAPI)
+    {μ : Measure ℂ} {z : ℂ}
+    (h_atom : μ {z} = 0)
+    (h_integrable : Integrable (fun w : ℂ ↦ Real.log ‖z - w‖) μ) :
+    extendedLogPotential μ z =
+      (logPotential μ z : EReal) := by
+  rw [extendedLogPotential, api.congr_ae (logKernelE_ae_eq_coeLogKernel h_atom)]
+  exact api.coe_integral_of_integrable
+    (fun w : ℂ ↦ Real.log ‖z - w‖) μ h_integrable
+
+end
+
+end Formalization.EHP.Dependencies.PotentialKernelConversion

@@ -1,11 +1,18 @@
 # Lean Interface Correspondence Audit
 
-Status: `needs-check` (2026-07-13)
+Status: `needs-check` (legacy table; refactored staging audited 2026-07-14)
 
 This page is the field-by-field audit boundary for the conditional theorem.
 It records the actual Lean declarations, their intended mathematical meaning,
 and candidate literature sources to compare. A citation here is provenance,
 not a claim that the result has already been translated and proved in Lean.
+
+The target and tables below describe the historical compiled boundary used by
+the conditional theorem. The current separate dependency boundary is printed
+by `formalization/Formalization/EHP/Dependencies/Audit.lean`; its source and
+adapter records are the authoritative signatures for future migration. This
+distinction is intentional: the conditional theorem has not been silently
+rewired to unproved refactored source contracts.
 
 ## Target boundary
 
@@ -38,8 +45,10 @@ not construct the bundle.
 Module: `Formalization/EHP/CapacityGreen.lean`.
 
 Candidate source: Saff, *Logarithmic Potential Theory with Applications to
-Approximation Theory*, Theorem 1.12 and the following Green-function
-discussion. Exact theorem-to-field matching remains open.
+Approximation Theory*, Definition 1.8, Theorem 1.9 and its outer-boundary
+discussion, Theorem 1.12, and Definition 3.4/equation (3.1). The active route
+applies Frostman directly to `filledHull K`, so no continuation theorem is
+required; the separate continuation contract is fallback-only.
 
 | Lean field | Intended assertion | Current audit status |
 | --- | --- | --- |
@@ -55,15 +64,13 @@ discussion. Exact theorem-to-field matching remains open.
 | `greenFunction` | Green function at infinity | Interface field. |
 | `greenDomain` | Exterior domain used by the identity | Interface field. |
 | `greenDomain_eq_filledHull_compl` | Green domain equals the filled-hull complement | Interface field; domain currently all sets. |
-| `greenDomain_subset_compl` | Green domain lies outside `K` | Interface field; domain currently all sets. |
+| `greenDomain_subset_compl` | Green domain lies outside `K` | Legacy-only field; removed from the refactored PT1 boundary as a local consequence. |
 | `greenFunction_pos_on_compl` | Strict positivity in the exterior | Requires compact capacity-one `K`; source matching remains open. |
 | `greenFunction_continuousOn_compl` | Exterior continuity | Requires compact capacity-one `K`; source matching remains open. |
-| `equilibriumPotential_qe` | `U^{ω_K}=0` q.e. on `K` | Corrected boundary: requires `IsCompact K` and `capacity K = 1`. |
-| `equilibriumPotential_filledHull_qe` | `U^{ω_K}=0` q.e. on the filled hull | Corrected boundary: requires compactness and capacity one. |
-| `equilibriumPotential_filledHull_qe_integrable` | Kernel integrability off the selected polar set | Corrected boundary: requires compactness and capacity one. |
-| `equilibriumPotential_eq_green` | `U^{ω_K}=g_K` in the exterior | Corrected boundary: requires compactness and capacity one. |
+| `equilibriumPotentialWitness` | One named extended-real q.e. witness for `U^{ω_K}=0` on the filled hull, including explicit finiteness | Refactored source field: requires compact `K` and `capacity K = 1`; shared conversion supplies the real representation. |
+| `equilibriumExteriorIdentity` | `U^{ω_K}=g_K` in the exterior | Refactored field: requires compact capacity-one `K`; source matching remains open. |
 
-The capacity-one hypotheses on the last four fields are deliberate. With the
+The capacity-one hypotheses on the witness and exterior identity are deliberate. With the
 convention `U^μ(z) = ∫ log |z-w| dμ(w)`, the general equilibrium constant is
 `log cap(K)`; the zero-potential and zero-constant Green identities are only
 the capacity-one specialization. The Lean domain issue is now corrected;
@@ -80,9 +87,10 @@ ENT for the mathematical problem.
 
 Module: `Formalization/EHP/GreenBalayage.lean`.
 
-Candidate sources: Saff--Totik, *Logarithmic Potentials with External Fields*,
-Theorem II.4.4, p. 115; Pritsker, *Small polynomials with integer
-coefficients*, equation (5.11). Exact hypotheses, boundary convention, and
+Candidate sources: Saff, equations (3.14)--(3.16), together with
+Saff--Totik, *Logarithmic Potentials with External Fields*, Theorem II.4.4,
+p. 115; Pritsker, *Small polynomials with integer coefficients*, equation
+(5.11) as a normalization cross-check. Exact source hypotheses and
 exceptional-set identification remain to be checked.
 
 | Lean field | Intended assertion | Current audit status |
@@ -90,9 +98,9 @@ exceptional-set identification remain to be checked.
 | `harmonicMeasure` | Exterior harmonic measure for a pole `a` | Interface field. |
 | `harmonicMeasure_isProbability` | Harmonic measure is a probability | Requires compact capacity-one `K` and an exterior pole. Source matching open. |
 | `harmonicMeasure_supportedOnK` | Swept measure is supported on `K` | Requires compact capacity-one `K` and an exterior pole. Boundary identification open. |
-| `balayagePotential_qe` | `U^{ω_a}(z)=log|z-a|-g_K(a)` q.e. on the filled hull | Requires compact capacity-one `K` and an exterior pole. Sign and domain review open. |
-| `balayagePotential_qe_integrable` | Kernel integrability off the selected polar set | Same compact/capacity/pole hypotheses; source matching open. |
-| `finitePolarUnion` | Finite unions of polar sets are polar | Interface field used to combine exceptional sets. Source/proof status open. |
+| `balayagePotential` | One named extended-real q.e. witness for `U^{ω_a}(z)=log|z-a|-g_K(a)` on the filled hull, including explicit finiteness | Refactored source field: supplied by `PT2Balayage.Source`; shared conversion supplies the real representation. |
+| legacy `balayagePotential_qe` and separate integrability fields | Same identity split across historical fields | Legacy-only boundary; replaced by the single witness record in the refactored package. |
+| `finitePolarUnion` | Finite unions of polar sets are polar | Refactored ownership is PT3; the legacy PT2 field is retained only for migration. |
 
 ## PT3: polar sets and area
 
@@ -126,7 +134,59 @@ statement and the Lean growth/strip hypotheses require direct comparison.
 
 1. For every row above, record an exact source theorem/lemma or a local Lean
    proof, including normalization conversions and all domain hypotheses.
-2. Re-run `CapacityOneAudit.lean` after any boundary change and update the
-   theorem-first and formalization papers from this page.
+2. Re-run `CapacityOneAudit.lean` for legacy changes and
+   `scripts/audit-lean-dependencies.sh` for refactored staging changes; update
+   the theorem-first and formalization papers from the corresponding audit.
 3. Keep the final theorem labelled conditional until all four interfaces are
    proved or formally imported with attribution.
+
+## High-priority semantic blockers before an adapter
+
+The package drafts in `dependency-proofs/` identified three issues that are
+stronger than ordinary theorem-name or syntax gaps:
+
+1. The PT1 and PT2 q.e. identity fields, componentwise kernel finiteness, and
+   atomlessness must bind the same exceptional set. The refactored
+   `ExtendedQEPotentialWitness` now enforces this at the Lean boundary; the
+   remaining task is to verify that each cited source theorem supplies the
+   bundled witness. See
+   [`dependency-proofs/boundary-refactor.md`](../dependency-proofs/boundary-refactor.md).
+2. `LogPotential.lean` currently defines a total real-valued Bochner integral
+   using `Real.log ‖z-w‖`. Classical logarithmic potentials are extended-real
+   and equal `-∞` at a kernel singularity. A formal adapter must prove the
+   conversion under explicit integrability/non-atomicity hypotheses or move
+   the PT1/PT2 boundary to an extended-real potential. The identity
+   `Real.log 0 = 0` is not an acceptable semantic conversion.
+3. The conversion also needs null mass at the kernel singularity (or a direct
+   extended-real source identity); finite total mass and Bochner integrability
+   alone do not provide that fact. This is tracked as A14 in the assumption
+   register.
+4. The shared PT3 `isPolar` predicate must be proved equivalent to the source
+   notion of polar/q.e. exceptional set for every imported PT1/PT2 result.
+   Shared field names do not establish that equivalence; it is tracked as A15.
+
+These blockers do not alter the four-interface conditional theorem's stated
+type. They determine what must be proved before a source theorem can be
+plugged in as a mathematically faithful implementation.
+
+The historical compiled PT2 declaration had a structural issue: its
+`harmonicMeasure` did not depend on the PT1 value whose filled hull and Green
+function appear in the same fields. The refactored staging boundary resolves
+this by indexing `PT2` and its source packages by the selected PT3/PT1/kernel
+values.
+
+The refactored boundary moves finite-polar-union
+closure into PT3 and indexes PT2 by the selected PT3/PT1 pair. It remains
+outside the Lake import graph until the source obligations are resolved.
+
+`PotentialTheory.lean` is a legacy wrapper layer, not a fifth dependency. Its
+duplicate theorem record must be removed from the final import path when the
+refactored boundary is wired in. The redundant ENT norm-growth field has
+already been removed from the active ENT boundary.
+
+The shared real/extended logarithmic-potential conversion, including the
+required null-singleton condition at the kernel singularity, is tracked in
+[`dependency-proofs/potential-kernel-conversion.md`](../dependency-proofs/potential-kernel-conversion.md).
+
+The compact field-level cross-reference is maintained in
+[`dependency-proofs/field-audit.md`](../dependency-proofs/field-audit.md).

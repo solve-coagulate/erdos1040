@@ -2,9 +2,11 @@
 
 ## Target
 
-Construct a `GreenBalayage.PT2 isPolar` value whose probability, support,
-balayage-potential, integrability, and finite-polar-union fields all have the
-compact capacity-one and exterior-pole hypotheses used by the proof.
+Construct the PT2 value whose probability, support, balayage-potential, and
+integrability fields have the compact capacity-one and exterior-pole
+hypotheses used by the proof. In the final refactored boundary, finite-polar-
+union closure is supplied by the selected PT3 package rather than duplicated
+inside PT2; the legacy record still carries that field locally.
 
 ## Proof work packages
 
@@ -16,7 +18,35 @@ compact capacity-one and exterior-pole hypotheses used by the proof.
    set.
 5. Prove the finite union closure needed by the finite-circle superposition.
 
-Candidate sources are Saff--Totik, Theorem II.4.4, and Pritsker, equation
-(5.11). Exact source-to-field conversion remains open.
+The complete source-dependent derivation is in [`proof-draft.md`](proof-draft.md),
+and the indexed constructor target is in
+[`adapter-contract.md`](adapter-contract.md). The exact source-domain check for
+the active route is recorded in [`saff-balayage-audit.md`](saff-balayage-audit.md).
+The active source route uses Saff’s unbounded-domain balayage formulas
+(3.14)--(3.16), whose q.e. domain is the complement of the exterior component,
+namely the whole filled hull. The shared continuation lemma in
+[`../PT1/filled-hull-continuation.md`](../PT1/filled-hull-continuation.md) is
+retained only as a fallback for weaker source formulations.
+PT2 must also be tied to the selected PT1 geometry before its source adapter
+is written; otherwise `harmonicMeasure` is incorrectly independent of the
+filled hull and Green function used in its own fields. The shared migration is
+in [`../boundary-refactor.md`](../boundary-refactor.md).
 
-No PT2 implementation is currently claimed.
+The Lean staging now separates the source obligations into
+`PT2HarmonicMeasure.lean.draft` (probability and outer-boundary support) and
+`PT2Balayage.lean.draft` (the named one-pole q.e. potential witness). The
+`PT2Adapter.lean.draft` constructor consumes both packages explicitly.
+The harmonic-measure source is indexed by the selected PT1 value; the kernel
+appears only as an inherited implicit index and is not an independent
+harmonic-measure assumption.
+The Lean-shaped construction order and named-witness boundary are recorded in
+[`implementation-proof-draft.md`](implementation-proof-draft.md).
+
+Saff’s equations (3.14)--(3.16) are the active source for the unbounded-domain
+one-pole identity and the mass/support facts. Saff--Totik, Theorem II.4.4,
+and Pritsker, equation (5.11), remain normalization and notation
+cross-checks. Exact hypotheses, the shared exceptional-set integrability
+conversion, and the source/project polarity match remain open.
+
+No PT2 mathematical implementation is currently claimed; the source
+decomposition and adapter wiring have been directly checked.

@@ -1,0 +1,83 @@
+/-
+PT1 geometric staging package.
+
+This module proves the compactness consequence needed by PT1 from the exact
+topological facts about the filled hull: closedness and containment in a
+closed disk.  Capacity invariance and all equilibrium/Green assertions stay
+outside this local theorem.
+-/
+
+import Mathlib
+
+namespace Formalization.EHP.Dependencies.PT1Geometry
+
+structure Source where
+  exterior : Set ℂ → Set ℂ
+  filledHull : Set ℂ → Set ℂ
+  filledHull_eq_exterior_compl :
+    ∀ K : Set ℂ, filledHull K = (exterior K)ᶜ
+  exterior_filledHull_eq :
+    ∀ K : Set ℂ, IsCompact K →
+      exterior (filledHull K) = exterior K
+  outerBoundary_subset_frontier :
+    ∀ K : Set ℂ, IsCompact K →
+      frontier (exterior K) ⊆ frontier K
+  exterior_isOpen :
+    ∀ K : Set ℂ, IsCompact K → IsOpen (exterior K)
+  exterior_isConnected :
+    ∀ K : Set ℂ, IsCompact K → IsConnected (exterior K)
+  exterior_subset_compl :
+    ∀ K : Set ℂ, exterior K ⊆ Kᶜ
+  filledHull_isClosed :
+    ∀ K : Set ℂ, IsCompact K → IsClosed (filledHull K)
+  filledHull_subset_closedBall :
+    ∀ K : Set ℂ, IsCompact K →
+      ∃ R : ℝ, filledHull K ⊆ Metric.closedBall (0 : ℂ) R
+  filledHull_sdiff_subset_interior :
+    ∀ K : Set ℂ, IsCompact K →
+      filledHull K \ K ⊆ interior (filledHull K)
+
+theorem filledHull_isCompact (source : Source)
+    (K : Set ℂ) (hK : IsCompact K) :
+    IsCompact (source.filledHull K) := by
+  rcases source.filledHull_subset_closedBall K hK with ⟨R, hR⟩
+  exact Metric.isCompact_of_isClosed_isBounded
+    (source.filledHull_isClosed K hK)
+    (Metric.isBounded_closedBall.subset hR)
+
+theorem exterior_eq_filledHull_compl (source : Source) (K : Set ℂ) :
+    source.exterior K = (source.filledHull K)ᶜ := by
+  rw [source.filledHull_eq_exterior_compl K]
+  simp
+
+theorem exterior_contains_closedBall_compl (source : Source)
+    (K : Set ℂ) (hK : IsCompact K) :
+    ∃ R : ℝ, (Metric.closedBall (0 : ℂ) R)ᶜ ⊆ source.exterior K := by
+  rcases source.filledHull_subset_closedBall K hK with ⟨R, hR⟩
+  refine ⟨R, ?_⟩
+  intro z hz
+  have hzH : z ∉ source.filledHull K := by
+    intro hzH
+    exact hz (hR hzH)
+  have hzExtCompl : z ∈ (source.filledHull K)ᶜ := hzH
+  rw [source.filledHull_eq_exterior_compl K] at hzExtCompl
+  simpa using hzExtCompl
+
+theorem subset_filledHull' (source : Source) (K : Set ℂ) :
+    K ⊆ source.filledHull K :=
+  by
+    rw [source.filledHull_eq_exterior_compl K]
+    intro z hzK hzExterior
+    exact source.exterior_subset_compl K hzExterior hzK
+
+theorem frontier_filledHull_subset (source : Source)
+    (K : Set ℂ) (hK : IsCompact K) :
+    frontier (source.filledHull K) ⊆ K := by
+  intro z hz
+  by_contra hzk
+  have hzH : z ∈ source.filledHull K :=
+    (source.filledHull_isClosed K hK).frontier_subset hz
+  have hzInterior := source.filledHull_sdiff_subset_interior K hK ⟨hzH, hzk⟩
+  exact ((mem_interior_iff_notMem_frontier hzH).mp hzInterior) hz
+
+end Formalization.EHP.Dependencies.PT1Geometry

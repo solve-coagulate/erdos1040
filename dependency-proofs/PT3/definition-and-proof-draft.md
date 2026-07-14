@@ -31,15 +31,31 @@ the plane is a countable union of compact disks, area(S) = 0.
 
 ## Finite-union closure
 
-If S and T are polar, the standard closure theorem for polar sets says that
-S union T is polar. In the witness formulation this is obtained from a
-suitable regularized sum of the two subharmonic witnesses, or directly from
-the standard capacity characterization. The proof must preserve the
+If S and T are polar, choose nontrivial subharmonic witnesses u and v. Their
+sum is subharmonic once a common point where both are finite is exhibited; the
+local-integrability/finite-a.e. theorem supplies such a point. The set S union
+T lies in the minus-infinity locus of u+v. The proof must preserve the
 non-identically-minus-infinity condition.
 
 Finite-union closure belongs in PT2 because the main interface uses it to
 combine finitely many one-pole exceptional sets. PT3 supplies the shared
 predicate and the area-null theorem.
+
+## Singleton witness for A14
+
+For every `a ∈ ℂ`, define the extended-real function
+
+```text
+u_a(z) = -∞                         if z=a,
+        log |z-a|                   otherwise.
+```
+
+The standard logarithmic-kernel lemma says that `u_a` is subharmonic on the
+plane in the extended-real sense and never takes `+∞`. It is not identically
+`-∞`, since `u_a(a+1)=0`. Its `-∞` locus contains `{a}` (indeed it equals
+`{a}`), so `{a}` is polar. This is a local PT3 theorem and therefore removes
+the singleton-polar assertion from the harmonic-measure source contract; the
+remaining A14 input is only polar-set invisibility of the source measure.
 
 ## Lean work packages
 

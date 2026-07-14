@@ -1,0 +1,16 @@
+/-
+Staging refactored-boundary index.
+
+The definitions are intentionally split into auditable modules:
+
+* `RefactoredKernel.lean.draft`: shared potential and named q.e. witness;
+* `PT3Refactored.lean.draft`: shared polarity, area, and finite unions;
+* `PT1Refactored.lean.draft`: capacity, hull, equilibrium, and Green data;
+* `PT2Refactored.lean.draft`: selected-PT1 exterior balayage;
+* `ENTRefactored.lean.draft`: separator output;
+* `ExternalBundle.lean.draft`: the final four-package bundle.
+
+This index is not imported by the current conditional theorem and is not
+compiler evidence. The imports shown in the leaf drafts are the intended
+module graph once the draft files are materialized as Lean sources.
+-/

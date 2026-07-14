@@ -1,0 +1,90 @@
+/-
+Staging atomlessness draft for the PT1/PT2 logarithmic singularity audit.
+
+Finite total mass is not enough to make a measure atomless.  The two source
+routes below expose the actual facts needed by the conversion theorem: finite
+logarithmic energy for equilibrium measures, and polar-set invisibility for
+exterior harmonic measures.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.RefactoredKernel
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.Atomlessness
+
+open RefactoredBoundary
+
+noncomputable def logEnergyKernel (z w : ℂ) : EReal :=
+  if z = w then ⊤ else (-(Real.log ‖z - w‖) : EReal)
+
+noncomputable def energyPotential (μ : Measure ℂ) (z : ℂ) : EReal :=
+  signedERealIntegral (logEnergyKernel z) μ
+
+noncomputable def logarithmicEnergy (μ : Measure ℂ) : EReal :=
+  signedERealIntegral (energyPotential μ) μ
+
+structure FiniteLogEnergy (μ : Measure ℂ) : Prop where
+  innerNegativeFinite :
+    ∀ a : ℂ,
+      (∫⁻ w, (-(logEnergyKernel a w)).toENNReal ∂μ) ≠ ⊤
+  outerPositiveFinite :
+    (∫⁻ z, (energyPotential μ z).toENNReal ∂μ) ≠ ⊤
+  outerNegativeFinite :
+    (∫⁻ z, (-(energyPotential μ z)).toENNReal ∂μ) ≠ ⊤
+  total_ne_top : logarithmicEnergy μ ≠ ⊤
+  total_ne_bot : logarithmicEnergy μ ≠ ⊥
+
+def Atomless (μ : Measure ℂ) : Prop :=
+  ∀ a : ℂ, μ {a} = 0
+
+/- The source theorem is the finite-energy statement for the canonical
+   logarithmic energy above. The diagonal lemma is the local measure-theoretic
+   consequence of its singular kernel: a positive atom puts positive product
+   mass on `(a,a)`, where the energy kernel is `+∞`. It is kept as a named
+   theorem contract until the signed EReal product-integral API is implemented. -/
+structure FiniteEnergySource where
+  capacity : Set ℂ → ℝ
+  equilibriumMeasure : Set ℂ → Measure ℂ
+  finiteLogEnergy :
+    ∀ K : Set ℂ, IsCompact K → capacity K = 1 →
+      FiniteLogEnergy (equilibriumMeasure K)
+  positiveAtom_forces_infiniteEnergy :
+    ∀ (μ : Measure ℂ) (a : ℂ), FiniteLogEnergy μ → 0 < μ {a} →
+      logarithmicEnergy μ = ⊤
+
+theorem equilibrium_atomless
+    (source : FiniteEnergySource)
+    {K : Set ℂ} (hK : IsCompact K) (hcap : source.capacity K = 1) :
+    Atomless (source.equilibriumMeasure K) := by
+  intro a
+  by_contra h_atom
+  have h_positive : 0 < source.equilibriumMeasure K {a} := by
+    exact lt_of_le_of_ne bot_le (Ne.symm h_atom)
+  have h_top := source.positiveAtom_forces_infiniteEnergy
+    (source.equilibriumMeasure K) a
+    (source.finiteLogEnergy K hK hcap) h_positive
+  exact (source.finiteLogEnergy K hK hcap).total_ne_top h_top
+
+/- The harmonic-measure route uses the already shared PT3 predicate.  The
+   singleton witness is elementary (`log |z-a|`) but belongs to the local
+   subharmonic development, not to this adapter. -/
+structure HarmonicPolarSource
+    (isPolar : Set ℂ → Prop) where
+  harmonicMeasure : Set ℂ → ℂ → Measure ℂ
+  polar_invisible :
+    ∀ (K : Set ℂ) (a : ℂ), a ∉ K →
+      ∀ N : Set ℂ, isPolar N → harmonicMeasure K a N = 0
+
+theorem harmonic_atomless
+    {isPolar : Set ℂ → Prop}
+    (source : HarmonicPolarSource isPolar)
+    (singleton_isPolar : ∀ z : ℂ, isPolar {z})
+    {K : Set ℂ} {a : ℂ} (ha : a ∉ K) :
+    Atomless (source.harmonicMeasure K a) := by
+  intro z
+  exact source.polar_invisible K a ha {z}
+    (singleton_isPolar z)
+
+end Formalization.EHP.Dependencies.Atomlessness

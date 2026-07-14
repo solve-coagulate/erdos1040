@@ -1,0 +1,206 @@
+/-
+PT3 source-to-constructor staging draft (outside the Lake graph).
+
+This is the Lean-shaped version of the complete PT3 proof. The source package
+contains only the standard subharmonic API; the polar predicate, area-nullness,
+and finite-union closure are constructed below. The file is intentionally not
+in the Lake graph; it is checked directly with the repository-local Lean
+toolchain.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.PT3Refactored
+import Formalization.EHP.Dependencies.ERealFiniteAE
+import Formalization.EHP.Dependencies.PT3SubharmonicSource
+import Formalization.EHP.Dependencies.PT3SubharmonicCore
+import Formalization.EHP.ExternalInputs
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PT3Subharmonic
+
+open RefactoredBoundary
+open ERealFiniteAE
+open Formalization.EHP.Dependencies.PT3SubharmonicCore
+
+abbrev Source := PT3SubharmonicSource.Source
+
+theorem Source.finite_ae_on_compact (source : Source)
+    (u : ℂ → EReal) (Ω : Set ℂ) (hu : SubharmonicOn u Ω)
+    (hΩ : IsConnected Ω)
+    (hne : ∃ z ∈ Ω, u z ≠ ⊥)
+    (C : Set ℂ) (hC : IsCompact C) (hCΩ : C ⊆ Ω) :
+    ∀ᵐ z ∂(volume.restrict C), u z ≠ ⊥ := by
+  have hfinite := finite_ae_of_eRealLIntegrable
+    (source.locally_eRealIntegrable_on_compact u Ω hu hΩ hne C hC hCΩ)
+  filter_upwards [hfinite] with z hz
+  exact hz.1
+
+theorem Source.botLevel_null_on_compact (source : Source)
+    (u : ℂ → EReal) (Ω : Set ℂ) (hu : SubharmonicOn u Ω)
+    (hΩ : IsConnected Ω)
+    (hne : ∃ z ∈ Ω, u z ≠ ⊥)
+    (C : Set ℂ) (hC : IsCompact C) (hCΩ : C ⊆ Ω) :
+    volume ({z | u z = ⊥} ∩ C) = 0 := by
+  have hfinite := source.finite_ae_on_compact u Ω hu hΩ hne C hC hCΩ
+  have hzero : (volume.restrict C) {z | u z = ⊥} = 0 := by
+    rw [ae_iff] at hfinite
+    simpa only [not_ne_iff] using hfinite
+  apply le_antisymm
+  · exact (Measure.le_restrict_apply C {z | u z = ⊥}).trans_eq hzero
+  · exact bot_le
+
+def isPolar (S : Set ℂ) : Prop :=
+  ∃ u : ℂ → EReal,
+    SubharmonicOn u Set.univ ∧
+    (∃ z, u z ≠ ⊥) ∧
+    S ⊆ {z | u z = ⊥}
+
+theorem singleton_isPolar (source : Source) (a : ℂ) :
+    isPolar {a} := by
+  refine ⟨PT3SubharmonicSource.logNormE a, ?_, ?_, ?_⟩
+  · exact source.logNorm_subharmonic a
+  · refine ⟨a + 1, ?_⟩
+    exact PT3SubharmonicCore.logNormE_ne_bot_at_add_one a
+  · intro z hz
+    have hza : z = a := by simpa using hz
+    change PT3SubharmonicSource.logNormE a z = (⊥ : EReal)
+    rw [PT3SubharmonicCore.logNormE_eq_bot_iff]
+    exact hza
+
+theorem common_finite_point_on_disk
+    (source : Source) (u v : ℂ → EReal)
+    (hu : SubharmonicOn u Set.univ)
+    (hv : SubharmonicOn v Set.univ)
+    (hu_ne : ∃ z, u z ≠ ⊥) (hv_ne : ∃ z, v z ≠ ⊥) :
+    ∃ z ∈ Metric.closedBall (0 : ℂ) 1,
+      u z ≠ ⊥ ∧ v z ≠ ⊥ := by
+  have hu0 : volume ({z | u z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1) = 0 :=
+    source.botLevel_null_on_compact u Set.univ hu isConnected_univ
+      (by simpa using hu_ne) _
+      (isCompact_closedBall (0 : ℂ) 1) (Set.subset_univ _)
+  have hv0 : volume ({z | v z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1) = 0 :=
+    source.botLevel_null_on_compact v Set.univ hv isConnected_univ
+      (by simpa using hv_ne) _
+      (isCompact_closedBall (0 : ℂ) 1) (Set.subset_univ _)
+  by_contra h
+  push Not at h
+  have hcover : Metric.closedBall (0 : ℂ) 1 ⊆
+      ({z | u z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1) ∪
+        ({z | v z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1) := by
+    intro z hz
+    by_cases hu_bot : u z = ⊥
+    · exact Or.inl ⟨hu_bot, hz⟩
+    · exact Or.inr ⟨by
+        exact h z hz hu_bot, hz⟩
+  have hzero : volume (Metric.closedBall (0 : ℂ) 1) = 0 := by
+    apply le_antisymm
+    · calc
+        volume (Metric.closedBall (0 : ℂ) 1) ≤
+            volume (({z | u z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1) ∪
+              ({z | v z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1)) :=
+          measure_mono hcover
+        _ ≤ volume ({z | u z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1) +
+              volume ({z | v z = ⊥} ∩ Metric.closedBall (0 : ℂ) 1) :=
+          measure_union_le _ _
+        _ = 0 := by rw [hu0, hv0, add_zero]
+    · exact bot_le
+  have hpositive : 0 < volume (Metric.closedBall (0 : ℂ) 1) := by
+    /- This is the ordinary planar Lebesgue-measure fact, not a subharmonic
+       or potential-theory assumption. -/
+    exact Metric.measure_closedBall_pos volume (0 : ℂ) (by norm_num)
+  exact (ne_of_gt hpositive) hzero
+
+theorem polar_area_zero (source : Source) :
+    ∀ S : Set ℂ, isPolar S → volume S = 0 := by
+  intro S hS
+  rcases hS with ⟨u, hu, hune, hSsubset⟩
+  have hlocal : ∀ n : ℕ,
+      volume (S ∩ Metric.closedBall (0 : ℂ) (n + 1)) = 0 := by
+    intro n
+    refine measure_mono_null (μ := volume)
+      (s := S ∩ Metric.closedBall (0 : ℂ) (n + 1))
+      (t := {z | u z = ⊥} ∩ Metric.closedBall (0 : ℂ) (n + 1)) ?_ ?_
+    · intro z hz
+      constructor
+      · exact hSsubset hz.1
+      · exact hz.2
+    · exact source.botLevel_null_on_compact u Set.univ hu isConnected_univ
+        (by simpa using hune)
+        (Metric.closedBall (0 : ℂ) (n + 1))
+        (isCompact_closedBall (0 : ℂ) (n + 1)) (Set.subset_univ _)
+  have hcover : S = ⋃ n : ℕ,
+      S ∩ Metric.closedBall (0 : ℂ) (n + 1) := by
+    ext z
+    constructor
+    · intro hz
+      obtain ⟨n, hn⟩ := exists_nat_gt ‖z‖
+      have hn' : ‖z‖ ≤ (n : ℝ) := le_of_lt hn
+      have hn'' : ‖z‖ ≤ (n + 1 : ℝ) := by linarith
+      refine Set.mem_iUnion.mpr ⟨n, ?_⟩
+      exact ⟨hz, by
+        simpa [Metric.mem_closedBall, dist_zero_right] using hn''⟩
+    · intro hz
+      rcases Set.mem_iUnion.mp hz with ⟨n, hn⟩
+      change z ∈ S ∩ Metric.closedBall (0 : ℂ) (n + 1) at hn
+      exact hn.1
+  rw [hcover]
+  exact measure_iUnion_null hlocal
+
+theorem union_isPolar (source : Source) {S T : Set ℂ}
+    (hS : isPolar S) (hT : isPolar T) :
+    isPolar (S ∪ T) := by
+  rcases hS with ⟨u, hu, hune, hSsubset⟩
+  rcases hT with ⟨v, hv, hvne, hTsubset⟩
+  obtain ⟨z, hzD, huz, hvz⟩ :=
+    common_finite_point_on_disk source u v hu hv hune hvne
+  refine ⟨fun w ↦ u w + v w, ?_, ⟨z, ?_⟩, ?_⟩
+  · exact source.subharmonic_add u v Set.univ hu hv isConnected_univ
+      ⟨z, Set.mem_univ _, huz, hvz⟩
+  · exact EReal.add_ne_bot_iff.mpr ⟨huz, hvz⟩
+  · intro w hw
+    rcases hw with hwS | hwT
+    · change u w + v w = ⊥
+      rw [show u w = ⊥ from hSsubset hwS]
+      simp
+    · change u w + v w = ⊥
+      rw [show v w = ⊥ from hTsubset hwT]
+      simp
+
+theorem finite_polar_union (source : Source)
+    (F : Finset (Set ℂ))
+    (hF : ∀ S : Set ℂ, S ∈ F → isPolar S) :
+    isPolar (⋃ S ∈ F, S) := by
+  classical
+  induction F using Finset.induction_on with
+  | empty =>
+      rcases singleton_isPolar source 0 with ⟨u, hu, hune, hsub⟩
+      refine ⟨u, hu, hune, ?_⟩
+      simp
+  | @insert S F hS ih =>
+      have hS_polar : isPolar S :=
+        hF S (Finset.mem_insert_self S F)
+      have hF_polar : ∀ T : Set ℂ, T ∈ F → isPolar T := by
+        intro T hT
+        exact hF T (Finset.mem_insert_of_mem hT)
+      have hrest : isPolar (⋃ T ∈ F, T) := ih hF_polar
+      have hunion := union_isPolar source hS_polar hrest
+      have hset : (⋃ U ∈ insert S F, U) = S ∪ ⋃ T ∈ F, T := by
+        ext z
+        simp [Finset.mem_insert]
+      rw [hset]
+      exact hunion
+
+def toPT3 (source : Source) : PT3 where
+  isPolar := isPolar
+  polarSets_have_area_zero := polar_area_zero source
+  finitePolarUnion := finite_polar_union source
+
+/- Compatibility output for the historical compiled boundary. It deliberately
+   drops finite-union closure because the legacy PT2 record still carries that
+   field separately. -/
+def toLegacyPT3 (source : Source) : ExternalInputs.PT3 where
+  isPolar := isPolar
+  polarSets_have_area_zero := polar_area_zero source
+
+end Formalization.EHP.Dependencies.PT3Subharmonic

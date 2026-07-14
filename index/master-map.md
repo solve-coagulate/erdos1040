@@ -14,12 +14,16 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `failed-approaches/`: rejected or broken ideas, with failure reasons.
 - `open-questions/`: unresolved subproblems.
 - `investigations/`: chronological research attempts and promotion decisions.
+- `dependency-proofs/`: source audits and implementation contracts for the
+  four external interfaces PT1--PT3 and ENT.
 - `index/`: maps, summaries, and status pages.
 
 ## Primary entry points
 
 - [`README.md`](../README.md)
 - [`AGENTS.md`](../AGENTS.md)
+- [`RELEASE.md`](../RELEASE.md)
+- [`RELEASE_NOTES.md`](../RELEASE_NOTES.md)
 - [`index/claim-index.md`](claim-index.md)
 - [`index/dependency-graph.md`](dependency-graph.md)
 - [`index/source-coverage.md`](source-coverage.md)
@@ -82,7 +86,10 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - [`index/human-proof-audit.md`](human-proof-audit.md) checks the detailed
   proof against the human-readable/formalization-oriented standard.
 - [`open-questions/planar-log-kernel-l1.md`](../open-questions/planar-log-kernel-l1.md)
-  records the current Lean analytic blocker before root-potential convergence.
+  records the now-completed planar logarithmic-kernel `L1` development.
+- [`dependency-proofs/assumption-register.md`](../dependency-proofs/assumption-register.md)
+  is the current inventory of source mathematics still required for an
+  unconditional Lean theorem.
 
 ## Additional source-derived pages
 
@@ -152,8 +159,11 @@ The working assumption for future development is that the common-core/hull step 
 
 An external 2025 result proves the target for closures of bounded `C^2`
 domains of capacity one. The present library now contains an independent
-external-circle balayage proof for every compact capacity-one set; see
+human proof candidate for every compact capacity-one set, conditional on the
+four explicit external interfaces PT1--PT3 and ENT; see
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
+The complete local deduction from those interfaces is compiled in Lean, but
+the interfaces themselves are not yet proved or formally imported.
 
 The paper's arXiv abstract uses broader wording than its formal theorem. The
 scope discrepancy and the independent 2026 confirmation that the arbitrary

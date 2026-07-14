@@ -15,25 +15,35 @@ when Re z > 0 and |Im z| >= pi/2, and satisfies E(x) ~ exp(exp(x)) as real x
 tends to plus infinity. It also records a Taylor coefficient estimate used
 by KLR's quantitative construction.
 
-The current Lean interface uses only the first two analytic properties. The
-coefficient estimate is not an additional field of the conditional theorem.
+The underlying NPS article cited by KLR is now archived locally as
+`raw/references/nazarov-polterovich-sodin-2005.pdf`; its provenance, DOI, and
+SHA-256 are recorded in `raw/references/README.md`. The local copy is an audit
+resource, not a formal proof import.
+The precise comparison is recorded in
+`raw/references/nps-section-6-audit.md`: NPS supplies the construction and
+estimates (6.3)--(6.4), while KLR supplies the exact normalized ENT statement.
+The adapter does not silently identify those two source statements.
+
+The current Lean interface uses the first two analytic properties and the
+positive-real-part divergence derived from the third. The coefficient estimate
+is not an additional field of the conditional theorem.
 
 ## Draft derivation of the Lean fields
 
-Assume the source theorem gives an entire E with the properties above. Set
-stripBound equal to c1. Entire-ness gives complex differentiability
-everywhere; reality on the real axis gives im (E x) = 0; and the strip
-estimate is exactly E_boundedOnStrip after identifying a real x with the
-corresponding complex number.
+Assume the source theorem gives an entire `E` with the properties above. Set
+`stripBound` equal to `c₁`. Entire-ness gives complex differentiability
+everywhere; reality on the real axis gives `im (E x) = 0`; and the strip
+estimate is exactly `E_boundedOnStrip`.
 
 It remains to derive positive-real-part divergence rather than merely norm
-divergence. Since E(x) is real and
+divergence. Since `E(x)` is real and
 
-    E(x) / exp(exp(x)) -> 1,
+    re(E(x)) / exp(exp(x)) -> 1,
 
-there is X0 such that E(x) > (1/2) exp(exp(x)) for x >= X0. Given C, choose
-X >= X0 with (1/2) exp(exp(X)) > C. Then C < (E X).re, and the filter
-statement Tendsto (fun x => (E x).re) atTop atTop follows.
+there is `X₀` such that
+`re(E(x)) > (1/2) exp(exp(x))` for `x ≥ X₀`. Given `C`, choose `X ≥ X₀`
+with `(1/2) exp(exp(X)) > C`. Then `C < re(E X)`, and the filter statement
+`Tendsto (fun x => (E x).re) atTop atTop` follows.
 
 ## Draft theorem shape
 
@@ -45,7 +55,9 @@ theorem ent_from_klr_source
     (hEntire : Entire E)
     (hReal : ∀ x : ℝ, im (E x) = 0)
     (c₁ : ℝ) (hStrip : ...)
-    (hAsymptotic : Tendsto (fun x : ℝ => E x / exp (exp x)) atTop (𝓝 1)) :
+    (hAsymptotic :
+      Tendsto (fun x : ℝ => (E x).re / Real.exp (Real.exp x))
+        atTop (𝓝 1)) :
     EntireSeparator.ENT := ...
 ~~~
 

@@ -49,8 +49,9 @@ logarithmic-kernel map into `Lp ℝ 1`?
 - This avoids a separate manual rational-weight rounding argument. Equal
   weights and repeated roots come directly from the finite empirical average.
 - The strong-law route requires an actual integrable `Lp`-valued kernel map.
-  The compiled scalar kernel continuity is a necessary input but does not yet
-  construct that map, so this is not a completed approximation theorem.
+  The fixed-disk map and its compact-support integrability are now compiled;
+  the remaining theorem-level inputs are the compactly supported probability
+  measure and its potential identity.
 - The construction remains independent of PT1--PT3 and ENT.
 
 ## Result
@@ -60,14 +61,30 @@ observation.
 Mathlib contains a suitable high-level empirical approximation mechanism:
 `ProbabilityTheory.strong_law_ae` for Banach-valued i.i.d. variables, together
 with `ProbabilityTheory.exists_iid`. No packaged theorem was found that
-directly states density of equal-weight empirical measures. The next Lean
-implementation task is to package the fixed-disk kernel as an integrable
-`Lp ℝ 1`-valued map and apply this strong law.
+directly states density of equal-weight empirical measures.
+
+## Follow-up check: 2026-07-14
+
+The fixed-disk kernel is now packaged as a continuous and measurable
+`Lp ℝ 1`-valued map. The theorem
+`integrable_logKernelLp_of_compact_support` proves its Bochner integrability
+for any probability measure carried by a compact set, using only
+`ContinuousOn.integrableOn_compact` and
+`Measure.restrict_eq_self_of_ae_mem`. The application-facing wrapper
+`exists_empiricalRootApproximation_of_compact_support` compiles by feeding
+that result into the Banach-valued strong-law theorem.
+
+This closes the former local `Lp` packaging/integrability blocker. It does
+not prove PT1--PT3 or ENT, and it does not construct the compactly supported
+probability measure needed by the capacity argument.
 
 ## Promotion Decision
 
 - The finite-family continuity result is promoted to the compiled
   `Formalization/EHP/RootApproximation.lean` module.
-- No new atom yet: the arbitrary-measure empirical approximation remains
-  unproved in Lean. The exact next blocker is the `Lp`-valued kernel-map and
-  its integrability.
+- The `Lp`-valued kernel map, compact-support integrability, and strong-law
+  wrapper are now promoted to the compiled
+  `Formalization/EHP/RootApproximation.lean` module.
+- No new atom yet: the remaining theorem-level work is the PT1/PT2 source
+  construction of the required compactly supported probability measure and
+  its exact potential identity.

@@ -1,0 +1,197 @@
+/-
+Staging shared integrability-boundary draft.
+
+This file does not import a signed EReal integral theorem that is absent from
+the current mathlib checkout. It records the exact local API needed to turn a
+finite genuine extended-real logarithmic potential into the real Bochner
+integrability used by the PT1/PT2 theorem-facing fields. The local lemmas are
+directly checked, while source finiteness remains external.
+-/
+
+import Mathlib
+import Formalization.EHP.LogPotential
+import Formalization.EHP.Dependencies.PotentialKernelConversion
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PotentialKernelIntegrability
+
+open PotentialKernelConversion
+open RefactoredBoundary
+
+def finiteLogKernelPotential (μ : Measure ℂ) (z : ℂ) : Prop :=
+  logKernelFinite μ z
+
+/- The purely real-valued part of the compact-support bridge.  Once the
+   canonical EReal kernel has been identified almost everywhere with the
+   coercion of `f`, componentwise finiteness becomes ordinary Bochner
+   integrability by integrating the positive and negative parts separately. -/
+theorem integrable_of_finite_pos_neg
+    {f : ℂ → ℝ} {μ : Measure ℂ}
+    (hf : AEStronglyMeasurable f μ)
+    (hpos : (∫⁻ w, ENNReal.ofReal (f w) ∂μ) ≠ ⊤)
+    (hneg : (∫⁻ w, ENNReal.ofReal (-f w) ∂μ) ≠ ⊤) :
+    Integrable f μ := by
+  let fpos : ℂ → ℝ := fun w ↦ max (f w) 0
+  let fneg : ℂ → ℝ := fun w ↦ max (-f w) 0
+  have hfpos : AEStronglyMeasurable fpos μ := by
+    apply AEMeasurable.aestronglyMeasurable
+    exact hf.aemeasurable.max measurable_const.aemeasurable
+  have hfneg : AEStronglyMeasurable fneg μ := by
+    apply AEMeasurable.aestronglyMeasurable
+    exact hf.aemeasurable.neg.max measurable_const.aemeasurable
+  have hpos_int : Integrable fpos μ := by
+    refine ⟨hfpos, ?_⟩
+    rw [hasFiniteIntegral_iff_norm]
+    have heq : (fun w ↦ ENNReal.ofReal ‖fpos w‖) =ᵐ[μ]
+        (fun w ↦ ENNReal.ofReal (f w)) := by
+      filter_upwards [] with w
+      by_cases hw : 0 ≤ f w
+      · simp [fpos, max_eq_left hw, abs_of_nonneg hw]
+      · have hw' : f w ≤ 0 := le_of_not_ge hw
+        simp [fpos, hw']
+    rw [lintegral_congr_ae heq]
+    exact (lt_top_iff_ne_top).2 hpos
+  have hneg_int : Integrable fneg μ := by
+    refine ⟨hfneg, ?_⟩
+    rw [hasFiniteIntegral_iff_norm]
+    have heq : (fun w ↦ ENNReal.ofReal ‖fneg w‖) =ᵐ[μ]
+        (fun w ↦ ENNReal.ofReal (-f w)) := by
+      filter_upwards [] with w
+      by_cases hw : 0 ≤ f w
+      · simp [fneg, hw]
+      · have hw' : f w ≤ 0 := le_of_not_ge hw
+        simp [fneg, max_eq_left (neg_nonneg.mpr hw'), abs_of_nonpos hw']
+    rw [lintegral_congr_ae heq]
+    exact (lt_top_iff_ne_top).2 hneg
+  have hparts : (fun w ↦ fpos w - fneg w) =ᵐ[μ] f := by
+    filter_upwards [] with w
+    dsimp [fpos, fneg]
+    by_cases hw : 0 ≤ f w
+    · rw [max_eq_left hw, max_eq_right (neg_nonpos.mpr hw)]
+      ring
+    · have hw' : f w ≤ 0 := le_of_not_ge hw
+      rw [max_eq_right hw', max_eq_left (neg_nonneg.mpr hw')]
+      ring
+  exact (hpos_int.sub hneg_int).congr hparts
+
+/- The kernel-specific part is now only the null-singleton conversion.  Away
+   from the singleton, `logKernelE` is the coercion of the real logarithmic
+   kernel, so `logKernelFinite` supplies the two hypotheses of the generic
+   positive/negative-part lemma above. -/
+theorem log_kernel_integrable_of_finite
+    {μ : Measure ℂ} {z : ℂ}
+    (h_atom : μ {z} = 0)
+    (hfinite : logKernelFinite μ z) :
+    Integrable (fun w : ℂ ↦ Real.log ‖z - w‖) μ := by
+  let s : Set ℂ := {w | ‖z - w‖ ≠ 0}
+  have hdiff : Continuous (fun w : ℂ ↦ z - w) :=
+    continuous_const.sub continuous_id
+  have hs : MeasurableSet s := by
+    rw [measurableSet_setOf]
+    exact (Measurable.eq hdiff.norm.measurable measurable_const).not
+  have hnorm : Continuous (fun w : ℂ ↦ ‖z - w‖) := by
+    fun_prop
+  have hlog : ContinuousOn (fun w : ℂ ↦ Real.log ‖z - w‖) s := by
+    exact hnorm.continuousOn.log (fun w hw => hw)
+  have hmeas : Measurable (s.piecewise
+      (fun w : ℂ ↦ Real.log ‖z - w‖) (fun _ ↦ 0)) :=
+    hlog.measurable_piecewise continuous_zero.continuousOn hs
+  have hf : AEStronglyMeasurable (fun w : ℂ ↦ Real.log ‖z - w‖) μ := by
+    have heq : s.piecewise
+        (fun w : ℂ ↦ Real.log ‖z - w‖) (fun _ ↦ 0) =
+        (fun w : ℂ ↦ Real.log ‖z - w‖) := by
+      funext w
+      by_cases hw : w ∈ s
+      · rw [Set.piecewise_eq_of_mem s _ _ hw]
+      · have hw' : ‖z - w‖ = 0 := by
+          simpa [s] using not_ne_iff.mp hw
+        rw [Set.piecewise_eq_of_notMem s _ _ hw]
+        simp [hw']
+    rw [← heq]
+    exact hmeas.aemeasurable.aestronglyMeasurable
+  have hkernel := logKernelE_ae_eq_coeLogKernel h_atom (μ := μ) (z := z)
+  apply integrable_of_finite_pos_neg hf
+  ·
+    have heq : (fun w : ℂ ↦ (logKernelE z w).toENNReal) =ᵐ[μ]
+        (fun w : ℂ ↦ ENNReal.ofReal (Real.log ‖z - w‖)) := by
+      filter_upwards [hkernel] with w hw
+      simp [hw, coeLogKernel]
+    rw [← lintegral_congr_ae heq]
+    exact hfinite.1
+  ·
+    have heq : (fun w : ℂ ↦ (-(logKernelE z w)).toENNReal) =ᵐ[μ]
+        (fun w : ℂ ↦ ENNReal.ofReal (-Real.log ‖z - w‖)) := by
+      filter_upwards [hkernel] with w hw
+      simp [hw, coeLogKernel]
+    rw [← lintegral_congr_ae heq]
+    exact hfinite.2
+
+theorem source_witness_converts_to_real_potential
+    (μ : Measure ℂ) (z : ℂ)
+    (h_atom : μ {z} = 0)
+    (h_integrable : Integrable (fun w : ℂ ↦ Real.log ‖z - w‖) μ) :
+    extendedLogPotential μ z = (logPotential μ z : EReal) := by
+  exact extendedLogPotential_eq_coe_logPotential
+    signedERealIntegralAPI_draft h_atom h_integrable
+
+/- This adapter shape packages the local bridge with a source q.e. identity.
+   It is deliberately a target record rather than a completed constructor:
+   the source must still provide finiteness of the genuine extended potential
+   on the named exceptional-set complement, and a null-singleton theorem. -/
+structure SourceQEPotentialData (isPolar : Set ℂ → Prop) where
+  μ : Measure ℂ
+  exceptional : Set ℂ
+  exceptional_polar : isPolar exceptional
+  finite_off_exceptional :
+    ∀ z : ℂ, z ∈ (Set.univ \ exceptional) →
+      finiteLogKernelPotential μ z
+  atomless_off_exceptional :
+    ∀ z : ℂ, z ∈ (Set.univ \ exceptional) → μ {z} = 0
+
+/- Convert one classical extended-real witness into the stronger witness used
+   by the real-valued theorem-facing layer.  This is intentionally drafted
+   here, rather than copied into PT1 or PT2, so the two dependency adapters
+   cannot silently acquire different singularity conventions. -/
+def extendedWitness_to_realWitness
+    {isPolar : Set ℂ → Prop}
+    {μ : Measure ℂ}
+    {domain : Set ℂ}
+    {target : ℂ → EReal}
+    (w : ExtendedQEPotentialWitness isPolar μ domain
+      (extendedLogPotential μ) target)
+    :
+    QEPotentialWitness isPolar μ domain (extendedLogPotential μ) target := by
+  refine
+    { exceptional := w.exceptional
+      exceptional_isPolar := w.exceptional_isPolar
+      extended_identity_off_exceptional :=
+        w.extended_identity_off_exceptional
+      kernel_integrable_off_exceptional := ?_
+      real_potential_eq_extended_off_exceptional := ?_ }
+  · intro z hz
+    exact log_kernel_integrable_of_finite
+      (w.atomless_off_exceptional z hz)
+      (w.kernel_integrals_finite_off_exceptional z hz)
+  · intro z hz
+    exact extendedLogPotential_eq_coe_logPotential
+      signedERealIntegralAPI_draft
+      (w.atomless_off_exceptional z hz)
+      (log_kernel_integrable_of_finite
+        (w.atomless_off_exceptional z hz)
+        (w.kernel_integrals_finite_off_exceptional z hz))
+
+theorem source_qe_data_has_real_conversion
+    {isPolar : Set ℂ → Prop}
+    (source : SourceQEPotentialData isPolar)
+    {z : ℂ} (hz : z ∈ (Set.univ \ source.exceptional)) :
+    Integrable (fun w : ℂ ↦ Real.log ‖z - w‖) source.μ ∧
+      extendedLogPotential source.μ z =
+        (logPotential source.μ z : EReal) := by
+  have h_atom := source.atomless_off_exceptional z hz
+  have h_integrable := log_kernel_integrable_of_finite h_atom
+    (source.finite_off_exceptional z hz)
+  refine ⟨h_integrable, ?_⟩
+  exact source_witness_converts_to_real_potential source.μ z h_atom h_integrable
+
+end Formalization.EHP.Dependencies.PotentialKernelIntegrability

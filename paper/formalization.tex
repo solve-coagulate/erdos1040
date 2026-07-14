@@ -4,10 +4,16 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{fancyvrb}
 \usepackage{microtype}
 \usepackage{hyperref}
 \usepackage{fontspec}
-\setmonofont{Arial Unicode MS}
+\setmonofont{FreeMono.ttf}[
+  BoldFont=FreeMonoBold.ttf,
+  ItalicFont=FreeMonoOblique.ttf,
+  BoldItalicFont=FreeMonoBoldOblique.ttf
+]
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
 
 \hypersetup{
   colorlinks=true,

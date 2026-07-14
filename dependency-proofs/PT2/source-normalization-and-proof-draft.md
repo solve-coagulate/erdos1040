@@ -18,6 +18,12 @@ With the project convention U = integral log |z-w|, the desired identity is
 
 quasi-everywhere on H.
 
+This is the target domain of the active adapter. Use the unbounded-domain
+balayage formulas in Saff, equations (3.14)--(3.16), with `Omega` as the
+exterior component. They state the identity q.e. on the complement of
+`Omega`, namely the whole filled hull. The continuation file is retained only
+as a fallback for a weaker source formulation.
+
 The archived Pritsker paper uses the opposite logarithmic-potential
 normalization in its weighted-energy discussion. Its equation (5.11) writes
 the balayaged potential as the original potential plus a Green correction.
@@ -29,23 +35,26 @@ formula above. This conversion must appear in the final adapter.
 1. Construct harmonic measure omega_a for Omega with pole a. It is a
    probability measure carried by the outer boundary.
 2. The outer-boundary inclusion from PT1 puts its support inside K.
-3. Apply the one-pole balayage theorem to the logarithmic kernel. It gives a
-   polar exceptional set N_a and the displayed identity on H minus N_a.
-4. Use the theorem's kernel-integrability clause, or prove local integrability
+3. Apply the unbounded-domain one-pole balayage theorem to the logarithmic
+   kernel. It gives a polar exceptional set `N_a` and the displayed identity
+   on `H` minus `N_a`, with correction constant `g_Omega(a,infinity)`.
+4. Convert the source potential sign and the correction constant to the
+   project formula `log |z-a| - g_K(a)`.
+5. Use the theorem's kernel-integrability clause, or prove local integrability
    directly from compact support and the planar logarithmic singularity, on
    H minus N_a.
-5. For finitely many poles a_j, use finite-union closure for polar sets.
+6. For finitely many poles a_j, use finite-union closure for polar sets.
    Summing the one-pole identities gives the finite superposition identity
    used by the exterior-circle construction.
 
 ## Exact source obligations
 
-Pritsker equation (5.11), together with its harmonic-measure
-superposition, is a useful normalization check. Saff--Totik Theorem II.4.4
-is the primary one-pole source. The adapter must record:
+Saff equations (3.14)--(3.16), together with Saff--Totik Theorem II.4.4,
+are the primary one-pole source. Pritsker equation (5.11) is a useful
+normalization cross-check. The adapter must record:
 
-- whether the theorem is stated on the compact support or the whole filled
-  hull;
+- whether the unbounded-domain theorem is applied so that its complement is
+  the whole filled hull, rather than only the outer support;
 - whether support is the outer boundary or a regularized boundary;
 - the exact quasi-everywhere exceptional set and its integrability;
 - the sign conversion from the source potential;

@@ -5,13 +5,16 @@
 This is a proof-engineering contract for the detailed human proof in
 [`atoms/external-circle-capacity-one-theorem.md`](../atoms/external-circle-capacity-one-theorem.md).
 The repository now has a local mathlib project in `formalization/` and a
-compiling endgame foundation: finite root-counting measures, root-polynomial
+last-recorded compiled endgame foundation: finite root-counting measures, root-polynomial
 factorization and a.e. log-product, conditional finite-measure area transfer,
 the strict-sublevel variant, and the fixed-disk `Lp`/strong-law bridges. The
-four-interface overlay, complete construction stages, and root endgame compile
-in `CapacityOneFourInterfaceDraft.lean`, which is now in the normal Lake import
-graph. This map specifies the exact interfaces and remaining mathematical
-review obligations.
+four-interface overlay, complete construction stages, and root endgame
+compiled in `CapacityOneFourInterfaceDraft.lean` at that checkpoint, which is
+in the normal Lake import graph. The dependency staging modules and the
+foreground audit script have since been rerun after the current PT3 boundary
+refactor; this map specifies the exact interfaces and remaining mathematical
+review obligations. Passing checks validate local wiring and proof terms, not
+the still-external PT1--PT3 and ENT classical source results.
 
 The field-by-field audit is maintained in
 [`index/lean-interface-correspondence.md`](lean-interface-correspondence.md).
@@ -38,8 +41,8 @@ placeholders.
 
 | ID | Interface | Human source |
 | --- | --- | --- |
-| PT1 | Equilibrium measure of a nonpolar compact exists and is supported on it; at capacity one its logarithmic potential is zero q.e. on the compact and filled hull, and equals the positive, continuous exterior Green function. | Saff, arXiv:1010.3760, Theorem 1.12 and following Green-function discussion. |
-| PT2 | For a filled compact `H` and one point `a in C\H`, exterior harmonic measure is a positive probability measure on `∂H` and satisfies `U^omega_a=log|.-a|-g(a)` q.e. on `H`. | Saff--Totik, Theorem II.4.4, p. 115; Pritsker, arXiv:math/0101166, (5.11). |
+| PT1 | Apply the equilibrium theorem directly to the filled hull `H=filledHull K`; its equilibrium measure is supported on `∂H⊆K`, has zero project potential q.e. on `H` at capacity one, and equals the positive, continuous exterior Green function. | Saff, arXiv:1010.3760, Definition 1.8, Theorem 1.9 and outer-boundary discussion, Theorem 1.12, and Definition 3.4/equation (3.1). |
+| PT2 | For a filled compact `H` and one point `a∈ℂ\H`, apply the unbounded-domain balayage theorem to the exterior component; its q.e. identity is on the complement of that domain, namely the whole `H`, with correction `g_H(a,∞)`. | Saff, arXiv:1010.3760, equations (3.14)--(3.16); Saff--Totik, Theorem II.4.4, p. 115; Pritsker, arXiv:math/0101166, (5.11) as normalization cross-check. |
 | PT3 | A polar subset of `ℂ` has two-dimensional Lebesgue measure zero. | Ransford, §3.5. |
 | ENT | There is an entire `E`, real on `ℝ`, bounded on `{Re z>0, |Im z|≥π/2}`, and with `E(x)->∞` as `x->∞`. | Krishnapur--Lundberg--Ramachandran, arXiv:2503.18270, statement preceding (7). |
 
@@ -55,8 +58,10 @@ one theorem.
 ### `EHP/LogPotential`
 
 - finite positive Borel measures on `ℂ`;
-- `logPotential : Measure ℂ -> ℂ -> EReal` with the convention
-  `∫ log |z-w| dμ(w)`;
+- target design: `logPotential : Measure ℂ -> ℂ -> EReal` with the convention
+  `∫ log |z-w| dμ(w)`; the current compiled implementation is a provisional
+  real-valued Bochner formula and still needs the semantic conversion recorded
+  in `dependency-proofs/boundary-refactor.md`;
 - local integrability of the logarithmic kernel;
 - continuity of `a ↦ log|.-a|` into `L¹(D_R)` for compactly constrained `a`.
 

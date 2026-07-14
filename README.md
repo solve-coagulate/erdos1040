@@ -2,6 +2,27 @@
 
 This repository is a working library for the capacity-one Erdős-Herzog-Piranian lemniscate problem.
 
+## Release status
+
+This repository is a **conditional research artifact**. It contains:
+
+- an internally audited human proof candidate for the arbitrary compact
+  capacity-one assertion, conditional on PT1--PT3 and ENT;
+- a compiled Lean theorem verifying the local deduction from those four
+  explicit interfaces; and
+- source audits and Lean-facing contracts for the classical mathematics that
+  remains to be formally proved or imported.
+
+It does **not** claim an unconditional theorem, independent peer review,
+complete formal verification of the four external interfaces, or publication
+priority. The authoritative qualification is in
+[`index/current-status.md`](index/current-status.md), and the exact remaining
+assumptions are in
+[`dependency-proofs/assumption-register.md`](dependency-proofs/assumption-register.md).
+
+Release preparation and reproducibility instructions are in
+[`RELEASE.md`](RELEASE.md).
+
 ## Start here
 
 1. Read [`AGENTS.md`](AGENTS.md) for the workspace rules and handoff
@@ -30,9 +51,24 @@ before opening it.
 - `index/`: navigation pages and project maps.
 - `index/source-bibliography.md`: provenance names for the original notes.
 - `paper/`: theorem-first and formalization LaTeX manuscripts, PDFs, and shared bibliography.
+- `dependency-proofs/`: source audits, formal contracts, and proof workspaces
+  for PT1--PT3 and ENT.
 - `scripts/extract-pdf-text.py`: helper for PDF text extraction.
 - `formalization/`: repository-local Lean/mathlib project and formalization
   plan.
+
+## Reproduce the checked artifact
+
+After the one-time Lean setup described in
+[`formalization/README.md`](formalization/README.md), run:
+
+```sh
+./scripts/check-release.sh
+```
+
+This builds the normal Lean project, runs the theorem-boundary and staged
+dependency audits, executes the Lean smoke test, and rebuilds both papers. It
+does not publish, commit, tag, or modify remote state.
 
 ## Working rule
 

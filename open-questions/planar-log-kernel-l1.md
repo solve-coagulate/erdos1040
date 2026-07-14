@@ -71,9 +71,15 @@ volume-preserving translation.
 
 The analytic kernel prerequisite for `EHP/RootApproximation` is now compiled
 in `Formalization/EHP/LogKernel.lean`, independently of PT1--PT3 and ENT.
-The next open implementation task is rational empirical approximation of a
-finite positive measure, followed by finite sums of this kernel theorem and
-the zero-area polynomial level-boundary lemma.
+The subsequent fixed-disk `Lp ℝ 1` packaging, compact-support Bochner
+integrability, and equal-weight empirical-root approximation via mathlib's
+Banach-valued strong law are also compiled in
+`Formalization/EHP/RootApproximation.lean`; see
+[`investigations/2026-07-12-lean-empirical-strong-law.md`](../investigations/2026-07-12-lean-empirical-strong-law.md).
+
+This page is therefore a resolved question, not the active blocker. The next
+formalization target is the genuine PT3 source theory and polar-convention
+bridge recorded in [`index/current-status.md`](../index/current-status.md).
 
 ## Dependencies
 

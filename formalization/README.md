@@ -1,8 +1,10 @@
 # Lean formalization
 
 This is the repository-local mathlib project for the capacity-one
-Erdős--Herzog--Piranian proof candidate. It is intentionally at a bootstrap
-stage: `Formalization/Basic.lean` is a smoke test, not part of the theorem.
+Erdős--Herzog--Piranian proof candidate. The local conditional proof chain is
+implemented and compiled; PT1--PT3 and ENT remain explicit external
+interfaces. `Formalization/Basic.lean` is only a smoke test and is not part of
+the theorem.
 
 ## Build
 
@@ -50,8 +52,11 @@ configuration; it is not required by the project.
 For a compact read-only overview of the capacity-one theorem boundary, run:
 
 ```sh
+export ELAN_HOME="$PWD/.elan"
+export XDG_CACHE_HOME="$PWD/.cache"
+export PATH="$ELAN_HOME/bin:$PATH"
 cd formalization
-../.elan/bin/lake env lean Formalization/EHP/CapacityOneAudit.lean
+lake env lean Formalization/EHP/CapacityOneAudit.lean
 ```
 
 This prints the target theorem type, `CapacityOneExternalInputs`, the PT1/PT2/
@@ -188,15 +193,17 @@ PT1 also explicitly records support of the equilibrium measure on `K`, which
 is required by the augmented finite measure used in the root stage.
 
 The fixed-disk `Lp` strong-law bridge is used by the compiled capacity-one
-stage. Checkpoint `c2b463e` passed a fresh run of
-`./scripts/build-lean-formalization.sh`; the current uncommitted
-four-interface refactor was verified at the earlier checkpoint. It removes
-the standalone polar axiom and compiler-checked the local infrastructure
-added at that point. The current interface expansion and complete draft pass
-have been compiler-tested in the full Lake build.
+stage. The complete four-interface theorem is in the normal Lake graph and
+passes `./scripts/build-lean-formalization.sh`. The refactored dependency
+packages remain outside that graph and are checked separately with
+`./scripts/audit-lean-dependencies.sh`; this separation prevents source
+contracts from being mistaken for implementations of the external
+mathematics.
 
-The completed kernel design trail and next dependency are recorded in
+The completed kernel design trail is recorded in
 [`../investigations/2026-07-11-lean-planar-log-kernel.md`](../investigations/2026-07-11-lean-planar-log-kernel.md).
+The active next dependency is PT3, as recorded in
+[`../index/current-status.md`](../index/current-status.md).
 
 Record substantive proof design or a blocker in `../investigations/` before
 promoting a reusable Lean-facing mathematical claim. The exact dependencies

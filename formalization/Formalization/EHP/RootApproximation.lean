@@ -81,6 +81,32 @@ theorem measurable_logKernelLp (R : ℝ) (hR : 0 ≤ R) :
       (memLp_logKernelLp R hR a).toLp (fun z : ℂ ↦ Real.log ‖z - a‖)) :=
   (continuous_logKernelLp R hR).measurable
 
+/-- A probability measure carried by a compact set integrates the
+`L¹`-valued logarithmic-kernel map.  This removes the final local integrability
+obligation from the empirical strong-law application; it does not use any of
+the capacity-theory interfaces. -/
+theorem integrable_logKernelLp_of_compact_support
+    (R : ℝ) (hR : 0 ≤ R) (μ : Measure ℂ) [IsProbabilityMeasure μ]
+    (K : Set ℂ) (hK : IsCompact K) (hKae : μ Kᶜ = 0) :
+    Integrable (fun a : ℂ ↦
+      (memLp_logKernelLp R hR a).toLp
+        (fun z : ℂ ↦ Real.log ‖z - a‖)) μ := by
+  let f : ℂ → Lp (α := ℂ) ℝ 1
+      (volume.restrict (Metric.closedBall 0 R)) := fun a ↦
+    (memLp_logKernelLp R hR a).toLp
+      (fun z : ℂ ↦ Real.log ‖z - a‖)
+  have hf_cont : Continuous f := by
+    simpa [f] using continuous_logKernelLp R hR
+  have hf_on : IntegrableOn f K μ :=
+    hf_cont.continuousOn.integrableOn_compact hK
+  have hK_mem : ∀ᵐ a ∂μ, a ∈ K := by
+    rw [ae_iff]
+    change μ Kᶜ = 0
+    exact hKae
+  change Integrable f (μ.restrict K) at hf_on
+  rw [Measure.restrict_eq_self_of_ae_mem hK_mem] at hf_on
+  simpa [f] using hf_on
+
 /-- Draft strong-law bridge: once an i.i.d. sequence with the right law is
 given, composing with an integrable Banach-valued observable gives almost sure
 convergence of empirical averages to the mean.
@@ -196,6 +222,27 @@ theorem exists_empiricalRootApproximation (R : ℝ) (hR : 0 ≤ R)
               (𝓝 (∫ a, (memLp_logKernelLp R hR a).toLp
                 (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ)) := by
   simpa using exists_strongLaw_logKernelLp (R := R) hR μ hf
+
+/- The compact-support specialization supplies the integrability hypothesis
+from the preceding local theorem, leaving only the probability and support
+conditions needed by the empirical-root application. -/
+theorem exists_empiricalRootApproximation_of_compact_support
+    (R : ℝ) (hR : 0 ≤ R) (μ : Measure ℂ) [IsProbabilityMeasure μ]
+    (K : Set ℂ) (hK : IsCompact K) (hKae : μ Kᶜ = 0) :
+    ∃ Ω : Type,
+      ∃ _ : MeasurableSpace Ω, ∃ P : Measure Ω, ∃ X : ℕ → Ω → ℂ,
+        (∀ i, Measurable (X i)) ∧ (∀ i, ProbabilityTheory.HasLaw (X i) μ P) ∧
+          ProbabilityTheory.iIndepFun X P ∧ IsProbabilityMeasure P ∧
+          ∀ᵐ ω ∂P,
+            Tendsto (fun n : ℕ ↦ (n : ℝ)⁻¹ •
+                (∑ i ∈ Finset.range n,
+                  (memLp_logKernelLp R hR (X i ω)).toLp
+                    (fun z : ℂ ↦ Real.log ‖z - X i ω‖)))
+              atTop
+              (𝓝 (∫ a, (memLp_logKernelLp R hR a).toLp
+                (fun z : ℂ ↦ Real.log ‖z - a‖) ∂μ)) := by
+  exact exists_empiricalRootApproximation R hR μ
+    (integrable_logKernelLp_of_compact_support R hR μ K hK hKae)
 
 /-! ## Deterministic finite-prefix extraction -/
 

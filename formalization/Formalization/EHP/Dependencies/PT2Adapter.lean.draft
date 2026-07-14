@@ -1,0 +1,47 @@
+/-
+PT2 adapter staging draft for the refactored PT1/named-witness boundary.
+
+The source harmonic measure is carried by the outer frontier. The constructor
+transfers that support to K using the selected PT1 frontier theorem. The active
+source package applies the unbounded-domain balayage theorem directly to the
+exterior component, so its named QEPotentialWitness already has the filled
+hull as its q.e. domain. No continuation theorem is silently inserted here.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.PT2Refactored
+import Formalization.EHP.Dependencies.PT2HarmonicMeasure
+import Formalization.EHP.Dependencies.PT2Balayage
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PT2Adapter
+
+open RefactoredBoundary
+
+structure Source
+    (pt3 : PT3)
+    (kernel : PotentialKernel)
+    (pt1 : PT1 pt3.isPolar kernel) where
+  harmonic : PT2HarmonicMeasure.Source pt3 pt1
+  balayage : PT2Balayage.Source pt3 kernel pt1 harmonic
+
+def toPT2
+    (source : Source pt3 kernel pt1) : PT2 pt3 kernel pt1 where
+  harmonicMeasure := source.harmonic.harmonicMeasure
+  harmonicMeasure_isProbability := source.harmonic.harmonicMeasure_isProbability
+  harmonicMeasure_supportedOnK := by
+    intro K hK hcap a ha
+    have hfrontierGreen : frontier (pt1.greenDomain K) =
+        frontier (pt1.filledHull K) := by
+      rw [pt1.greenDomain_eq_filledHull_compl K]
+      exact frontier_compl (pt1.filledHull K)
+    have hOuterK : frontier (pt1.greenDomain K) ⊆ K := by
+      rw [hfrontierGreen]
+      exact pt1.frontier_filledHull_subset K hK
+    apply measure_mono_null
+    · exact Set.compl_subset_compl.mpr hOuterK
+    · exact source.harmonic.harmonicMeasure_supportedOnOuterBoundary K hK hcap a ha
+  balayagePotential := source.balayage.balayagePotential
+
+end Formalization.EHP.Dependencies.PT2Adapter

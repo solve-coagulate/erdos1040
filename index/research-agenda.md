@@ -13,10 +13,11 @@ This page selects the next research target. It is a work-ordering device, not ev
 
 ### Status now
 
-The repository contains a compiled Lean theorem
+The repository contains a Lean theorem that compiled at the last recorded
+checkpoint,
 `capacityOne_conditional_four_interfaces_draft`, conditional on four explicit
-external interfaces: PT1, PT2, PT3, and ENT. The local construction chain is
-proved and the full Lake build passes. The four interfaces are structured
+external interfaces: PT1, PT2, PT3, and ENT. The local construction chain was
+proved at that checkpoint. The four interfaces are structured
 mathematical inputs, not project-defined Lean axioms; they are not yet proved
 in this repository. The human proof candidate is internally documented but is
 not independently refereed and does not yet establish publication priority.
@@ -64,6 +65,30 @@ The separate human-proof and Lean staging workspaces are organized under
 `formalization/Formalization/EHP/Dependencies/`. Each dependency must be
 completed independently before an adapter is added to the unconditional
 theorem path.
+The refactored Lean boundary is now split into shared-kernel, PT3, PT1, PT2,
+ENT, and external-bundle draft modules; the module map is maintained in the
+dependency package README.
+Within those packages, the classical source contracts are separately exposed
+as `ENTSource`, `PT1Capacity`, `PT2HarmonicMeasure`, `PT2Balayage`, and
+`PT3SubharmonicSource`; the corresponding adapters consume them without
+adding hidden theorem inputs.
+
+The complete package drafts are now present in each dependency directory. The
+shared boundary refactor in
+[`dependency-proofs/boundary-refactor.md`](../dependency-proofs/boundary-refactor.md)
+has been materialized and checked: PT1/PT2 now use named q.e. witnesses whose
+identity, kernel finiteness, and atomlessness refer to the same exceptional
+set, and classical extended-real potentials are connected to the real-valued
+Bochner representation only under explicit hypotheses. The remaining work is
+source-to-field validation and formal proof or import of the classical source
+facts.
+The full remaining-input inventory is maintained in
+[`dependency-proofs/assumption-register.md`](../dependency-proofs/assumption-register.md).
+Uncompiled Lean-shaped PT1 and PT2 adapters now accompany the ENT adapter; they
+are deliberately outside the Lake graph. The current monitored pass has
+checked the split boundary, the four local adapters, and the shared
+kernel/polar/atomlessness consequence drafts. The remaining source-theorem
+obligations are still explicit.
 
 Literature acceptance alone is not a Lean proof. A completed unconditional
 formalization requires these interfaces to be proved or formally imported;
@@ -83,7 +108,7 @@ The theorem-first manuscript is now in [`paper/main.tex`](../paper/main.tex):
 it contains the precise theorem, a complete human-readable proof conditional
 on PT1--PT3 and ENT, the dependency table, and the formalization record.  The
 formalization companion is in [`paper/formalization.tex`](../paper/formalization.tex).
-The remaining submission work is to:
+The submission package must continue to include:
 
 - the precise capacity-one theorem;
 - the human proof in readable mathematical form;
@@ -92,6 +117,9 @@ The remaining submission work is to:
 - an explicit distinction between proved Lean infrastructure and external
   inputs;
 - limitations, open formalization work, and source attribution.
+
+The mechanical and metadata release checklist is in
+[`RELEASE.md`](../RELEASE.md).
 
 Only after the external interfaces are resolved should the paper claim an
 unconditional fully formalized theorem. The repository may describe the

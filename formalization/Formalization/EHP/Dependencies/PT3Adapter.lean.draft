@@ -1,0 +1,33 @@
+/-
+PT3 adapter staging draft.
+
+The human proof package defines the shared polar predicate from nontrivial
+extended-real subharmonic witnesses and derives both area-nullness and finite
+union closure. This file records the final constructor shape; the source
+fields below are outputs of that subharmonic development, not global axioms.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.PT3Refactored
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PT3Adapter
+
+open RefactoredBoundary
+
+structure ProvenSubharmonicTheory where
+  isPolar : Set ℂ → Prop
+  polarSets_have_area_zero :
+    ∀ S : Set ℂ, isPolar S → volume S = 0
+  finitePolarUnion :
+    ∀ (exceptionalSets : Finset (Set ℂ)),
+      (∀ S : Set ℂ, S ∈ exceptionalSets → isPolar S) →
+      isPolar (⋃ S ∈ exceptionalSets, S)
+
+def toPT3 (source : ProvenSubharmonicTheory) : PT3 where
+  isPolar := source.isPolar
+  polarSets_have_area_zero := source.polarSets_have_area_zero
+  finitePolarUnion := source.finitePolarUnion
+
+end Formalization.EHP.Dependencies.PT3Adapter

@@ -1,0 +1,118 @@
+/-
+PT1 adapter staging draft for the refactored named-witness boundary.
+
+The source package is parameterized by an arbitrary compact set `E`. The
+constructor instantiates it at `E = filledHull K`; the only nontrivial local
+constructor step below is transferring that support to `K` using the filled-
+hull frontier inclusion. This file is intentionally outside
+the Lake graph; it has been directly checked while the EReal kernel and
+refactored boundary remain source contracts.
+-/
+
+import Mathlib
+import Formalization.EHP.Dependencies.PT1Refactored
+import Formalization.EHP.Dependencies.PT1Geometry
+import Formalization.EHP.Dependencies.PT1Capacity
+import Formalization.EHP.Dependencies.PT1Equilibrium
+
+open MeasureTheory
+
+namespace Formalization.EHP.Dependencies.PT1Adapter
+
+open RefactoredBoundary
+open PT1Geometry
+
+structure Source (pt3 : PT3) (kernel : PotentialKernel) where
+  geometry : PT1Geometry.Source
+  capacity : PT1Capacity.Source geometry
+  equilibrium :
+    PT1Equilibrium.Source pt3 kernel geometry capacity.capacity
+
+def toPT1 (source : Source pt3 kernel) : PT1 pt3.isPolar kernel where
+  capacity := source.capacity.capacity
+  filledHull := source.geometry.filledHull
+  filledHull_isCompact := by
+    intro K hK
+    exact PT1Geometry.filledHull_isCompact source.geometry K hK
+  subset_filledHull := by
+    intro K
+    exact PT1Geometry.subset_filledHull' source.geometry K
+  frontier_filledHull_subset := by
+    intro K hK
+    exact PT1Geometry.frontier_filledHull_subset source.geometry K hK
+  capacity_filledHull := source.capacity.capacity_filledHull
+  equilibriumMeasure :=
+    fun K ↦ source.equilibrium.equilibriumMeasureOf (source.geometry.filledHull K)
+  equilibriumMeasure_isProbability := by
+    intro K hK hcap
+    have hH := PT1Geometry.filledHull_isCompact source.geometry K hK
+    have hHcap : source.capacity.capacity (source.geometry.filledHull K) = 1 := by
+      exact source.capacity.capacity_filledHull_eq_one K hK hcap
+    have hHcapPos : 0 < source.capacity.capacity (source.geometry.filledHull K) := by
+      rw [hHcap]
+      norm_num
+    exact source.equilibrium.equilibriumMeasureOf_isProbability _ hH hHcapPos
+  equilibriumMeasure_supportedOnK := by
+    intro K hK hcap
+    have hH := PT1Geometry.filledHull_isCompact source.geometry K hK
+    have hOuterH :
+        frontier (source.geometry.exterior (source.geometry.filledHull K)) ⊆
+          frontier (source.geometry.filledHull K) :=
+      source.geometry.outerBoundary_subset_frontier
+        (source.geometry.filledHull K) hH
+    have hOuterK :
+        frontier (source.geometry.exterior (source.geometry.filledHull K)) ⊆ K :=
+      hOuterH.trans (PT1Geometry.frontier_filledHull_subset source.geometry K hK)
+    apply measure_mono_null
+    · exact Set.compl_subset_compl.mpr hOuterK
+    · exact source.equilibrium.equilibriumMeasureOf_supportedOnOuterBoundary
+        (source.geometry.filledHull K)
+        hH
+        (by
+          have hHcapPos : 0 < source.capacity.capacity (source.geometry.filledHull K) := by
+            rw [source.capacity.capacity_filledHull_eq_one K hK hcap]
+            norm_num
+          exact hHcapPos)
+  greenFunction := source.equilibrium.greenFunction
+  greenDomain := fun K ↦ (source.geometry.filledHull K)ᶜ
+  greenDomain_eq_filledHull_compl := by
+    intro K
+    rfl
+  greenDomain_isOpen := by
+    intro K hK
+    rw [← PT1Geometry.exterior_eq_filledHull_compl source.geometry K]
+    exact source.geometry.exterior_isOpen K hK
+  greenDomain_isConnected := by
+    intro K hK
+    rw [← PT1Geometry.exterior_eq_filledHull_compl source.geometry K]
+    exact source.geometry.exterior_isConnected K hK
+  greenFunction_pos_on_compl := by
+    intro K hK hcap z hz
+    have hcapPos : 0 < source.capacity.capacity K := by
+      rw [hcap]
+      norm_num
+    exact source.equilibrium.greenFunction_pos_on_filledHull K hK hcapPos z hz
+  greenFunction_continuousOn_compl := by
+    intro K hK hcap
+    have hcapPos : 0 < source.capacity.capacity K := by
+      rw [hcap]
+      norm_num
+    exact source.equilibrium.greenFunction_continuousOn_filledHull_compl K hK hcapPos
+  equilibriumPotentialWitness := by
+    intro K hK hcap
+    have hHcap := source.capacity.capacity_filledHull_eq_one K hK hcap
+    have hHcapPos : 0 < source.capacity.capacity (source.geometry.filledHull K) := by
+      rw [hHcap]
+      norm_num
+    simpa [hHcap] using source.equilibrium.equilibriumPotentialWitness
+      (source.geometry.filledHull K)
+      (PT1Geometry.filledHull_isCompact source.geometry K hK)
+      hHcapPos
+  equilibriumExteriorIdentity := by
+    intro K hK hcap z hz
+    have hcapPos : 0 < source.capacity.capacity K := by
+      rw [hcap]
+      norm_num
+    simpa [hcap] using source.equilibrium.equilibriumExteriorIdentity K hK hcapPos z hz
+
+end Formalization.EHP.Dependencies.PT1Adapter

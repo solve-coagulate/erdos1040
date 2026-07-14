@@ -4,10 +4,16 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{enumitem}
+\usepackage{fancyvrb}
 \usepackage{microtype}
 \usepackage{hyperref}
 \usepackage{fontspec}
-\setmonofont{Arial Unicode MS}
+\setmonofont{FreeMono.ttf}[
+  BoldFont=FreeMonoBold.ttf,
+  ItalicFont=FreeMonoOblique.ttf,
+  BoldItalicFont=FreeMonoBoldOblique.ttf
+]
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
 
 \hypersetup{
   colorlinks=true,
@@ -166,8 +172,9 @@ here so that the dependency boundary can be checked independently.
 \subsection{PT1: equilibrium and Green theory}
 
 For a compact $K$, PT1 supplies its filled polynomial hull $H$, capacity
-normalization, equilibrium probability measure $\omega_K$ supported on $K$,
-and an exterior Green function $g_K$.  It supplies:
+normalization, the equilibrium probability measure of $H$ (used as
+$\omega_K$), supported on $K$, and an exterior Green function $g_K$.  It
+supplies:
 \begin{itemize}[leftmargin=*]
   \item compactness of $H$ and $K\subset H$;
   \item $\partial H\subset K$ and preservation of logarithmic capacity under
@@ -176,8 +183,10 @@ and an exterior Green function $g_K$.  It supplies:
   \item $U^{\omega_K}=0$ quasi-everywhere on $H$;
   \item $U^{\omega_K}=g_K$ on the exterior domain.
 \end{itemize}
-These are the equilibrium and Green facts associated with Frostman's theorem;
-we use Saff's formulation and its normalization
+These are the equilibrium and Green facts associated with Frostman's theorem.
+The theorem is applied directly to $H$, so the q.e. identity on $H$ does not
+require a separate continuation assumption.  We use Saff's formulation and
+its normalization
 \cite{Saff2010}.
 
 \subsection{PT2: one-pole exterior balayage}
@@ -188,9 +197,11 @@ and gives, quasi-everywhere on $H$,
   U^{\omega_a}(z)=\log|z-a|-g_K(a).
 \end{equation}
 We also require probability, support, integrability, and finite-polar-union
-properties.  The one-pole identity is the standard exterior balayage formula;
-references for the normalization are Saff--Totik
-\cite[Section II.4]{SaffTotik1997} and Pritsker \cite[Equation (5.11)]{Pritsker2005}.
+properties.  Saff's equations (3.14)--(3.16) give the unbounded-domain
+balayage identity q.e. on the complement of the exterior domain, namely $H$.
+Saff--Totik \cite[Theorem II.4.4, p.~115]{SaffTotik1997} supplies the
+standard theorem, and Pritsker \cite[Equation (5.11)]{Pritsker2005} is a
+normalization cross-check.
 
 \subsection{PT3: polar-nullness}
 
@@ -207,9 +218,10 @@ bounded on the rotated strip
 \[
   \{w:\operatorname{Re}w>0,\ |\operatorname{Im}w|\geq\pi/2\},
 \]
-and whose real part tends to $+\infty$ along the positive real axis.  One
-source for this construction is Krishnapur--Lundberg--Ramachandran
-\cite{KLR2025}.  The positive-real-axis formulation is important: norm
+and whose real part tends to $+\infty$ along the positive real axis.  KLR
+attributes the construction to Nazarov--Polterovich--Sodin, Section 6, and
+records it in the paragraph preceding equation (7)
+\cite{NPS2005,KLR2025}.  The positive-real-axis formulation is important: norm
 divergence alone would not justify the positive threshold in the separator
 argument.
 
@@ -225,16 +237,17 @@ mathematical inputs; they are not imported Lean proofs.
 \toprule
 Interface & Required mathematical content & Supporting source and audit item \\
 \midrule
-PT1 & Capacity-one equilibrium potential is $0$ q.e. on the filled hull and
+PT1 & Apply Frostman to the filled hull: the capacity-one equilibrium potential
+is $0$ q.e. on the filled hull and
 equals the exterior Green function; filling preserves capacity and the
 equilibrium measure is supported on $K$. & Saff, Theorem 1.12 and the
 following Green-function discussion \cite{Saff2010}; check the sign,
-capacity-one specialization, hull domain, and exceptional set. \\
+capacity-one specialization, filled-hull instantiation, and exceptional set. \\
 PT2 & For a point $a$ exterior to the filled hull, a probability measure on $K$
 satisfies $U^{\omega_a}(z)=\log|z-a|-g_K(a)$ q.e. on the hull, with the
-required integrability. & Saff--Totik, Section II.4 \cite{SaffTotik1997}, and
-Pritsker, equation (5.11) \cite{Pritsker2005}; check the outer domain,
-support, normalization, and finite-pole union. \\
+required integrability. & Saff, equations (3.14)--(3.16)
+\cite{Saff2010}; check the unbounded exterior domain, support, normalization,
+common exceptional set, and finite-pole union. \\
 PT3 & Every polar exceptional set has zero planar Lebesgue area, using the
 same polar predicate as PT1 and PT2. & Ransford, Section 3.5
 \cite{Ransford1995}; check the predicate and the area measure. \\
