@@ -1,0 +1,4 @@
+interface:
+  display_name: "One Proof Loop"
+  short_description: "Prove one local atom at a time"
+  default_prompt: "Use -loop on one selected dependency atom and stop after one verified Lean advancement."

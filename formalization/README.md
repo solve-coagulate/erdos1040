@@ -41,6 +41,24 @@ mathlib cache, and runs a build. Both directories are ignored. Within this
 directory, `lake build` uses the pinned toolchain in `lean-toolchain`; it does
 not need a global Lean installation or default Elan toolchain.
 
+## Check one file
+
+After setup, a narrow check should not use the setup or full-build scripts.
+From the repository root, run:
+
+```sh
+export ELAN_HOME="$PWD/.elan"
+export XDG_CACHE_HOME="$PWD/.cache"
+export PATH="$ELAN_HOME/bin:$PATH"
+cd formalization
+../.elan/bin/lake env lean Formalization/EHP/Dependencies/A1RealAsymptotic.lean
+```
+
+Replace the final path with the Lean file being checked. The explicit
+repository-local environment is required because a bare `lake`/`elan` may
+try to create `~/.elan`. The setup script always performs a full `lake build`,
+so it is not the narrow-check command.
+
 The first run downloads Elan, the pinned Lean toolchain, and the mathlib
 cache, so it needs ordinary outbound network access (or the environment's
 approval for those downloads). Later builds use the local installation and

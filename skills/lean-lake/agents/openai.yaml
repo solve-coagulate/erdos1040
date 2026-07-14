@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repository Lean/Lake"
+  short_description: "Run the pinned local Lean toolchain"
+  default_prompt: "Use -lake to run a narrow Lean check with the repository-local toolchain."
