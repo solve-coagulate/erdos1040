@@ -2,6 +2,13 @@
 
 ## Handoff summary
 
+The next phase has a workflow decision: do not continue interface and adapter
+refactoring as a substitute for proving the external mathematics. Freeze the
+current conditional theorem as an integration test and decompose A1--A15 into
+human-readable proof trees and reusable atoms, working bottom-up to
+Mathlib-supported facts. The full handoff is
+[`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md).
+
 The repository has an internally audited **human proof candidate** and a
 compiled conditional Lean theorem for the arbitrary compact capacity-one
 theorem. It is not an independently refereed result or a claim of publication

@@ -59,6 +59,12 @@ before opening it.
 - `formalization/`: repository-local Lean/mathlib project and formalization
   plan.
 
+The next formalization phase is bottom-up. External citations are provenance,
+not proof atoms: decompose each A1--A15 obligation into human-readable local
+lemmas, then prove those lemmas in Lean before extending the conditional
+theorem. The handoff and recommended dependency grouping are in
+[`strategies/bottom-up-dependency-formalization.md`](strategies/bottom-up-dependency-formalization.md).
+
 ## Reproduce the checked artifact
 
 After the one-time Lean setup described in

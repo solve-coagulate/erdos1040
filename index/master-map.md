@@ -15,7 +15,9 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `open-questions/`: unresolved subproblems.
 - `investigations/`: chronological research attempts and promotion decisions.
 - `dependency-proofs/`: source audits and implementation contracts for the
-  four external interfaces PT1--PT3 and ENT.
+  four external interfaces PT1--PT3 and ENT. New dependency work follows the
+  bottom-up proof-tree handoff in
+  [`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md).
 - `index/`: maps, summaries, and status pages.
 
 ## Primary entry points
@@ -30,6 +32,7 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - [`index/raw-retirement-audit.md`](raw-retirement-audit.md)
 - [`index/current-status.md`](current-status.md)
 - [`index/research-agenda.md`](research-agenda.md)
+- [`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md)
 - [`investigations/README.md`](../investigations/README.md)
 
 ## Recommended atomic file types

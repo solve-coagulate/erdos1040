@@ -9,6 +9,10 @@ This page selects the next research target. It is a work-ordering device, not ev
 3. Work on one precise proposition or counterexample at a time.
 4. At the end, promote the durable result or record the exact blocker under the promotion rules in [`investigations/README.md`](../investigations/README.md).
 
+For external-dependency work, also read
+[`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md).
+An external citation is provenance for a proof tree, not a completed atom.
+
 ## Current Formalization and Publication Roadmap
 
 ### Status now
@@ -33,26 +37,31 @@ The persistent audit entry point is
 It prints the target theorem, the external-input bundle, all four interface
 definitions, and the proof-term axiom audit.
 
-### Phase 1: clean the formalization boundary
+### Phase 1: freeze the integration boundary and build dependency proof trees
 
-1. Move the target proposition, strict-lemniscate infimum, and
-   `CapacityOneExternalInputs` into a small boundary module.
-2. Keep PT1, PT2, PT3, and ENT in their own modules.
-3. Move or isolate the legacy `CapacityOneInputs` and stage-implementation
-   scaffold so it cannot be mistaken for the final dependency boundary.
-4. Keep the audit module as a read-only overview and update it whenever the
-   public theorem boundary changes.
+1. Freeze the compiled conditional theorem as an integration regression test.
+2. For each A-item, write the exact human proof decomposition before adding
+   more adapter or interface code.
+3. Create reusable proof atoms down to statements supported by Mathlib or a
+   separately audited external theorem.
+4. Develop the atoms bottom-up in Lean, keeping source audits and local proofs
+   visibly separate.
+5. Keep PT1, PT2, PT3, and ENT in their own dependency packages; use the
+   detailed handoff in [`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md).
 
-### Phase 2: formalize or attribute the external interfaces
+### Phase 2: formalize or attribute the dependency atoms and interfaces
 
-For each of PT1, PT2, PT3, and ENT:
+For each A-item and then each of PT1, PT2, PT3, and ENT:
 
-1. State the exact mathematical theorem required by the proof.
-2. Compare its normalization, domain, exceptional sets, and finiteness
+1. State the exact mathematical theorem or lemma required by the proof.
+2. Decompose it into human proof atoms and identify the first genuinely
+   external node.
+3. Compare its normalization, domain, exceptional sets, and finiteness
    hypotheses with the cited literature.
-3. Either prove it in Lean, import a formally verified Lean result with clear
+4. Either prove each node in Lean, import a formally verified Lean result with clear
    provenance, or retain it explicitly as an attributed conditional input.
-4. Record the result in an atom/investigation and update the audit module.
+5. Record the result in an atom/investigation and update the dependency
+   package and audit register.
 
 The current field-by-field checklist is
 [`index/lean-interface-correspondence.md`](lean-interface-correspondence.md).
@@ -90,9 +99,11 @@ checked the split boundary, the four local adapters, and the shared
 kernel/polar/atomlessness consequence drafts. The remaining source-theorem
 obligations are still explicit.
 
-Literature acceptance alone is not a Lean proof. A completed unconditional
-formalization requires these interfaces to be proved or formally imported;
-until then, the correct status is “Lean-verified conditional theorem.”
+Literature acceptance alone is not a Lean proof. A compiled adapter is not a
+proof of the cited source theorem. A completed unconditional formalization
+requires the relevant proof trees and interfaces to be proved or formally
+imported; until then, the correct status is “Lean-verified conditional
+theorem.”
 
 ### Phase 3: independent mathematical review
 
