@@ -76,6 +76,7 @@ lean_file: "formalization/Formalization/EHP/Dependencies/A1LayerModulusDecayBrid
 
 
 
+
 # A1 source atom: uniform decay on the vertical transition layer
 
 ## Status

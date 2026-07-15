@@ -76,6 +76,7 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "re
 
 
 
+
 # A3 child: common finite point gives a non-bottom sum
 
 ## Statement

@@ -1,14 +1,18 @@
 ---
 id: "A3-positive-measure-infinite-constant-lintegral"
 package: "PT3"
-kind: "source"
-status: "source-needed-for-decomposition"
+kind: "lean"
+status: "proven"
 depends_on: []
+lean_file: "formalization/Formalization/EHP/Dependencies/PT3A3AdditionEndpointIntegralInfiniteLevel.lean"
 source: "Mathlib MeasureTheory lower integral of a constant"
-history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated the infinite-constant lower-integral child from the positive-measure endpoint contradiction"}]
+history: [
+  {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated the infinite-constant lower-integral child from the positive-measure endpoint contradiction"},
+  {"status": "proven", "date": "2026-07-15", "observation": "reused the checked positive-level theorem `PT3A3AdditionEndpointIntegralInfiniteLevel.lintegral_eq_top_of_top_on_positive_measure_set`; narrow check `./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3AdditionEndpointIntegralInfiniteLevel.lean` exited 0"}
+]
 ---
 
-# A3 source child: infinite constant has infinite lower integral
+# A3 child: infinite constant has infinite lower integral
 
 ## Statement
 
@@ -37,4 +41,9 @@ that restricted-measure convention is fixed.
 
 ## Status
 
-`source-needed-for-decomposition`.
+`proven`: the checked local theorem `PT3A3AdditionEndpointIntegralInfiniteLevel`
+already packages the constant-`∞` restricted integral as a special case.
+
+## Lean verification
+
+`./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3AdditionEndpointIntegralInfiniteLevel.lean`

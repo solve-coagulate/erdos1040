@@ -17,6 +17,7 @@ history: [{"status": "assembly", "date": "2026-07-15", "observation": "root atom
 
 <!-- atom-query:graph-dependencies:end -->
 
+
 # EHP capacity-one theorem root
 
 ## Status

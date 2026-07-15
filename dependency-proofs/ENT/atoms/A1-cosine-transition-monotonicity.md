@@ -75,6 +75,7 @@ lean_file: "formalization/Formalization/EHP/Dependencies/A1CosineTransitionMonot
 
 
 
+
 # A1 source atom: cosine transition monotonicity
 
 ## Status

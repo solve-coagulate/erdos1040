@@ -61,6 +61,7 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
 # A4 child: closed disks exhaust the plane
 
 ## Statement

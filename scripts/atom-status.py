@@ -11,6 +11,44 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def static_row(node):
+    dependencies = (
+        "<ul>" + "".join(
+            f"<li><code>{html.escape(str(dep))}</code></li>"
+            for dep in node["depends_on"]
+        ) + "</ul>"
+        if node["depends_on"] else "—"
+    )
+    history_items = []
+    for item in node["history"]:
+        if isinstance(item, dict):
+            date = item.get("date", item.get("observed", ""))
+            status = item.get("status", "")
+            observation = item.get("observation", "")
+        else:
+            date, status, observation = "", "", item
+        history_items.append(
+            f"<li>{html.escape(str(date))}: {html.escape(str(status))} "
+            f"{html.escape(str(observation))}</li>"
+        )
+    history = "<ul>" + "".join(history_items) + "</ul>"
+    return (
+        f"<tr><td>{html.escape(node['graph_group'])}</td>"
+        f"<td>{html.escape(str(node['tree_order'] or '—'))}</td>"
+        f"<td>{html.escape(str(node['depth'] if node['depth'] is not None else '—'))}</td>"
+        f"<td><code>{html.escape(node['id'])}</code><br>"
+        f"<small>{html.escape(node['path'])}</small></td>"
+        f"<td>{html.escape(node['package'])}</td>"
+        f"<td>{html.escape(node['kind'])}</td>"
+        f"<td class=\"{html.escape(str(node['status']))}\">"
+        f"{html.escape(str(node['status']))}</td>"
+        f"<td>{dependencies}</td>"
+        f"<td>{('<code>' + html.escape(node['lean_file']) + '</code>') if node['lean_file'] else '—'}</td>"
+        f"<td><details><summary>{len(node['history'])} entries</summary>"
+        f"{history}</details></td></tr>"
+    )
+
+
 def query(command, scope=None, root=None):
     args = [sys.executable, str(ROOT / "scripts" / "atom-query.py"), command, "--json"]
     if scope:
@@ -47,6 +85,12 @@ def main():
             else "detached-core" if node["package"] == "core"
             else "detached-dependency"
         )
+    nodes.sort(key=lambda node: (
+        node["tree_order"] is None,
+        node["tree_order"] if node["tree_order"] is not None else 10**9,
+        node["id"],
+    ))
+    static_rows = "\n".join(static_row(node) for node in nodes)
     payload = json.dumps({"nodes": nodes, "ready": ready, "frontier": frontier,
                           "suggestions": suggestions, "tree": tree,
                           "report": report, "root": args.root})
@@ -72,7 +116,8 @@ details{{margin:.5rem 0}} ul{{margin-top:.25rem}}
 <details open><summary>Suggested next atoms</summary><ul id=\"suggestions\"></ul></details>
 <p><input id=\"filter\" placeholder=\"Filter by atom, package, status, or kind…\"></p>
 <table><thead><tr><th>Group</th><th>Order</th><th>Depth</th><th>Atom</th><th>Package</th><th>Kind</th><th>Status</th><th>Dependencies</th><th>Lean file</th><th>History</th></tr></thead>
-<tbody id=\"atoms\"></tbody></table>
+<tbody id=\"atoms\">{static_rows}</tbody></table>
+<noscript><p>JavaScript is disabled; the complete atom table is shown above, but filtering is unavailable.</p></noscript>
 <script>
 const data={payload}; const nodes=data.nodes; const counts={{}};
 nodes.forEach(n=>counts[n.status]=(counts[n.status]||0)+1);

@@ -52,6 +52,7 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
 # A3 child: finite-branch USC threshold selection
 
 ## Statement

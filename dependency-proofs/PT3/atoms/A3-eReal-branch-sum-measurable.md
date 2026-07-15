@@ -19,6 +19,7 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "proved meas
 
 
 
+
 # A3 child: measurable sum of EReal branches
 
 ## Statement

@@ -17,6 +17,7 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "cr
 <!-- atom-query:graph-dependencies:end -->
 
 
+
 # A11 child: transfer outer-boundary support to K
 
 ## Statement

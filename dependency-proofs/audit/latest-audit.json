@@ -56,7 +56,9 @@
     "A3-logarithmic-pole-period-integer-zero",
     "A3-logarithmic-witness-locus",
     "A3-negative-circle-exp-parametrization",
-    "A3-negative-circle-product-measurable-space-affine"
+    "A3-negative-circle-product-measurable-space-affine",
+    "A3-positive-measure-infinite-constant-lintegral",
+    "A3-positive-measure-infinite-level-restrict"
   ],
   "missing_dependencies": [],
   "missing_front_matter": [],
@@ -64,15 +66,13 @@
   "proven_lean_missing_files": [],
   "root": "EHP-capacity-one",
   "root_tree_nodes": 203,
-  "root_tree_open": 147,
-  "root_tree_proven": 56,
+  "root_tree_open": 144,
+  "root_tree_proven": 59,
   "source_missing_citations": [
     "A10-source-finiteness",
     "A3-circle-pushforward-evaluation",
     "A3-circle-pushforward-zero-scaling",
-    "A3-positive-measure-infinite-constant-lintegral",
-    "A3-positive-measure-infinite-level-mono-ae",
-    "A3-positive-measure-infinite-level-restrict"
+    "A3-positive-measure-infinite-level-mono-ae"
   ],
   "status_mismatches": []
 }

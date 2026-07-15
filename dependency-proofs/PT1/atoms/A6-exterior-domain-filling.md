@@ -14,6 +14,7 @@ source: "PT1 filled-hull geometry; Saff Definition 1.8/Theorem 1.9 outer-boundar
 - [[dependency-proofs/PT1/atoms/A6-filled-hull-geometry.md|A6-filled-hull-geometry]]
 
 <!-- atom-query:graph-dependencies:end -->
+
 # A6 child: filling preserves the exterior domain
 
 ## Statement

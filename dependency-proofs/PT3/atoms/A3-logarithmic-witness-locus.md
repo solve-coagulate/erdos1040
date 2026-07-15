@@ -75,6 +75,7 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "proved that
 
 
 
+
 # A3 child: logarithmic witness bottom locus
 
 ## Statement

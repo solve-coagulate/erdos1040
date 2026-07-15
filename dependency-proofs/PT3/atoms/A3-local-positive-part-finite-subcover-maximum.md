@@ -29,6 +29,7 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
 # A3 source child: finite-subcover maximum arithmetic
 
 The uniform bound extracted from this finite maximum is recorded separately in

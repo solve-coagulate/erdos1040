@@ -18,6 +18,7 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "im
 <!-- atom-query:graph-dependencies:end -->
 
 
+
 # A7 atom: equilibrium measure and Frostman identity
 
 ## Status

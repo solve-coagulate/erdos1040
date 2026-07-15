@@ -20,6 +20,7 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "proved fini
 
 
 
+
 # A3 Lean child: finite lower integral of a sum
 
 ## Statement

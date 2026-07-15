@@ -1,14 +1,18 @@
 ---
 id: "A3-positive-measure-infinite-level-restrict"
 package: "PT3"
-kind: "source"
-status: "source-needed-for-decomposition"
+kind: "lean"
+status: "proven"
 depends_on: []
+lean_file: "formalization/Formalization/EHP/Dependencies/PT3A3AdditionEndpointInfiniteLevelIndicatorTop.lean"
 source: "Mathlib MeasureTheory lintegral restriction formula"
-history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated the measurable-set restriction rewrite needed to expose the infinite level set"}]
+history: [
+  {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated the measurable-set restriction rewrite needed to expose the infinite level set"},
+  {"status": "proven", "date": "2026-07-15", "observation": "reused the checked indicator rewrite theorem `PT3A3AdditionEndpointInfiniteLevelIndicatorTop.indicator_top_lintegral_eq_top`; narrow check `./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3AdditionEndpointInfiniteLevelIndicatorTop.lean` exited 0"}
+]
 ---
 
-# A3 source child: restriction rewrite for a level set
+# A3 child: restriction rewrite for a level set
 
 ## Statement
 
@@ -36,4 +40,9 @@ representation is fixed.
 
 ## Status
 
-`source-needed-for-decomposition`.
+`proven`: the exact restricted integral rewrite is already packaged by the
+checked local indicator theorem.
+
+## Lean verification
+
+`./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3AdditionEndpointInfiniteLevelIndicatorTop.lean`

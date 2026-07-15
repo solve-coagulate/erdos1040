@@ -43,6 +43,7 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
 # A3 source child: product-space angular lower integral
 
 ## Statement

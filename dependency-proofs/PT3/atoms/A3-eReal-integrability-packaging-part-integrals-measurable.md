@@ -1,11 +1,15 @@
 ---
 id: "A3-eReal-integrability-packaging-part-integrals-measurable"
 package: "PT3"
-kind: "source"
-status: "source-needed-for-decomposition"
+kind: "lean"
+status: "proven"
 depends_on: ["A3-eReal-norm-positive-negative-bound"]
+lean_file: "formalization/Formalization/EHP/Dependencies/PT3A3ERealBranchCompositionMeasurable.lean"
 source: "Mathlib EReal measurable positive/negative-part API; repository ERealFiniteAE.lean"
-history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated measurability of the two nonnegative part integrands before lower-integral addition"}]
+history: [
+  {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated measurability of the two nonnegative part integrands before lower-integral addition"},
+  {"status": "proven", "date": "2026-07-15", "observation": "reused the checked branch-composition lemma in `Formalization.EHP.Dependencies.PT3A3ERealBranchCompositionMeasurable`; narrow check `./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3ERealBranchCompositionMeasurable.lean` exited 0"}
+]
 ---
 <!-- atom-query:graph-dependencies:start -->
 
@@ -14,6 +18,7 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 - [[dependency-proofs/PT3/atoms/A3-eReal-norm-positive-negative-bound.md|A3-eReal-norm-positive-negative-bound]]
 
 <!-- atom-query:graph-dependencies:end -->
+
 
 
 
@@ -62,11 +67,14 @@ either integral is finite.
 
 ## Status and Lean boundary
 
-`source-needed-for-decomposition`: the branch names and endpoint convention
-must be fixed before attaching a Lean theorem without changing the packaging
-interface.
+`proven`: the measurable branch pair is already packaged by the checked local
+Lean lemma `PT3A3ERealBranchCompositionMeasurable.measurable_positive_negative_branches`.
 
 ## Source correspondence
 
 Mathlib EReal positive/negative-part measurability API; repository
 `ERealFiniteAE.lean` packaging.
+
+## Lean verification
+
+`./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3ERealBranchCompositionMeasurable.lean`

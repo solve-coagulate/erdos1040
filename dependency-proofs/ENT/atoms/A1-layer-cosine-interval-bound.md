@@ -75,6 +75,7 @@ lean_file: "formalization/Formalization/EHP/Dependencies/A1CosineIntervalBound.l
 
 
 
+
 # A1 source atom: cosine bound on the vertical transition intervals
 
 ## Status

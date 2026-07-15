@@ -75,6 +75,7 @@ history: [{"status": "source-needed-for-decomposition", "observed": "2026-07-15"
 
 
 
+
 # A1 source atom: flatness of the horizontal bump at the endpoints
 
 ## Statement

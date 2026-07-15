@@ -76,6 +76,7 @@ lean_file: "formalization/Formalization/EHP/Dependencies/A1ExpExpBoundedErrorRat
 
 
 
+
 # A1 atom: NPS bounded error to the ENT ratio
 
 ## Status

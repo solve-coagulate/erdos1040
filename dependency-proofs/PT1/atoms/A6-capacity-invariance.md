@@ -15,6 +15,7 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "im
 - [[dependency-proofs/PT1/atoms/A6-capacity-normalization.md|A6-capacity-normalization]]
 
 <!-- atom-query:graph-dependencies:end -->
+
 # A6 atom: capacity is invariant under filling
 
 ## Status

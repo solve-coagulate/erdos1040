@@ -77,6 +77,7 @@ source: "KLR paragraph immediately before equation (7); NPS §6.1 cutoff constru
 
 
 
+
 # A1 source atom: real-axis symmetry of the separator
 
 ## Statement

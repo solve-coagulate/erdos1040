@@ -30,6 +30,7 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "isolated st
 
 
 
+
 # A3 Lean atom: strict EReal threshold addition on an intersection
 
 ## Statement

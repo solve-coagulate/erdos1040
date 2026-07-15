@@ -1,11 +1,15 @@
 ---
 id: "A4-singular-level-null-from-integrability"
 package: "PT3"
-kind: "source"
-status: "source-needed-for-decomposition"
+kind: "lean"
+status: "proven"
 depends_on: ["A3-eReal-integrability-ae-finite-norm", "A3-eReal-norm-finite-iff"]
+lean_file: "formalization/Formalization/EHP/Dependencies/PT3A4SingularLevelNullFromIntegrability.lean"
 source: "formalization/Formalization/EHP/Dependencies/ERealFiniteAE.lean; measure-theoretic level-set argument"
-history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "recovered the exact local singular-level nullity step from the proven finite-a.e. EReal norm lemma"}]
+history: [
+  {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "recovered the exact local singular-level nullity step from the proven finite-a.e. EReal norm lemma"},
+  {"status": "proven", "date": "2026-07-15", "observation": "formalized the level-set nullity consequence from finite `eRealNorm` integrability; narrow check `./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A4SingularLevelNullFromIntegrability.lean` exited 0"}
+]
 ---
 <!-- atom-query:graph-dependencies:start -->
 
@@ -15,6 +19,7 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 - [[dependency-proofs/PT3/atoms/A3-eReal-norm-finite-iff.md|A3-eReal-norm-finite-iff]]
 
 <!-- atom-query:graph-dependencies:end -->
+
 
 
 
@@ -93,6 +98,9 @@ records the missing level-set packaging needed by A4.
 
 ## Status
 
-`source-needed-for-decomposition`: the mathematical step is recovered, but the
-restricted-measure level-set API has not yet been isolated as a checked Lean
-atom.
+`proven`: the endpoint level set is null by `finite_ae_of_eRealLIntegrable`
+and the `ae_iff` measure-zero conversion.
+
+## Lean verification
+
+`./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A4SingularLevelNullFromIntegrability.lean`

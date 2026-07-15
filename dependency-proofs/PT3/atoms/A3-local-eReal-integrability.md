@@ -76,6 +76,7 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "im
 
 
 
+
 # A3 atom: local extended-real integrability of a nontrivial subharmonic function
 
 ## Status

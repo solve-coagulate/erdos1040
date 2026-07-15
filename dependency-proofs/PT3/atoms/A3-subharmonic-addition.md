@@ -78,6 +78,7 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "im
 
 
 
+
 # A3 atom: addition of nontrivial extended-real subharmonic witnesses
 
 ## Status

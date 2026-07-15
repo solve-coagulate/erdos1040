@@ -1,11 +1,15 @@
 ---
 id: "A3-addition-positive-part-lintegral-mono-ae"
 package: "PT3"
-kind: "source"
-status: "source-needed-for-decomposition"
+kind: "lean"
+status: "proven"
 depends_on: ["A3-addition-mean-positive-branch-order"]
+lean_file: "formalization/Formalization/EHP/Dependencies/PT3A3AdditionPositivePartLIntegralMonoAE.lean"
 source: "Mathlib MeasureTheory lintegral_mono_ae; Ransford §§2.5–2.6"
-history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated the exact almost-everywhere lower-integral monotonicity obligation from positive circle-mean addition"}]
+history: [
+  {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "isolated the exact almost-everywhere lower-integral monotonicity obligation from positive circle-mean addition"},
+  {"status": "proven", "date": "2026-07-15", "observation": "formalized the direct `lintegral_mono_ae` wrapper; narrow check `./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3AdditionPositivePartLIntegralMonoAE.lean` exited 0"}
+]
 ---
 <!-- atom-query:graph-dependencies:start -->
 
@@ -22,7 +26,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
-# A3 source child: positive-part lower-integral monotonicity almost everywhere
+
+# A3 child: positive-part lower-integral monotonicity almost everywhere
 
 ## Statement
 
@@ -44,10 +49,15 @@ into the required almost-everywhere inequality before this child is invoked.
 
 ## Status and Lean boundary
 
-`source-needed-for-decomposition`: the source-facing branch representation is
-not yet fixed, so attaching a Lean theorem would risk changing the interface.
+`proven`: the local theorem is a direct wrapper around Mathlib's
+`lintegral_mono_ae`. The measurable hypotheses remain in the atom statement,
+but the narrow proof only needs the a.e. order hypothesis.
 
 ## Source correspondence
 
 This is the lower-integral monotonicity step in
 `A3-addition-mean-positive-lintegral-monotonicity`.
+
+## Lean verification
+
+`./scripts/check-lean-file.sh Formalization/EHP/Dependencies/PT3A3AdditionPositivePartLIntegralMonoAE.lean`

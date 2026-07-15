@@ -77,6 +77,7 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
 # A3 child: finite norm excludes the endpoint loci almost everywhere
 
 ## Statement

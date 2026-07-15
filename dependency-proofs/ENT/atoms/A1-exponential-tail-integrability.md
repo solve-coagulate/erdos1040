@@ -69,6 +69,7 @@ source: "NPS Section 6.1, p. 26, exponential decay estimate after (6.5)"
 
 
 
+
 # A1 source atom: exponential tail integrability
 
 ## Statement

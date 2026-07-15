@@ -45,6 +45,7 @@ history: [{"status": "needs-check", "date": "2026-07-15", "observation": "added 
 
 
 
+
 # A3 child: finite EReal threshold selection
 
 ## Statement

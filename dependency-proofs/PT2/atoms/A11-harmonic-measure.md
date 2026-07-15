@@ -15,6 +15,7 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "im
 - [[dependency-proofs/PT2/atoms/A11-support-transfer.md|A11-support-transfer]]
 
 <!-- atom-query:graph-dependencies:end -->
+
 # A11 atom: exterior harmonic measure
 
 ## Status

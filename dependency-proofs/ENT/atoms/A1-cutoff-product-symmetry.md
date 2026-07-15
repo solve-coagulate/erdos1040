@@ -76,6 +76,7 @@ history: [{"status": "source-needed-for-decomposition", "observed": "2026-07-15"
 
 
 
+
 # A1 source atom: product cutoff and support geometry
 
 ## Status
