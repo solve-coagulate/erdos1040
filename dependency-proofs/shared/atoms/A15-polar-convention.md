@@ -1,3 +1,11 @@
+---
+id: "A15-polar-convention"
+package: "shared"
+kind: "source"
+status: "source-required"
+depends_on: []
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A15 atom: source polarity equals the shared PT3 polarity
 
 ## Status

@@ -1,3 +1,11 @@
+---
+id: "A5-finite-polar-union-proof-tree"
+package: "PT3"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "unclassified", "date": "2026-07-15", "observation": "linked binary and finite-family child atoms recovered for A5"}]
+---
 # A5 finite polar unions: depth-first proof tree
 
 ## Target
@@ -8,6 +16,8 @@ predicate.
 ## Tree
 
 ### 1. Binary union
+
+Durable child: [A5-binary-polar-union](A5-binary-polar-union.md).
 
 Let `S` and `T` have witnesses `u` and `v`. Find a point `z0` at which both
 witnesses are finite. On a disk of positive area, A3 local integrability
@@ -34,6 +44,9 @@ Leaves:
 - witness nontriviality from the common finite point.
 
 ### 3. Finite induction
+
+Durable child: [A5-finite-family-induction](A5-finite-family-induction.md).
+The empty-family leaf is isolated in [A5-empty-polar-base](A5-empty-polar-base.md).
 
 Use the binary result with the empty-set base case and induct over a finite
 index set. Do not generalize this claim to countable unions: that is not

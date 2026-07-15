@@ -1,3 +1,11 @@
+---
+id: "common-core-theorem"
+package: "core"
+kind: "research"
+status: "failed"
+depends_on: []
+history: [{"status": "failed", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Common-Core Theorem
 
 ## Status

@@ -22,16 +22,23 @@ For first setup on a fresh checkout, read and run
 fetches the cache, and runs a full build. Do not use it for a narrow proof
 check when the toolchain is already installed: it always runs `lake build`.
 
-For one file, enter `formalization/` and run:
+For one file, run this canonical wrapper from the repository root:
 
 ```sh
-../.elan/bin/lake env lean Formalization/EHP/Dependencies/A1RealAsymptotic.lean
+./scripts/check-lean-file.sh Formalization/EHP/Dependencies/A1RealAsymptotic.lean
 ```
 
-Replace the file path with the target module. This is the preferred narrow
-check and reports the actual exit status. For the full project, use
+Replace the file path with the target module. The wrapper sets the environment,
+enters `formalization/`, invokes the pinned `.elan/bin/lake`, and propagates
+Lean's actual exit status. Do not reconstruct this command from memory or use
+another working-directory variant. For the full project, use
 `./scripts/build-lean-formalization.sh` from the root after reading it; it is
 not a substitute for a single-file check.
+
+The wrapper is the only approved narrow-check entry point for proof-loop work.
+Read this skill before editing or checking a Lean atom, and record the exact
+wrapper command in the atom's verification section. Existing atom records may
+contain equivalent legacy command spellings; do not copy those spellings.
 
 Do not claim a file is compiled or verified unless the command actually ran
 and exited successfully. Preserve existing warnings unless the user asks for

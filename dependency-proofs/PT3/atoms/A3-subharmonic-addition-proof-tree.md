@@ -1,3 +1,11 @@
+---
+id: "A3-subharmonic-addition-proof-tree"
+package: "PT3"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A3 subharmonic addition: proof tree
 
 ## Target

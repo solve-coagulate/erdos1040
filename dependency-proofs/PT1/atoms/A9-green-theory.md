@@ -1,3 +1,11 @@
+---
+id: "A9-green-theory"
+package: "PT1"
+kind: "source"
+status: "source-required"
+depends_on: []
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A9 atom: exterior Green function
 
 ## Status

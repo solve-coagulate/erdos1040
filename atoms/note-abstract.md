@@ -1,3 +1,11 @@
+---
+id: "note-abstract"
+package: "core"
+kind: "research"
+status: "reference"
+depends_on: []
+history: [{"status": "reference", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Note Abstract
 
 ## Status

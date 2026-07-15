@@ -1,3 +1,12 @@
+---
+id: "A1-real-part-eventually-positive"
+package: "ENT"
+kind: "lean"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+lean_file: "formalization/Formalization/EHP/Dependencies/A1RealPartEventuallyPositive.lean"
+---
 # A1 atom: eventual positivity of the real part
 
 ## Status
@@ -26,7 +35,7 @@ Multiplying
 Verified with the repository-local toolchain:
 
 ```sh
-ELAN_HOME="$PWD/../.elan" XDG_CACHE_HOME="$PWD/../.cache" PATH="$PWD/../.elan/bin:$PATH" ../.elan/bin/lake env lean Formalization/EHP/Dependencies/A1RealPartEventuallyPositive.lean
+./scripts/check-lean-file.sh Formalization/EHP/Dependencies/A1RealPartEventuallyPositive.lean
 ```
 
 The command exited successfully (`0`).

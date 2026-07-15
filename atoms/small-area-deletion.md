@@ -1,3 +1,11 @@
+---
+id: "small-area-deletion"
+package: "core"
+kind: "research"
+status: "tentative"
+depends_on: []
+history: [{"status": "tentative", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Small-Area Deletion
 
 ## Status

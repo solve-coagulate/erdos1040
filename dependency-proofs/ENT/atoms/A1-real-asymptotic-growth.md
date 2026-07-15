@@ -1,3 +1,12 @@
+---
+id: "A1-real-asymptotic-growth"
+package: "ENT"
+kind: "lean"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+lean_file: "formalization/Formalization/EHP/Dependencies/A1RealAsymptoticGrowth.lean"
+---
 # A1 atom: divergence of the real asymptotic denominator
 
 ## Status
@@ -33,12 +42,8 @@ with the same real exponential limit gives the stated divergence.
 Formally checked with the repository-local Lean toolchain; the command exited
 successfully:
 
-```text
-ELAN_HOME="$(pwd)/../.elan" \
-XDG_CACHE_HOME="$(pwd)/../.cache" \
-PATH="$(pwd)/../.elan/bin:$PATH" \
-../.elan/bin/lake env lean \
-  Formalization/EHP/Dependencies/A1RealAsymptoticGrowth.lean
+```sh
+./scripts/check-lean-file.sh Formalization/EHP/Dependencies/A1RealAsymptoticGrowth.lean
 ```
 
 The proof is the composition of Mathlib's two real-exponential `atTop`

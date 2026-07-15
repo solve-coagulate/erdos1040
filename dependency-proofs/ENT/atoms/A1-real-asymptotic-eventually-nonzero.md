@@ -1,3 +1,12 @@
+---
+id: "A1-real-asymptotic-eventually-nonzero"
+package: "ENT"
+kind: "lean"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+lean_file: "formalization/Formalization/EHP/Dependencies/A1RealAsymptoticEventuallyNe.lean"
+---
 # A1 atom: eventual nonvanishing on the real axis
 
 ## Status
@@ -22,7 +31,7 @@ to the eventual strict positivity of the real part.
 Verified with the repository-local toolchain:
 
 ```sh
-ELAN_HOME="$PWD/../.elan" XDG_CACHE_HOME="$PWD/../.cache" PATH="$PWD/../.elan/bin:$PATH" ../.elan/bin/lake env lean Formalization/EHP/Dependencies/A1RealAsymptoticEventuallyNe.lean
+./scripts/check-lean-file.sh Formalization/EHP/Dependencies/A1RealAsymptoticEventuallyNe.lean
 ```
 
 The command exited successfully (`0`).

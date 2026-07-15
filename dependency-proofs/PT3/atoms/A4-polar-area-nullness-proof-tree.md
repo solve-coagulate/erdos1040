@@ -1,3 +1,11 @@
+---
+id: "A4-polar-area-nullness-proof-tree"
+package: "PT3"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A4 polar area-nullness: depth-first proof tree
 
 ## Target
@@ -31,6 +39,7 @@ forces the nonnegative extended norm to have infinite integral.
 Leaves:
 
 - measurability of the level set;
+- [finite norm integral implies null `-∞` level](A4-singular-level-null-from-integrability.md);
 - restriction of planar volume to `D_n`;
 - the integral lower bound for a nonnegative extended-real function equal to
   `+infinity` on a positive-measure set;
@@ -47,6 +56,9 @@ not be asserted without proving it from `ERealLIntegrable`.
 
 Leaves:
 
+- [restricted witness nullity](A4-restricted-witness-null.md);
+- [closed-disk exhaustion](A4-closed-disk-exhaustion.md);
+- [countable null union](A4-countable-null-union.md);
 - disk-cover identity;
 - countable subadditivity/null-union theorem;
 - null subset and union-measure rules.

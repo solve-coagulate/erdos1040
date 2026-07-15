@@ -1,3 +1,11 @@
+---
+id: "A12-one-pole-balayage"
+package: "PT2"
+kind: "source"
+status: "source-required"
+depends_on: []
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A12 atom: one-pole exterior balayage identity
 
 ## Status

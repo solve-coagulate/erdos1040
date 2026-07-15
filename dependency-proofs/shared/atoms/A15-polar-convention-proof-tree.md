@@ -1,3 +1,11 @@
+---
+id: "A15-polar-convention-proof-tree"
+package: "shared"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A15 polarity-convention bridge: depth-first proof tree
 
 ## Target

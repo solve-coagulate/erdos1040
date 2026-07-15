@@ -1,3 +1,11 @@
+---
+id: "obstruction-deletion-implies-mu-zero"
+package: "core"
+kind: "research"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Obstruction Deletion Implies Zero Lemniscate Area
 
 ## Status

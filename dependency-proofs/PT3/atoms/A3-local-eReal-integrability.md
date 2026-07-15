@@ -1,3 +1,79 @@
+---
+id: "A3-local-eReal-integrability"
+package: "PT3"
+kind: "source"
+status: "source-required"
+depends_on: ["A3-local-positive-part-on-disk", "A3-eReal-integrability-packaging", "A3-negative-part-disk-source"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-required", "date": "2026-07-15", "observation": "added positive-part and EReal packaging child obligations; negative-part local theorem remains external"}, {"status": "source-required", "date": "2026-07-15", "observation": "linked the precise negative-part disk estimate as the remaining classical leaf"}]
+---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT3/atoms/A3-local-positive-part-on-disk.md|A3-local-positive-part-on-disk]]
+- [[dependency-proofs/PT3/atoms/A3-eReal-integrability-packaging.md|A3-eReal-integrability-packaging]]
+- [[dependency-proofs/PT3/atoms/A3-negative-part-disk-source.md|A3-negative-part-disk-source]]
+
+<!-- atom-query:graph-dependencies:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # A3 atom: local extended-real integrability of a nontrivial subharmonic function
 
 ## Status
@@ -9,6 +85,10 @@ yet been proved locally or imported as a verified theorem.
 
 The internal decomposition is recorded in the
 [depth-first proof tree](A3-local-integrability-proof-tree.md).
+
+The current child decomposition is [positive-part control on a disk](A3-local-positive-part-on-disk.md),
+[negative-part control on a disk](A3-negative-part-disk-source.md), and
+[extended-real predicate packaging](A3-eReal-integrability-packaging.md).
 
 ## Statement
 

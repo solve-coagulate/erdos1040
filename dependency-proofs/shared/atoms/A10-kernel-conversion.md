@@ -1,3 +1,11 @@
+---
+id: "A10-kernel-conversion"
+package: "shared"
+kind: "lean"
+status: "local-proof"
+depends_on: []
+history: [{"status": "local-proof", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A10 atom: extended-real kernel to Bochner potential conversion
 
 ## Status

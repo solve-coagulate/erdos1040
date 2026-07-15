@@ -1,3 +1,11 @@
+---
+id: "corollary-no-obstructions"
+package: "core"
+kind: "research"
+status: "corollary / needs-check"
+depends_on: []
+history: [{"status": "corollary / needs-check", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # No Obstructions on the Deleted Set
 
 ## Status

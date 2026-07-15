@@ -1,3 +1,11 @@
+---
+id: "A10-source-finiteness"
+package: "shared"
+kind: "source"
+status: "source-required"
+depends_on: []
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A10 atom: source componentwise kernel finiteness
 
 ## Status

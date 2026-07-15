@@ -1,3 +1,11 @@
+---
+id: "README"
+package: "core"
+kind: "research"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Atomic Files
 
 Each file in this directory should record exactly one mathematical unit:

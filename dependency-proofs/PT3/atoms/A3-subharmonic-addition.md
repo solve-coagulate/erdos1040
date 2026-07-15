@@ -1,3 +1,81 @@
+---
+id: "A3-subharmonic-addition"
+package: "PT3"
+kind: "source"
+status: "source-required"
+depends_on: ["A3-addition-singular-locus", "A3-addition-common-finite-point", "A3-addition-mean-source", "A3-addition-subharmonicity-source", "A3-common-finite-intersection-source"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-required", "date": "2026-07-15", "observation": "added singular-locus and common-finite-point child obligations"}, {"status": "source-required", "date": "2026-07-15", "observation": "linked separate circle-mean addition and conull-intersection source children"}, {"status": "source-required", "date": "2026-07-15", "observation": "linked the decomposed USC and finite-circle source obligations under the addition theorem"}]
+---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT3/atoms/A3-addition-singular-locus.md|A3-addition-singular-locus]]
+- [[dependency-proofs/PT3/atoms/A3-addition-common-finite-point.md|A3-addition-common-finite-point]]
+- [[dependency-proofs/PT3/atoms/A3-addition-mean-source.md|A3-addition-mean-source]]
+- [[dependency-proofs/PT3/atoms/A3-addition-subharmonicity-source.md|A3-addition-subharmonicity-source]]
+- [[dependency-proofs/PT3/atoms/A3-common-finite-intersection-source.md|A3-common-finite-intersection-source]]
+
+<!-- atom-query:graph-dependencies:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # A3 atom: addition of nontrivial extended-real subharmonic witnesses
 
 ## Status
@@ -6,6 +84,11 @@
 
 The finite-union argument is local once this theorem exists; the theorem
 itself remains part of the missing planar subharmonic development.
+
+Its local children are [addition singular-locus inclusion](A3-addition-singular-locus.md),
+[circle-mean addition](A3-addition-mean-source.md), and
+[common finite point](A3-addition-common-finite-point.md), whose measure step is
+isolated in [the conull-intersection child](A3-common-finite-intersection-source.md).
 
 The internal decomposition is recorded in the
 [depth-first proof tree](A3-subharmonic-addition-proof-tree.md).

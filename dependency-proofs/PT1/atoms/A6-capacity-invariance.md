@@ -1,3 +1,11 @@
+---
+id: "A6-capacity-invariance"
+package: "PT1"
+kind: "source"
+status: "source-required"
+depends_on: []
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A6 atom: capacity is invariant under filling
 
 ## Status

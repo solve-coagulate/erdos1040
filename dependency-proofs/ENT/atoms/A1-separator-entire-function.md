@@ -1,3 +1,82 @@
+---
+id: "A1-separator-entire-function"
+package: "ENT"
+kind: "source"
+status: "source-needed-for-decomposition"
+depends_on: ["A1-construction-convergence-blocker", "A1-nps-cauchy-formula-domain", "A1-nps-kernel-diagonal-interpretation", "A1-nps-entirety-assembly", "A1-nps-real-axis-symmetry", "A1-nps-strip-bound-translation"]
+history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "refined A1 into exact formula, diagonal, entirety, symmetry, and strip-bound source children"}]
+---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/ENT/atoms/A1-construction-convergence-blocker.md|A1-construction-convergence-blocker]]
+- [[dependency-proofs/ENT/atoms/A1-nps-cauchy-formula-domain.md|A1-nps-cauchy-formula-domain]]
+- [[dependency-proofs/ENT/atoms/A1-nps-kernel-diagonal-interpretation.md|A1-nps-kernel-diagonal-interpretation]]
+- [[dependency-proofs/ENT/atoms/A1-nps-entirety-assembly.md|A1-nps-entirety-assembly]]
+- [[dependency-proofs/ENT/atoms/A1-nps-real-axis-symmetry.md|A1-nps-real-axis-symmetry]]
+- [[dependency-proofs/ENT/atoms/A1-nps-strip-bound-translation.md|A1-nps-strip-bound-translation]]
+
+<!-- atom-query:graph-dependencies:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # A1 atom: separator entire-function construction
 
 ## Status

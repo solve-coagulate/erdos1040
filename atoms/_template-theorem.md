@@ -1,3 +1,11 @@
+---
+id: "_template-theorem"
+package: "core"
+kind: "template"
+status: "tentative"
+depends_on: []
+history: [{"status": "tentative", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Theorem Name
 
 ## Status

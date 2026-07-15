@@ -1,3 +1,12 @@
+---
+id: "A1-real-asymptotic-denominator"
+package: "ENT"
+kind: "lean"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+lean_file: "formalization/Formalization/EHP/Dependencies/A1RealAsymptotic.lean"
+---
 # A1 atom: positivity of the real asymptotic denominator
 
 ## Status
@@ -30,12 +39,8 @@ Apply positivity of the real exponential function to the inner real value
 Formally checked with the repository-local Lean toolchain; the command exited
 successfully:
 
-```text
-ELAN_HOME="$PWD/.elan" \
-XDG_CACHE_HOME="$PWD/.cache" \
-PATH="$ELAN_HOME/bin:$PATH" \
-../.elan/bin/lake env lean \
-  Formalization/EHP/Dependencies/A1RealAsymptotic.lean
+```sh
+./scripts/check-lean-file.sh Formalization/EHP/Dependencies/A1RealAsymptotic.lean
 ```
 
 The proof uses Mathlib's `Real.exp_pos` and introduces no project-defined

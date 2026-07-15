@@ -1,3 +1,11 @@
+---
+id: "conditional-capacity-one-theorem"
+package: "core"
+kind: "research"
+status: "superseded"
+depends_on: []
+history: [{"status": "superseded", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Superseded Long-Note Conditional Assembly
 
 ## Status

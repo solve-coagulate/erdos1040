@@ -1,3 +1,11 @@
+---
+id: "A7-equilibrium-frostman-proof-tree"
+package: "PT1"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A7 equilibrium/Frostman theorem: depth-first proof tree
 
 ## Target

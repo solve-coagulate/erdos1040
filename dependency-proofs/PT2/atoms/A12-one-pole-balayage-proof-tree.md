@@ -1,3 +1,11 @@
+---
+id: "A12-one-pole-balayage-proof-tree"
+package: "PT2"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A12 one-pole balayage identity: depth-first proof tree
 
 ## Target

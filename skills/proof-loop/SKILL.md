@@ -10,32 +10,50 @@ one selected dependency. Each iteration handles only one atom or one precise
 source-decomposition step. Repeated batches are the intended way to complete
 the dependency or A-item; do not consume one fresh worker context per atom.
 
-Use `$lean-lake` for every Lean command. Before the first check, read
-`skills/lean-lake/SKILL.md` directly if the skill is not automatically
-available. The exact skill name is `$lean-lake`, not `$lake-lean`; use the
-repository-local `.elan/bin/lake` command and environment specified there.
+Use `$lean-lake` for every Lean command. The first shell action in every
+worker session must be reading `skills/lean-lake/SKILL.md` directly; do not
+rely on automatic skill discovery. The exact skill name is `$lean-lake`, not
+`$lake-lean`. Use only `./scripts/check-lean-file.sh` for a narrow check, as
+specified by that skill; do not reconstruct the environment or invoke Lake
+directly.
 Apply both skills only to the selected dependency and atom.
 
 ## Procedure
 
 1. Read the selected dependency's proof tree, atom records, and relevant
-   repository instructions.
+   repository instructions. Also inspect `dependency-proofs/atom-registry.md`
+   and query `python3 scripts/atom-query.py ready --scope ENT` (or the
+   selected package) before choosing a node.
 2. Find the smallest unresolved node that is locally provable from existing
-   repository mathematics or Mathlib.
-3. If necessary, decompose only that node into smaller propositions, then
-   choose one smallest child that can be proved now.
-4. Write exactly one local Lean atom. Do not create or widen an external
-   interface or adapter. Do not use `axiom`, `sorry`, `admit`, or placeholders.
-5. Run the narrowest possible Lean check for that one file with `$lean-lake`.
-   Never run `lake build`, a repository build script, a dependency audit, or a
-   whole-project command as part of this loop.
-6. Fix only errors in the selected atom and rerun that same narrow check.
-7. Update the atom or investigation record with its statement, human proof,
-   Lean file, and exact verification command.
-8. Mark the atom `proven` only after the narrow check exits successfully. If
-   it does not, use `needs-check` or `verification pending`; never claim that
-   it compiled or was formally verified.
-9. Count this as one completed advancement. If fewer than five advancements
+   repository mathematics or Mathlib. Before selecting it, inspect its status:
+   never select an atom already marked `proven` as the advancement target.
+   Rechecking or normalizing the record of a proven atom is maintenance, not a
+   proof-loop advancement.
+3. If necessary, decompose only that node into smaller propositions. The
+   iteration must then take one of two concrete paths:
+   - **Lean path:** choose the smallest child that can be proved now and write
+     exactly one local Lean atom. Do not create or widen an external interface
+     or adapter. Do not use `axiom`, `sorry`, `admit`, or placeholders.
+   - **Source path:** when no child is locally provable yet, recover the exact
+     cited/compressed source statement and write one durable human-proof atom,
+     proof-tree node, or source dossier entry with its dependencies and next
+     children. A prose claim that the step is “standard” or a blocker report
+     without a new decomposition artifact does not count.
+4. For the Lean path, run the narrowest possible Lean check for that one file
+   with `$lean-lake`. Never run `lake build`, a repository build script, a
+   dependency audit, or a whole-project command as part of this loop.
+5. Fix only errors in the selected atom and rerun that same narrow check.
+6. Update the atom or investigation record with its statement, human proof,
+   source correspondence when applicable, status, and `lean_file` path when
+   applicable (or exact reason Lean is not yet appropriate for a source atom).
+   Update the atom's YAML front matter with dependencies and a dated
+   status-history observation.
+7. Mark a Lean atom `proven` only after the narrow check exits successfully.
+   If it does not, use `needs-check` or `verification pending`; never claim
+   that it compiled or was formally verified. Mark a source atom with an
+   honest decomposition status such as `source-needed-for-decomposition` or
+   `needs-check`.
+8. Count this as one completed advancement. If fewer than five advancements
    have been completed in this batch, return to step 2 and select the next
    smallest unresolved node. Otherwise stop. Do not refactor neighbouring
    interfaces or write a roadmap.

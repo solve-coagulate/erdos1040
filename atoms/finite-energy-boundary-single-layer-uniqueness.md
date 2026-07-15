@@ -1,3 +1,11 @@
+---
+id: "finite-energy-boundary-single-layer-uniqueness"
+package: "core"
+kind: "research"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Finite-Energy Boundary Single-Layer Uniqueness
 
 ## Status

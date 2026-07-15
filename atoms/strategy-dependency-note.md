@@ -1,3 +1,11 @@
+---
+id: "strategy-dependency-note"
+package: "core"
+kind: "research"
+status: "tentative"
+depends_on: []
+history: [{"status": "tentative", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Strategy Dependency Note
 
 ## Status

@@ -175,6 +175,41 @@ contract and separately records the coefficient estimate
 5. Do not write Lean for nodes 2b–2d until the exact analytic hypotheses are
    fixed.
 
+## 9. Proof-loop batch on ENT/A1 (2026-07-15)
+
+Five source-decomposition advancements were completed without changing the
+ENT interface: the cosine interval bound, one-dimensional double-exponential
+tail integrability, finite-width tail lift, bounded horizontal-transition
+mass, and far-field Cauchy-kernel domination. Each is recorded as a separate
+atom under `atoms/`, with its source correspondence, dependencies, and exact
+remaining measure/smooth-analysis interface. None is marked `proven`; no Lean
+check was run because these children are not currently expressible in the
+selected ENT formalization.
+
+## 13. Proof-loop batch: five source decompositions (2026-07-15)
+
+This batch made five separate source-path advancements under ENT/A1. The
+elementary candidates already present in the tree were not duplicated;
+instead, their parent obligations were refined with the following durable
+children:
+
+1. `A1-horizontal-transition-rectangle-cover` isolates the bounded rectangle
+   containing the negative-horizontal part of the transition layer.
+2. `A1-vertical-transition-finite-width` records the exact finite width of
+   each vertical transition band.
+3. `A1-tail-substitution-image` records the endpoint and image interval for
+   `t = exp(x)/2` in the double-exponential tail substitution.
+4. `A1-cauchy-near-diagonal-constant-comparison` isolates the uniform
+   `2π M₀` comparison after translating the unit-disk singularity.
+5. `A1-cauchy-far-field-total-mass-reduction` isolates the reduction of the
+   far-field integral to total layer mass using `1/|z-w| ≤ 1`.
+
+Each child has explicit dependency edges, source correspondence, and an
+honest explanation that the current ENT package lacks the planar
+measure/integration interface needed for a narrow Lean check. The affected
+parents were updated with the new child edges. None is marked `proven` and no
+`lean_file` is recorded.
+
 ## Not established
 
 * Existence of the symmetric cutoff with all required quantitative bounds in
@@ -183,3 +218,74 @@ contract and separately records the coefficient estimate
 * The normalized Cauchy-transform `∂̄` identity and the resulting entirety.
 * A formally checked proof of NPS (6.3)–(6.4), KLR’s real symmetry, and the
   complete A1 existence theorem.
+
+## 10. Proof-loop batch: five source decompositions (2026-07-15)
+
+This batch made five separate source-path advancements under ENT/A1. No child
+was locally expressible in the current Lean interface, so no narrow Lean
+command was appropriate for these records:
+
+1. `A1-horizontal-bump-normalization-integral` isolates positivity and finite
+   normalization of the standard flat bump; it depends on endpoint flatness.
+2. `A1-flat-bump-exponential-domination` records the polynomial-times-
+   exponential endpoint limit used to prove flatness.
+3. `A1-vertical-profile-derivative-support` isolates the support and boundedness
+   of the derivative of the even vertical cutoff.
+4. `A1-cutoff-dbar-product-calculation` records the coordinate product-rule
+   computation for the convention `dbar=(partial_x+i partial_y)/2`.
+5. `A1-cauchy-far-field-reciprocal-inequality` isolates the pointwise
+   `1/|z-w|≤1` comparison and its nonnegative-integral consequence.
+
+Each record has YAML dependency edges, a dated status-history observation, a
+source correspondence, and an explicit reason that Lean checking is pending
+the missing smooth-planar or area-measure interface.
+
+## 11. Proof-loop batch: five source decompositions (2026-07-15)
+
+This batch further split the Cauchy-transform obligation without changing the
+ENT interface: measurable restriction of the punctured kernel, local polar
+reduction, source-layer measurability, the exact local/far-field integral
+split, and the cutoff-derived source contract. They are recorded in
+`atoms/A1-cauchy-kernel-borel-on-complement.md`,
+`atoms/A1-cauchy-local-polar-reduction.md`,
+`atoms/A1-layer-source-measurability.md`,
+`atoms/A1-cauchy-integral-split-interface.md`, and
+`atoms/A1-cutoff-dbar-source-interface.md`. All remain
+`source-needed-for-decomposition`: the repository does not yet provide the
+planar smooth-analysis and area-integral interfaces needed for an honest
+narrow Lean check.
+
+## 12. Proof-loop batch: exact audit children (2026-07-15)
+
+The next five exact missing child IDs from the live ENT audit were recovered
+as separate source atoms:
+
+1. `A1-cauchy-circle-normal-tangent-convention` records the quarter-turn
+   relation between a circle's normal and positive tangent.
+2. `A1-cauchy-clockwise-circle-derivative` computes the derivative and
+   reciprocal cancellation for the clockwise inner-circle parameterization.
+3. `A1-cauchy-complex-translation-measure` records preservation of planar
+   Lebesgue measure by complex translation.
+4. `A1-cauchy-reciprocal-positive-continuity` isolates continuity of the
+   reciprocal on the positive half-line.
+5. `A1-cauchy-translation-norm-identity` records the norm identity under
+   `u=w-z`.
+
+These exact children resolve their corresponding missing graph IDs. They
+remain `source-needed-for-decomposition`; the current ENT interface has no
+planar boundary or area-measure representation, so no Lean file or narrow
+Lean check is claimed. The remaining audit blocker is the separate
+`A1-exponential-tail-integrability` child.
+
+## 14. Proof-loop batch: five source decompositions (2026-07-15)
+
+This batch made five separate source-path advancements under ENT/A1. The
+one-dimensional exponential tail was split into continuity/measurability;
+the double-exponential tail received its corresponding regularity premise;
+the vertical Tonelli step received its measurable finite-width product-region
+child; the geometric layer split received its bounded-overlap/subadditivity
+child; and the unit-disk polar evaluation received the radial
+singularity/Jacobian cancellation child. Each record has explicit graph
+dependencies, source correspondence, and an honest explanation that the
+current package lacks the relevant measure/integral interface. No Lean file
+or `lean_file` metadata was added.

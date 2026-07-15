@@ -1,3 +1,11 @@
+---
+id: "A13-shared-exceptional-witness-proof-tree"
+package: "PT2"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A13 shared exceptional witness: depth-first proof tree
 
 ## Target

@@ -1,3 +1,11 @@
+---
+id: "external-circle-capacity-one-theorem"
+package: "core"
+kind: "research"
+status: "needs-check"
+depends_on: []
+history: [{"status": "needs-check", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # External-Circle Proof of the Capacity-One Theorem
 
 ## Status

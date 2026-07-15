@@ -1,3 +1,11 @@
+---
+id: "universal-harmonic-polynomial-separator"
+package: "core"
+kind: "research"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Universal Harmonic-Polynomial Separator
 
 ## Status

@@ -1,3 +1,12 @@
+---
+id: "A1-separator-entire-function-proof-tree"
+package: "ENT"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
+
 # A1 separator entire function: depth-first proof tree
 
 ## Target
@@ -45,14 +54,38 @@ layer. This is a finite-area integral construction, not a power-series leaf.
 
 Children:
 
-1. construct a conjugation-symmetric cutoff with bounded `∂̄χ`;
-2. prove a layer majorant and local integrability of the Cauchy kernel;
-3. prove the normalized Cauchy-transform `∂̄` identity;
-4. prove uniform boundedness of `u`.
+1. construct a conjugation-symmetric cutoff with bounded `∂̄χ`
+   ([source atom](A1-symmetric-cutoff-source.md)). The explicit product
+   formula and derivative bound are recorded in
+   [A1-cutoff-bump-derivative-bound](A1-cutoff-bump-derivative-bound.md);
+2. prove a layer majorant and local integrability of the Cauchy kernel
+   ([source atom](A1-layer-majorant-source.md)). The measure split is now
+   recorded in [A1-layer-integrability-split](A1-layer-integrability-split.md),
+   with the singular and far-field estimates isolated in
+   [A1-cauchy-near-diagonal-polar-integrability](A1-cauchy-near-diagonal-polar-integrability.md)
+   and [A1-cauchy-far-field-integrable-tail](A1-cauchy-far-field-integrable-tail.md);
+3. prove the normalized Cauchy-transform `∂̄` identity
+   ([source atom](A1-cauchy-transform-dbar-source.md)). Its sign and
+   normalization obligations are isolated in
+   [A1-cauchy-dbar-sign-normalization](A1-cauchy-dbar-sign-normalization.md);
+4. prove uniform boundedness of `u`
+   ([source atom](A1-cauchy-transform-bounded-source.md)).
+
+The construction boundary is further split into the exact formula and domain
+([A1-nps-cauchy-formula-domain](A1-nps-cauchy-formula-domain.md)), the
+diagonal convention
+([A1-nps-kernel-diagonal-interpretation](A1-nps-kernel-diagonal-interpretation.md)),
+the entirety assembly
+([A1-nps-entirety-assembly](A1-nps-entirety-assembly.md)), the real-axis
+symmetry ([A1-nps-real-axis-symmetry](A1-nps-real-axis-symmetry.md)), and the
+strip-bound translation
+([A1-nps-strip-bound-translation](A1-nps-strip-bound-translation.md)).
 
 Only after these children are closed can one apply the analytic regularity
 theorem to obtain entirety. The exact recursive audit is in
 [`2026-07-15-source-proof-tree.md`](../investigations/2026-07-15-source-proof-tree.md).
+The assembly step is recorded separately in
+[A1-entirety-and-source-estimates](A1-entirety-and-source-estimates.md).
 
 The former series-oriented decomposition is retained only as a later,
 separate leaf for NPS’s Taylor coefficient estimate, which is not part of A1.

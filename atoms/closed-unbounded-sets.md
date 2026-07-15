@@ -1,3 +1,11 @@
+---
+id: "closed-unbounded-sets"
+package: "core"
+kind: "research"
+status: "tentative"
+depends_on: []
+history: [{"status": "tentative", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Closed Infinite and Unbounded Sets
 
 ## Status

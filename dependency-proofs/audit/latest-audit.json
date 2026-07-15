@@ -1,0 +1,38 @@
+{
+  "cycles": [],
+  "lean_checked": [
+    "A1-exp-exp-bounded-error-ratio",
+    "A1-layer-exponential-decay",
+    "A1-layer-modulus-identity",
+    "A1-real-asymptotic-denominator",
+    "A1-real-asymptotic-eventually-nonzero",
+    "A1-real-asymptotic-eventually-norm-positive",
+    "A1-real-asymptotic-eventually-positive",
+    "A1-real-asymptotic-growth",
+    "A1-real-part-eventually-positive",
+    "A1-strip-bound-nonnegative",
+    "A1-strip-bound-transfer",
+    "A1-strip-region-inclusion",
+    "A2-asymptotic-real-growth",
+    "A3-addition-common-finite-point",
+    "A3-addition-finite-sum-endpoints",
+    "A3-addition-singular-locus",
+    "A3-common-finite-intersection-lean",
+    "A3-common-finite-intersection-source",
+    "A3-eReal-norm-endpoints",
+    "A3-eReal-norm-finite-iff",
+    "A3-eReal-norm-positive-negative-bound",
+    "A3-logarithmic-witness-endpoints",
+    "A3-logarithmic-witness-locus"
+  ],
+  "lean_failures": [],
+  "missing_dependencies": [],
+  "missing_front_matter": [],
+  "proven_lean_missing_files": [],
+  "source_missing_citations": [
+    "A10-source-finiteness",
+    "A4-polar-area-nullness",
+    "A5-finite-polar-union"
+  ],
+  "status_mismatches": []
+}

@@ -1,3 +1,11 @@
+---
+id: "balayage-potential-identity"
+package: "core"
+kind: "research"
+status: "proven"
+depends_on: []
+history: [{"status": "proven", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # Balayage Potential Identity from a Green Level
 
 ## Status

@@ -1,3 +1,11 @@
+---
+id: "A10-source-finiteness-proof-tree"
+package: "shared"
+kind: "structural"
+status: "unclassified"
+depends_on: []
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A10 source componentwise finiteness: depth-first proof tree
 
 ## Target

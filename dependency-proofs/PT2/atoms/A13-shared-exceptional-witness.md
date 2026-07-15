@@ -1,3 +1,11 @@
+---
+id: "A13-shared-exceptional-witness"
+package: "PT2"
+kind: "source"
+status: "source-required"
+depends_on: []
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+---
 # A13 atom: one exceptional set with finiteness and conversion data
 
 ## Status

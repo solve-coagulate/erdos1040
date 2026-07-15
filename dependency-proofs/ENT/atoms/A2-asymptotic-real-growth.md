@@ -1,3 +1,78 @@
+---
+id: "A2-asymptotic-real-growth"
+package: "ENT"
+kind: "lean"
+status: "proven"
+depends_on: ["A1-exp-exp-bounded-error-ratio"]
+history: [{"status": "proven", "observed": "2026-07-15"}]
+lean_file: "formalization/Formalization/EHP/Dependencies/A2AsymptoticRealGrowth.lean"
+---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/ENT/atoms/A1-exp-exp-bounded-error-ratio.md|A1-exp-exp-bounded-error-ratio]]
+
+<!-- atom-query:graph-dependencies:end -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # A2 atom: real asymptotic implies positive-real growth
 
 ## Status
@@ -61,9 +136,5 @@ The theorem was checked narrowly with the repository-local pinned toolchain;
 the command exited successfully (`0`):
 
 ```sh
-ELAN_HOME="$PWD/../.elan" \
-XDG_CACHE_HOME="$PWD/../.cache" \
-PATH="$ELAN_HOME/bin:$PATH" \
-../.elan/toolchains/leanprover--lean4---v4.32.0-rc1/bin/lake env lean \
-  Formalization/EHP/Dependencies/A2AsymptoticRealGrowth.lean
+./scripts/check-lean-file.sh Formalization/EHP/Dependencies/A2AsymptoticRealGrowth.lean
 ```

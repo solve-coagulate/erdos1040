@@ -10,6 +10,14 @@ This repository is a staged workspace for AI-assisted mathematical research. The
 
 The working library is the curated record in `atoms/`, `strategies/`, `failed-approaches/`, `open-questions/`, and `index/`. Promote material from `raw/` only when it is useful for a current proof path, a reusable subclaim, or a failure record. Do not treat a statement in `raw/` as established merely because it was extracted.
 
+The machine-readable proof graph is the YAML front matter in the atom
+Markdown files; its workflow is documented in
+[`dependency-proofs/atom-registry.md`](dependency-proofs/atom-registry.md).
+Use `python3 scripts/atom-query.py ready --scope <package>` to select
+unresolved leaves, and update the atom's front matter and body when a status or
+dependency changes. The front matter is authoritative and the body remains
+the human proof record.
+
 [`index/raw-retirement-audit.md`](index/raw-retirement-audit.md) records the structured destination of each raw source. Once a source is covered there, do not read it by default; use it only for a specific provenance or wording question.
 
 ## Priority order
