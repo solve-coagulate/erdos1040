@@ -55,12 +55,16 @@ witness, A4 area-nullness, and A5 finite-union closure. These are the current
 mathematical work queue; Lean staging does not upgrade their status.
 PT1 has now been decomposed in the same way under
 [`dependency-proofs/PT1/atoms/`](../dependency-proofs/PT1/atoms/) for A6
-filled-hull geometry and capacity invariance, A7 equilibrium/Frostman, and A9
-Green theory.
+filled-hull geometry, A6 capacity invariance, A7 equilibrium/Frostman, and
+A9 Green theory. A6 is further split into the planar-component theorem,
+exterior-domain filling, outer-boundary capacity, normalization, and
+capacity-invariance leaves.
 PT2 is now decomposed under
 [`dependency-proofs/PT2/atoms/`](../dependency-proofs/PT2/atoms/) for A11
 harmonic measure, A12 one-pole balayage, and A13 shared exceptional-set
-finiteness.
+finiteness. A12 is further split into the exact Saff source theorem, and A13
+explicitly packages the shared exceptional witness rather than acting as a
+frontier leaf.
 ENT is now decomposed under
 [`dependency-proofs/ENT/atoms/`](../dependency-proofs/ENT/atoms/) for A1’s
 source-required separator construction and A2’s local asymptotic consequence.
@@ -172,6 +176,10 @@ atomlessness hypothesis. PT2’s common-set integrability obligation is
 therefore no longer an unexplained independent balayage field; the source
 still must provide componentwise finite canonical kernel integrals,
 atomlessness, and the exact genuine-potential semantics.
+
+As of the latest frontier query on 2026-07-16, the root frontier has narrowed
+to `A9-green-theory`; the PT1 geometry and PT2 witness nodes now sit behind
+explicit child leaves rather than on the frontier itself.
 
 The local Lean/mathlib project is present in `formalization`. Its bootstrap,
 finite root-counting measure identity, root-polynomial a.e. log identity,

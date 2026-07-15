@@ -3,9 +3,19 @@ id: "A9-green-theory"
 package: "PT1"
 kind: "source"
 status: "source-required"
-depends_on: []
-history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+depends_on: ["A6-filled-hull-geometry", "A6-capacity-invariance", "A7-equilibrium-frostman"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-required", "date": "2026-07-16", "observation": "replaced generic A6/A7 dependency labels with the concrete filled-hull, capacity-invariance, and equilibrium/Frostman atoms"}]
 ---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT1/atoms/A6-filled-hull-geometry.md|A6-filled-hull-geometry]]
+- [[dependency-proofs/PT1/atoms/A6-capacity-invariance.md|A6-capacity-invariance]]
+- [[dependency-proofs/PT1/atoms/A7-equilibrium-frostman.md|A7-equilibrium-frostman]]
+
+<!-- atom-query:graph-dependencies:end -->
+
 # A9 atom: exterior Green function
 
 ## Status
@@ -43,8 +53,8 @@ the Robin constant supplies the asymptotic normalization.
 
 ## Dependencies
 
-- A6 exterior-domain and capacity atoms;
-- A7 equilibrium/Frostman atom;
+- A6-filled-hull-geometry and A6-capacity-invariance;
+- A7-equilibrium-frostman;
 - the source Green existence/regularity theorem;
 - exact pole-at-infinity and sign normalization.
 

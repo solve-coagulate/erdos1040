@@ -3,8 +3,8 @@ id: "A6-filled-hull-geometry"
 package: "PT1"
 kind: "source"
 status: "source-required"
-depends_on: []
-history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+depends_on: ["A6-planar-component-theorem"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-required", "date": "2026-07-16", "observation": "wired to the explicit planar-component source leaf named by the proof tree"}]
 ---
 # A6 atom: filled-hull geometry
 
@@ -18,6 +18,14 @@ mathematical library.
 
 The recursive decomposition is recorded in the
 [depth-first proof tree](A6-filled-hull-geometry-proof-tree.md).
+
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT1/atoms/A6-planar-component-theorem.md|A6-planar-component-theorem]]
+
+<!-- atom-query:graph-dependencies:end -->
 
 ## Statement
 
@@ -38,9 +46,7 @@ contradiction.
 
 ## Dependencies
 
-- existence and uniqueness of the unbounded component of the complement of a
-  compact planar set;
-- the component contains the complement of a sufficiently large disk;
+- A6 planar complement-component theorem;
 - standard connected-component and frontier topology.
 
 ## Source obligation

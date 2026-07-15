@@ -2,21 +2,34 @@
 id: "A13-shared-exceptional-witness"
 package: "PT2"
 kind: "source"
-status: "source-required"
-depends_on: []
-history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+status: "source-needed-for-decomposition"
+depends_on: ["A12-one-pole-balayage", "A4-restricted-witness-null", "A5-finite-polar-union", "A10-kernel-conversion", "A14-source-atomlessness", "A15-polar-convention"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-needed-for-decomposition", "date": "2026-07-16", "observation": "made the witness dependencies explicit in the atom graph"}]
 ---
 # A13 atom: one exceptional set with finiteness and conversion data
 
 ## Status
 
-`source-required`
+`source-needed-for-decomposition`
 
 The local kernel-conversion argument exists, but the source theorem has not
 yet been shown to provide all required data on one common exceptional set.
 
 The recursive decomposition is recorded in the
 [depth-first proof tree](A13-shared-exceptional-witness-proof-tree.md).
+
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT2/atoms/A12-one-pole-balayage.md|A12-one-pole-balayage]]
+- [[dependency-proofs/PT3/atoms/A4-restricted-witness-null.md|A4-restricted-witness-null]]
+- [[dependency-proofs/PT3/atoms/A5-finite-polar-union.md|A5-finite-polar-union]]
+- [[dependency-proofs/shared/atoms/A10-kernel-conversion.md|A10-kernel-conversion]]
+- [[dependency-proofs/shared/atoms/A14-source-atomlessness.md|A14-source-atomlessness]]
+- [[dependency-proofs/shared/atoms/A15-polar-convention.md|A15-polar-convention]]
+
+<!-- atom-query:graph-dependencies:end -->
 
 ## Statement
 

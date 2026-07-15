@@ -3,15 +3,15 @@ id: "A6-exterior-domain-filling"
 package: "PT1"
 kind: "source"
 status: "source-required"
-depends_on: ["A6-filled-hull-geometry"]
-history: [{"status": "source-required", "date": "2026-07-15", "observation": "created by the A6-capacity-invariance decomposition"}]
+depends_on: ["A6-planar-component-theorem"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "created by the A6-capacity-invariance decomposition"}, {"status": "source-required", "date": "2026-07-16", "observation": "rewired to the explicit planar-component source leaf to avoid a cycle through A6-filled-hull-geometry"}]
 source: "PT1 filled-hull geometry; Saff Definition 1.8/Theorem 1.9 outer-boundary notation"
 ---
 <!-- atom-query:graph-dependencies:start -->
 
 ## Graph dependencies
 
-- [[dependency-proofs/PT1/atoms/A6-filled-hull-geometry.md|A6-filled-hull-geometry]]
+- [[dependency-proofs/PT1/atoms/A6-planar-component-theorem.md|A6-planar-component-theorem]]
 
 <!-- atom-query:graph-dependencies:end -->
 

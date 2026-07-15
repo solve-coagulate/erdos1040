@@ -23,14 +23,14 @@ continuity on `Omega`, and
 
 ### 1. Identify the Green domain
 
-1. Use A6 to prove `Omega` is the selected unbounded domain.
+1. Use A6-filled-hull-geometry to prove `Omega` is the selected unbounded domain.
 2. Verify openness, connectedness, and unboundedness.
 3. Verify the nonpolar/positive-capacity hypothesis needed for a Green
    function with pole at infinity.
 
 Leaves:
 
-- A6 component theorem;
+- A6-filled-hull-geometry;
 - source definition of a Greenian unbounded domain;
 - capacity/nonpolarity convention.
 
@@ -49,7 +49,7 @@ Then prove:
 
 Leaves/source obligations:
 
-- equilibrium-potential representation or direct Green existence;
+- A7-equilibrium-frostman or the direct Green existence theorem;
 - harmonicity/continuity theorem;
 - strong maximum principle or the source strict-positivity theorem;
 - compatibility with irregular boundary points, where only q.e. boundary

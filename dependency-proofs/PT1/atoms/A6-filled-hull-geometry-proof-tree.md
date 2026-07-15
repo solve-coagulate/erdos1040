@@ -26,8 +26,9 @@ and `H(K)=ℂ \\ U∞(K)`. Prove that `H(K)` is compact, `K subset H(K)`, and
 
 First external topology leaf:
 
-- the planar connected-component theorem supplying existence/uniqueness and
-  the outside-disk property for the complement of a compact set.
+- [`A6-planar-component-theorem`](A6-planar-component-theorem.md), the planar
+  connected-component theorem supplying existence/uniqueness and the
+  outside-disk property for the complement of a compact set.
 
 The project definition of “unbounded component” must be checked against the
 source's outer-domain definition; component names are not evidence of
