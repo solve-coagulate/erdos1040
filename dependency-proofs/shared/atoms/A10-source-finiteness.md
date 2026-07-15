@@ -30,6 +30,18 @@ component integrals are finite under the source's hypotheses. Then A10’s
 local positive/negative-part lemma yields real Bochner integrability. If the
 source only uses a formal potential symbol, this atom is not discharged.
 
+## Source correspondence
+
+This atom records the source-side requirement named in
+[`dependency-proofs/source-theorem-ledger.md`](../../source-theorem-ledger.md)
+for A10. The PT1 contract in
+[`PT1/source-import-packet.md`](../../PT1/source-import-packet.md) requires one
+named exceptional set carrying the identity, componentwise positive/negative
+kernel finiteness, and atomlessness; the PT2 draft in
+[`PT2/source-normalization-and-proof-draft.md`](../../PT2/source-normalization-and-proof-draft.md)
+spells out the same q.e. finiteness and support obligations. The local bridge
+is [`potential-kernel-integrability.md`](../../potential-kernel-integrability.md).
+
 ## Dependencies
 
 - A12 or A7 source potential identity;

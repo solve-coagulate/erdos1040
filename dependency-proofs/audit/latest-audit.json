@@ -68,11 +68,6 @@
   "root_tree_nodes": 203,
   "root_tree_open": 144,
   "root_tree_proven": 59,
-  "source_missing_citations": [
-    "A10-source-finiteness",
-    "A3-circle-pushforward-evaluation",
-    "A3-circle-pushforward-zero-scaling",
-    "A3-positive-measure-infinite-level-mono-ae"
-  ],
+  "source_missing_citations": [],
   "status_mismatches": []
 }

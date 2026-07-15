@@ -44,6 +44,14 @@ Fix whether the project expresses the restricted pointwise hypothesis with
 the pinned `lintegral_mono_ae` theorem and combine it with the preceding two
 children.
 
+## Source correspondence
+
+`Mathlib.MeasureTheory.lintegral_mono_ae` is the exact monotonicity theorem,
+and this atom is the last bridge after
+[`A3-positive-measure-infinite-level-restrict.md`](A3-positive-measure-infinite-level-restrict.md)
+has rewritten the restriction. The source citation is the monotonicity step
+used by the infinite-level contradiction.
+
 ## Status
 
 `source-needed-for-decomposition`.

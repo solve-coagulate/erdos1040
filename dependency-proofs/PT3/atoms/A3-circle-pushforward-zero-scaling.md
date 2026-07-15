@@ -44,6 +44,13 @@ Match the scalar type used by the normalized measure (`ℝ≥0∞` measure scali
 or the repository’s named normalization) and use its zero-scaling theorem.
 Keep this child one-way, since the parent only needs transfer of nullity.
 
+## Source correspondence
+
+`PT3SubharmonicCore.normalizedCircleMeasure` already packages the measure as a
+positive scalar multiple of a pushforward. The remaining citation is the
+measure-scaling arithmetic, namely `Measure.smul_apply` together with the
+usual zero-scaling simplification for measures.
+
 ## Status
 
 `source-needed-for-decomposition`.
