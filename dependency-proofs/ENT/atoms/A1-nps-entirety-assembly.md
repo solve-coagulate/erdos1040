@@ -74,6 +74,8 @@ source: "NPS §6.1, p. 26, sentence after (6.5)"
 
 
 
+
+
 # A1 source atom: assembly of the entire function
 
 ## Statement

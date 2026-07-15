@@ -57,6 +57,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A3 child: measurability of the EReal norm integrand
 
 ## Statement

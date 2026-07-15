@@ -74,6 +74,8 @@ history: [{"status": "needs-check", "date": "2026-07-15", "observation": "packag
 
 
 
+
+
 # A3 child: finite `eRealNorm` is equivalent to endpoint avoidance
 
 ## Statement

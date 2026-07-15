@@ -83,6 +83,93 @@ def ready(nodes):
     ]
 
 
+def reachable_depths(nodes, root_id):
+    """Return minimum dependency depth for nodes reachable from root_id."""
+    depths = {}
+    if root_id not in nodes:
+        return depths
+    frontier = [root_id]
+    depths[root_id] = 0
+    while frontier:
+        node_id = frontier.pop(0)
+        for dependency in nodes[node_id]["depends_on"]:
+            if dependency not in nodes:
+                continue
+            candidate = depths[node_id] + 1
+            if dependency not in depths or candidate < depths[dependency]:
+                depths[dependency] = candidate
+                frontier.append(dependency)
+    return depths
+
+
+def annotate_depths(nodes, root_id):
+    depths = reachable_depths(nodes, root_id)
+    annotated = []
+    for node in nodes.values():
+        record = dict(node)
+        record["depth"] = depths.get(node["id"])
+        record["in_root_tree"] = node["id"] in depths
+        annotated.append(record)
+    return annotated
+
+
+def bfs_frontier(nodes, root_id):
+    """Return the first unresolved, undecomposed layer below a root."""
+    depths = reachable_depths(nodes, root_id)
+    candidates = []
+    for node_id, depth in depths.items():
+        node = nodes[node_id]
+        if node["status"] in {"proven", "superseded"}:
+            continue
+        # A non-leaf atom has already been decomposed for BFS purposes. Its
+        # children are scheduled at the next depth.
+        if node["depends_on"]:
+            continue
+        record = dict(node)
+        record["depth"] = depth
+        record["in_root_tree"] = True
+        candidates.append(record)
+    if not candidates:
+        return []
+    minimum = min(node["depth"] for node in candidates)
+    return sorted((node for node in candidates if node["depth"] == minimum),
+                  key=lambda node: node["id"])
+
+
+def bfs_tree(nodes, root_id):
+    depths = reachable_depths(nodes, root_id)
+    return sorted(
+        [dict(nodes[node_id], depth=depth, in_root_tree=True)
+         for node_id, depth in depths.items()],
+        key=lambda node: (node["depth"], node["id"]),
+    )
+
+
+def suggestions(nodes, root_id):
+    """Rank the current BFS frontier and other dependency-ready work."""
+    depths = reachable_depths(nodes, root_id)
+    frontier_ids = {node["id"] for node in bfs_frontier(nodes, root_id)}
+    result = []
+    for node in ready(nodes):
+        if node["id"] not in nodes:
+            continue
+        record = dict(node)
+        record["depth"] = depths.get(node["id"])
+        record["in_root_tree"] = node["id"] in depths
+        record["suggestion"] = "frontier" if node["id"] in frontier_ids else "ready-leaf"
+        record["reason"] = (
+            "lowest unresolved undecomposed root layer"
+            if node["id"] in frontier_ids
+            else "dependencies are proven; deeper opportunistic work"
+        )
+        result.append(record)
+    return sorted(result, key=lambda node: (
+        0 if node["suggestion"] == "frontier" else 1,
+        node["depth"] if node["depth"] is not None else 10**9,
+        node["id"],
+    ))
+
+
 def find_cycles(nodes):
     cycles = []
     visiting = []
@@ -111,10 +198,12 @@ def find_cycles(nodes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", choices=["list", "ready", "dependents", "history", "verify", "audit"])
+    parser.add_argument("query", choices=["list", "ready", "frontier", "suggestions", "tree", "proven-lean", "dependents", "history", "verify", "audit"])
     parser.add_argument("node", nargs="?")
     parser.add_argument("--status")
     parser.add_argument("--scope", help="path fragment, such as ENT or PT3")
+    parser.add_argument("--root", default="EHP-capacity-one",
+                        help="root atom for frontier/tree queries")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--verify-lean", action="store_true",
                         help="narrow-check every proven Lean atom during audit")
@@ -125,11 +214,23 @@ def main():
         nodes = {k: v for k, v in nodes.items() if args.scope in v["path"]}
 
     if args.query == "list":
-        result = list(nodes.values())
+        result = annotate_depths(nodes, args.root)
         if args.status:
             result = [n for n in result if n["status"] == args.status]
     elif args.query == "ready":
         result = ready(nodes)
+    elif args.query == "frontier":
+        result = bfs_frontier(nodes, args.root)
+    elif args.query == "suggestions":
+        result = suggestions(nodes, args.root)
+    elif args.query == "tree":
+        result = bfs_tree(nodes, args.root)
+    elif args.query == "proven-lean":
+        result = sorted(
+            [n for n in nodes.values()
+             if n["kind"] == "lean" and n["status"] == "proven"],
+            key=lambda node: node["id"]
+        )
     elif args.query == "dependents":
         if not args.node:
             parser.error("dependents requires an atom id")
@@ -176,7 +277,24 @@ def main():
             if node["kind"] == "lean" and node["status"] == "proven":
                 if not node["lean_file"] or not (ROOT / node["lean_file"]).exists():
                     missing_files.append(node["id"])
+        root_depths = reachable_depths(nodes, args.root)
+        active = [n for n in nodes.values() if n["id"] in root_depths]
+        detached = [n for n in nodes.values() if n["id"] not in root_depths]
         result = {
+            "root": args.root,
+            "root_tree_nodes": len(active),
+            "root_tree_open": sum(
+                n["status"] not in {"proven", "superseded"} for n in active
+            ),
+            "root_tree_proven": sum(n["status"] == "proven" for n in active),
+            "core_proven": sorted(
+                n["id"] for n in detached
+                if n["package"] == "core" and n["status"] == "proven"
+            ),
+            "detached_proven": sorted(
+                n["id"] for n in detached
+                if n["package"] != "core" and n["status"] == "proven"
+            ),
             "missing_front_matter": sorted(n["id"] for n in nodes.values() if n["kind"] == "unclassified"),
             "missing_dependencies": sorted({d for n in nodes.values() for d in n["depends_on"] if d not in nodes}),
             "status_mismatches": sorted(n["id"] for n in nodes.values()

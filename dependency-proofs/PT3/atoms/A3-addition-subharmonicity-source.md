@@ -52,6 +52,8 @@ history: [{"status": "source-required", "date": "2026-07-15", "observation": "as
 
 
 
+
+
 # A3 source child: subharmonicity of a finite sum
 
 ## Statement

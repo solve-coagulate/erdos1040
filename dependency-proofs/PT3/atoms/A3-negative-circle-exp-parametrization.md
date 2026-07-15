@@ -44,6 +44,8 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "proved meas
 
 
 
+
+
 # A3 child: exponential circle parametrization is measurable
 
 ## Statement

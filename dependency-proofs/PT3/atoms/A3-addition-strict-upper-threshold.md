@@ -40,6 +40,8 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "derived a f
 
 
 
+
+
 # A3 child: strict finite upper threshold below `+∞`
 
 ## Statement

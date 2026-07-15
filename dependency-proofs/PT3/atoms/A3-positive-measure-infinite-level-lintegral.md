@@ -17,6 +17,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 <!-- atom-query:graph-dependencies:end -->
 
+
+
 # A3 source child: infinite value on a positive-measure set forces an infinite lower integral
 
 ## Statement

@@ -61,6 +61,8 @@ source: "NPS Section 6.1, p. 26, local Cauchy-kernel polar estimate"
 
 
 
+
+
 # A1 source atom: radial cancellation
 
 ## Statement

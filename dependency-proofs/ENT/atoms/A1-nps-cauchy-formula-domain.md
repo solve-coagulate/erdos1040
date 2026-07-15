@@ -74,6 +74,8 @@ source: "NPS §6.1, pp. 25–26, formula (6.5) and the paragraph following it"
 
 
 
+
+
 # A1 source atom: NPS Cauchy-transform formula and domain
 
 ## Statement

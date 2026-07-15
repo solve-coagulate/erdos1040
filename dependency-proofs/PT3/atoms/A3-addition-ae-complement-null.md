@@ -33,6 +33,8 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "isolated th
 
 
 
+
+
 # A3 child: almost-everywhere complement of a null set
 
 ## Statement

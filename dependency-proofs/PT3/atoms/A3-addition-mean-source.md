@@ -76,6 +76,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A3 child: circle-mean addition for extended-real subharmonic functions
 
 ## Statement

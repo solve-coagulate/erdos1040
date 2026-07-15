@@ -73,6 +73,8 @@ lean_file: "formalization/Formalization/EHP/Dependencies/A1LayerExponentialDecay
 
 
 
+
+
 # A1 atom: scalar exponential decay on the transition layer
 
 ## Status

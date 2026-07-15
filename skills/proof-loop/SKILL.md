@@ -22,13 +22,24 @@ Apply both skills only to the selected dependency and atom.
 
 1. Read the selected dependency's proof tree, atom records, and relevant
    repository instructions. Also inspect `dependency-proofs/atom-registry.md`
-   and query `python3 scripts/atom-query.py ready --scope ENT` (or the
-   selected package) before choosing a node.
-2. Find the smallest unresolved node that is locally provable from existing
-   repository mathematics or Mathlib. Before selecting it, inspect its status:
-   never select an atom already marked `proven` as the advancement target.
-   Rechecking or normalizing the record of a proven atom is maintenance, not a
-   proof-loop advancement.
+   and query `python3 scripts/atom-query.py frontier --root EHP-capacity-one`
+   before choosing a node. The frontier query, not an arbitrary ready leaf,
+   defines the breadth-first scheduling order.
+2. Consult the output of `python3 scripts/atom-query.py suggestions
+   --root EHP-capacity-one`. The `frontier` suggestions are the default
+   breadth-first work order, but the list is advisory. A deeper `ready-leaf`
+   may be selected for a concrete reason such as an immediately available
+   library theorem, a shared unlock, or a blocked shallower branch. Record
+   that scheduling exception and its reason in the atom history or
+   investigation. Never select an atom already marked `proven` or an atom that
+   already has dependency children as the advancement target. Rechecking or
+   normalizing an existing record is maintenance, not a proof-loop
+   advancement. Check Mathlib and compatible installed Lean packages for an
+   existing theorem before recreating standard infrastructure, and record any
+   exact library theorem/import used.
+   Also inspect `python3 scripts/atom-query.py proven-lean` without a scope:
+   root reachability does not limit reusable local Lean results. Prefer a
+   proven local theorem when it genuinely matches the selected atom.
 3. If necessary, decompose only that node into smaller propositions. The
    iteration must then take one of two concrete paths:
    - **Lean path:** choose the smallest child that can be proved now and write

@@ -3,9 +3,18 @@ id: "A6-capacity-invariance"
 package: "PT1"
 kind: "source"
 status: "source-required"
-depends_on: []
-history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+depends_on: ["A6-exterior-domain-filling", "A6-capacity-outer-boundary", "A6-capacity-normalization"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-required", "date": "2026-07-15", "observation": "decomposed into exterior-domain, outer-boundary-capacity, and source/project-normalization leaves; selected outer-boundary route"}]
 ---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT1/atoms/A6-exterior-domain-filling.md|A6-exterior-domain-filling]]
+- [[dependency-proofs/PT1/atoms/A6-capacity-outer-boundary.md|A6-capacity-outer-boundary]]
+- [[dependency-proofs/PT1/atoms/A6-capacity-normalization.md|A6-capacity-normalization]]
+
+<!-- atom-query:graph-dependencies:end -->
 # A6 atom: capacity is invariant under filling
 
 ## Status
@@ -17,6 +26,16 @@ from the Lean equality chain currently present in the staging adapter.
 
 The recursive decomposition is recorded in the
 [depth-first proof tree](A6-capacity-invariance-proof-tree.md).
+
+The current source decomposition is:
+
+- `A6-exterior-domain-filling`: identify the selected unbounded component for
+  `K` and `H(K)`, and transfer equality to their outer boundaries;
+- `A6-capacity-outer-boundary`: recover the exact theorem that capacity of a
+  compact set equals capacity of its outer boundary;
+- `A6-capacity-normalization`: translate Saff's `log(1/|z-w|)` Robin-constant
+  convention to the project `log|z-w|` convention without assuming capacity
+  one.
 
 ## Statement
 
@@ -53,7 +72,20 @@ outer-boundary support/capacity. Record the exact statement used there and
 separately prove the outer-boundary identity; do not infer topology from the
 capacity citation.
 
+## Library check
+
+Before choosing the source path, the installed Mathlib checkout was searched
+under `formalization/.lake/packages/mathlib/Mathlib` (and the compatible
+package tree) for logarithmic capacity, Robin constants, filled hulls,
+polynomial hulls, and outer-boundary capacity. No usable planar capacity or
+Green-function theorem was found; no library theorem/import is used by this
+source decomposition.
+
 ## Acceptance test
 
 Produce a general capacity equality with all compactness hypotheses and show
 that specializing it to capacity one is a consequence, not an assumption.
+
+This decomposition does not promote the parent. It becomes eligible only
+after all three child leaves have exact source statements, hypotheses, and a
+convention check that can be assembled into the general equality above.

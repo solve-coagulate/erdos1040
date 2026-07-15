@@ -73,6 +73,8 @@ lean_file: "formalization/Formalization/EHP/Dependencies/A2AsymptoticRealGrowth.
 
 
 
+
+
 # A2 atom: real asymptotic implies positive-real growth
 
 ## Status

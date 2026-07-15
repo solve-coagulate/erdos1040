@@ -17,6 +17,8 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "proved meas
 <!-- atom-query:graph-dependencies:end -->
 
 
+
+
 # A3 child: measurable sum of EReal branches
 
 ## Statement

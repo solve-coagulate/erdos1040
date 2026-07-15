@@ -61,6 +61,8 @@ source: "NPS Section 6.1, p. 26, decomposition of Π''\\Π'"
 
 
 
+
+
 # A1 source atom: bounded overlap of the layer partition
 
 ## Statement

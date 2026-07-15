@@ -75,6 +75,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A3 child: apply norm finiteness to obtain finite EReal values
 
 ## Statement

@@ -2,15 +2,24 @@
 id: "A11-harmonic-measure"
 package: "PT2"
 kind: "source"
-status: "source-required"
-depends_on: []
-history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+status: "source-needed-for-decomposition"
+depends_on: ["A11-domain-identification", "A11-point-mass-balayage", "A11-support-transfer"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "decomposed into exact domain matching, point-mass balayage/mass, and PT1 support transfer; primary source is Saff Section 3, equations (3.14)--(3.16)"}]
 ---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT2/atoms/A11-domain-identification.md|A11-domain-identification]]
+- [[dependency-proofs/PT2/atoms/A11-point-mass-balayage.md|A11-point-mass-balayage]]
+- [[dependency-proofs/PT2/atoms/A11-support-transfer.md|A11-support-transfer]]
+
+<!-- atom-query:graph-dependencies:end -->
 # A11 atom: exterior harmonic measure
 
 ## Status
 
-`source-required`
+`source-needed-for-decomposition`
 
 The measure-theoretic probability and support consequences are elementary
 once the balayage theorem is available, but harmonic-measure/balayage
@@ -18,6 +27,12 @@ existence is not locally proved or formally imported.
 
 The recursive decomposition is recorded in the
 [depth-first proof tree](A11-harmonic-measure-proof-tree.md).
+
+The unresolved source obligations are now represented by the three child
+atoms `A11-domain-identification`, `A11-point-mass-balayage`, and
+`A11-support-transfer`.
+
+
 
 ## Statement
 

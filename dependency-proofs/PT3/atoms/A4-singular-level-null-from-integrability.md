@@ -60,6 +60,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A4 child: the `-∞` level is null on an integrability region
 
 ## Statement

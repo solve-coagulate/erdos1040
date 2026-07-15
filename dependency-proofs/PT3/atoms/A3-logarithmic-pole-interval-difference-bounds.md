@@ -27,6 +27,8 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "recovered t
 
 
 
+
+
 # A3 Lean atom: strict difference bounds on a fundamental interval
 
 ## Statement

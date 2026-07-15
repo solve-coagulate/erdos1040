@@ -15,6 +15,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 <!-- atom-query:graph-dependencies:end -->
 
+
+
 # A3 source child: lower-integral monotonicity on an endpoint level
 
 ## Statement

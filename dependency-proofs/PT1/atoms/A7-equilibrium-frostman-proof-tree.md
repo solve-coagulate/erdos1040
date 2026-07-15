@@ -2,9 +2,9 @@
 id: "A7-equilibrium-frostman-proof-tree"
 package: "PT1"
 kind: "structural"
-status: "unclassified"
+status: "decomposed"
 depends_on: []
-history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+history: [{"status": "unclassified", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "decomposed", "date": "2026-07-15", "observation": "created four source children separating measure existence, support, Frostman normalization, and the shared exceptional witness"}]
 ---
 # A7 equilibrium/Frostman theorem: depth-first proof tree
 
@@ -46,9 +46,8 @@ Leaves:
 
 Leaves/source obligations:
 
-- existence of a minimizer for the source energy;
-- probability normalization;
-- support-on-outer-boundary theorem;
+- [A7-equilibrium-measure-existence](A7-equilibrium-measure-existence.md);
+- [A7-outer-boundary-support](A7-outer-boundary-support.md);
 - compact/nonpolar hypotheses required by the source.
 
 ### 3. Translate the Frostman identity
@@ -63,11 +62,9 @@ Leaves/source obligations:
 
 Leaves/source obligations:
 
-- exact q.e. theorem and its exceptional-set convention;
-- sign and logarithm normalization;
-- exterior-domain identity and finiteness of the potential;
-- named common exceptional set for identity, kernel finiteness, and
-  atomlessness as required by A10/A14/A15.
+- [A7-frostman-sign-normalization](A7-frostman-sign-normalization.md);
+- [A7-shared-exceptional-witness](A7-shared-exceptional-witness.md);
+- exterior-domain identity and finiteness of the potential.
 
 ### 4. Specialize to capacity one
 

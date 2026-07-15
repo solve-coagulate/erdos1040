@@ -62,6 +62,8 @@ history: [{"status": "assembly", "date": "2026-07-15", "observation": "imported 
 
 
 
+
+
 # A4 atom: polar sets have zero planar area
 
 ## Status

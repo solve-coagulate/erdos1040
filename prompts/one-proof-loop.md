@@ -11,17 +11,28 @@ Selected dependency: **`ENT/A1`**.
 
 The first shell action must be reading `skills/lean-lake/SKILL.md` directly.
 The exact repository-local skill name is `$lean-lake` (not `$lake-lean`). Each
-worker must also read `dependency-proofs/atom-registry.md` and query the
-registry for unresolved candidate leaves before selecting work. When it
+worker must also read `dependency-proofs/atom-registry.md` and run
+`python3 scripts/atom-query.py suggestions --root EHP-capacity-one` before
+selecting work. Frontier suggestions are the default breadth-first order, but
+the query is advisory. A deeper ready leaf is allowed when there is a concrete
+reason, such as an immediately available library theorem, a shared unlock, or
+a blocked shallower branch; record that scheduling exception and its reason.
+Before editing, also run `python3 scripts/atom-query.py proven-lean` without a
+scope and inspect reusable local Lean theorems regardless of root reachability.
+When it
 exists, the worker must also inspect
 `dependency-proofs/audit/latest-audit.json`; failed Lean checks and atoms
 demoted to `needs-check` take priority over unrelated new source nodes.
 Missing dependency IDs reported by the audit are also blockers in the proof
 graph: create the smallest durable child atom for each missing ID before
 working on a parent that names it. Each
-advancement must choose the smallest locally provable atom, write its Lean
-proof, check only that Lean file with `$lean-lake`, record only its `lean_file`
-path in front matter, and update the atom status. If no child is
+advancement should normally choose a frontier atom from the lowest unresolved,
+undecomposed depth. It may choose a deeper suggestion when it records a
+concrete scheduling exception. Check Mathlib and compatible Lean packages for
+existing results before recreating standard infrastructure. A selected atom
+may be proved directly or decomposed into durable children. For a Lean advancement, write its proof,
+check only that Lean file with `$lean-lake`, record only its `lean_file` path in
+front matter, and update the atom status. If no child is
 locally provable, instead recover one cited/compressed step into a durable
 human-proof atom, proof-tree node, or source-dossier entry with dependencies
 and smaller children; a blocker report without such an artifact is not an

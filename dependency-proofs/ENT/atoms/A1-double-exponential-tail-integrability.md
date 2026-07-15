@@ -76,6 +76,8 @@ history: [{"status": "source-needed-for-decomposition", "observed": "2026-07-15"
 
 
 
+
+
 # A1 source atom: integrability of the double-exponential tail
 
 ## Status

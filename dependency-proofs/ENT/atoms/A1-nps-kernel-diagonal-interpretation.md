@@ -74,6 +74,8 @@ source: "NPS §6.1, p. 26, formula (6.5), with the local kernel estimate made ex
 
 
 
+
+
 # A1 source atom: diagonal convention for the Cauchy kernel
 
 ## Statement

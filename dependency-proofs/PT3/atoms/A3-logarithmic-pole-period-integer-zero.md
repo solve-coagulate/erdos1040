@@ -27,6 +27,8 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "isolated in
 
 
 
+
+
 # A3 Lean atom: a nonzero exponential period cannot fit in the interval
 
 ## Statement

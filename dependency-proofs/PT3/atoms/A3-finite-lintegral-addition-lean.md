@@ -18,6 +18,8 @@ history: [{"status": "proven", "date": "2026-07-15", "observation": "proved fini
 <!-- atom-query:graph-dependencies:end -->
 
 
+
+
 # A3 Lean child: finite lower integral of a sum
 
 ## Statement

@@ -16,6 +16,53 @@ The front matter carries scheduling data:
 - optional `lean_file` and `source` fields. `lean_file` is only the path to the
   source module; toolchain commands are defined centrally by `$lean-lake`.
 
+## Breadth-first theorem scheduling
+
+`dependency-proofs/EHP/atoms/ehp-capacity-one.md` is the scheduling root. It
+depends only on the four package interfaces `PT1-interface`, `PT2-interface`,
+`PT3-interface`, and `ENT-interface`; it deliberately does not enumerate the
+whole descendant graph. The interfaces expose their package atoms, and those
+atoms expose smaller children incrementally.
+
+Depth is measured from this root: the root is depth 0 and each dependency edge
+adds one. The proof loop is breadth-first. At each step, select an atom at the
+lowest depth that is unresolved and undecomposed. If the agent can prove it
+directly, it should do so. Otherwise it must add a durable decomposition/source
+atom, after which the new children are scheduled at the next depth.
+The output of `frontier` is the default scheduling recommendation, not a hard
+prohibition. `suggestions` labels those atoms as `frontier` and also lists
+other dependency-ready atoms as `ready-leaf` opportunities. A worker may pick a
+deeper ready leaf when it records a concrete reason, such as an immediately
+available library theorem, a shared unlock, or a blocked shallower branch.
+
+Use:
+
+```sh
+python3 scripts/atom-query.py frontier --root EHP-capacity-one
+python3 scripts/atom-query.py suggestions --root EHP-capacity-one
+python3 scripts/atom-query.py tree --root EHP-capacity-one
+python3 scripts/atom-query.py proven-lean
+python3 scripts/atom-status.py --root EHP-capacity-one
+```
+
+The HTML report includes each reachable atom's depth and BFS solution-tree
+order. It reports `root-tree open`, `root-tree proven`, `core proven`, and
+`detached proven` separately. Atoms outside the root's reachable component
+remain visible but have no root-relative depth or order and do not contribute
+to root-tree progress statistics.
+
+Library discovery is part of each atom attempt. Check Mathlib and compatible
+installed Lean packages before rebuilding a standard result locally; record the
+exact theorem/import/version used, and narrow-check the resulting Lean file.
+An existing library theorem is a transparent dependency, not a new project
+interface. Project-specific results remain local unless they are later suitable
+for an upstream Mathlib contribution.
+
+`proven-lean` deliberately ignores root reachability and lists every atom
+marked `kind: lean` and `status: proven`. Agents should search this list for
+reusable local lemmas before deciding that a selected atom needs new source or
+new Lean code.
+
 Query it from the repository root:
 
 ```sh

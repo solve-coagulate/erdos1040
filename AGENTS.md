@@ -18,6 +18,14 @@ unresolved leaves, and update the atom's front matter and body when a status or
 dependency changes. The front matter is authoritative and the body remains
 the human proof record.
 
+The theorem-level scheduling root is `EHP-capacity-one`. Proof-loop scheduling
+is breadth-first from that root: use
+`python3 scripts/atom-query.py frontier --root EHP-capacity-one` and work only
+on the lowest depth containing an unresolved, undecomposed atom. An agent may
+prove that atom directly or decompose it into smaller atoms; only then does its
+next layer enter the frontier. The complete reachable ordering is available
+with `python3 scripts/atom-query.py tree --root EHP-capacity-one`.
+
 [`index/raw-retirement-audit.md`](index/raw-retirement-audit.md) records the structured destination of each raw source. Once a source is covered there, do not read it by default; use it only for a specific provenance or wording question.
 
 ## Priority order

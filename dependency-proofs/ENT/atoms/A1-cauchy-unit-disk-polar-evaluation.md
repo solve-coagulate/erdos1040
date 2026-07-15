@@ -75,6 +75,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A1 source atom: unit-disk Cauchy kernel polar evaluation
 
 ## Statement

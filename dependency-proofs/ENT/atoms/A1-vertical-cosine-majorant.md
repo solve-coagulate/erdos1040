@@ -71,6 +71,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A1 source atom: vertical-transition exponential majorant
 
 ## Statement

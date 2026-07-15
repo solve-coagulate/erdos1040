@@ -4,6 +4,8 @@
 .cache/
 .obsidian/
 .codex/
+__pycache__/
+*.py[cod]
 paper/*.aux
 paper/*.bbl
 paper/*.blg

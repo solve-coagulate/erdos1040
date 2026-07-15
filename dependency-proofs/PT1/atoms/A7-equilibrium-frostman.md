@@ -2,21 +2,33 @@
 id: "A7-equilibrium-frostman"
 package: "PT1"
 kind: "source"
-status: "source-required"
-depends_on: []
-history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}]
+status: "source-needed-for-decomposition"
+depends_on: ["A7-equilibrium-measure-existence", "A7-outer-boundary-support", "A7-frostman-sign-normalization", "A7-shared-exceptional-witness"]
+history: [{"status": "source-required", "date": "2026-07-15", "observation": "imported from existing Markdown status"}, {"status": "source-needed-for-decomposition", "date": "2026-07-15", "observation": "split the source theorem into existence, outer-boundary support, sign/q.e. normalization, and shared exceptional-witness children after confirming no compatible Mathlib theorem"}]
 ---
+<!-- atom-query:graph-dependencies:start -->
+
+## Graph dependencies
+
+- [[dependency-proofs/PT1/atoms/A7-equilibrium-measure-existence.md|A7-equilibrium-measure-existence]]
+- [[dependency-proofs/PT1/atoms/A7-outer-boundary-support.md|A7-outer-boundary-support]]
+- [[dependency-proofs/PT1/atoms/A7-frostman-sign-normalization.md|A7-frostman-sign-normalization]]
+- [[dependency-proofs/PT1/atoms/A7-shared-exceptional-witness.md|A7-shared-exceptional-witness]]
+
+<!-- atom-query:graph-dependencies:end -->
+
+
 # A7 atom: equilibrium measure and Frostman identity
 
 ## Status
 
-`source-required`
+`source-needed-for-decomposition`
 
 The source theorem and sign translation are identified, but equilibrium
 measure existence and the named extended-real witness are not locally proved
 or formally imported.
 
-The recursive decomposition is recorded in the
+The four source children are recorded in the
 [depth-first proof tree](A7-equilibrium-frostman-proof-tree.md).
 
 ## Statement

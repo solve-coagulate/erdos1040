@@ -41,6 +41,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A3 source child: the top indicator has infinite lower integral
 
 ## Statement

@@ -61,6 +61,8 @@ history: [{"status": "source-needed-for-decomposition", "date": "2026-07-15", "o
 
 
 
+
+
 # A5 child: binary union of polar sets
 
 ## Statement

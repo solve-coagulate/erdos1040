@@ -74,6 +74,8 @@ source: "KLR paragraph immediately before equation (7), compared with NPS §6.1"
 
 
 
+
+
 # A1 source atom: strip-bound translation
 
 ## Statement

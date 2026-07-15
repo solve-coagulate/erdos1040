@@ -61,6 +61,8 @@ source: "NPS Section 6.1, p. 26, vertical transition-layer decay estimate"
 
 
 
+
+
 # A1 source atom: measurable finite-width product region
 
 ## Statement
