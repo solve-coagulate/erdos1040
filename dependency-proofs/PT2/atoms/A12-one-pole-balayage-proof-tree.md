@@ -25,7 +25,8 @@ For `a in Omega=ℂ \\ filledHull(K)`, prove q.e. on the whole filled hull:
 
 First source leaf:
 
-- exact Saff (3.14)–(3.16) theorem, including domain, q.e. set, and
+- [`A12-saff-balayage-source-theorem`](A12-saff-balayage-source-theorem.md),
+  the exact Saff (3.14)–(3.16) theorem, including domain, q.e. set, and
   correction constant.
 
 ### 2. Translate the domain
@@ -54,12 +55,13 @@ Leaves:
 
 - sign arithmetic for the two potential conventions;
 - A9 Green normalization;
-- finite/genuine extended-real potential semantics (A10/A14).
+- A15 source/project polarity equivalence.
 
 ### 4. Package the named witness
 
-Return the identity with one polar exceptional set and all required finiteness
-data. A12 is not complete merely because the displayed formula is persuasive.
+Return the identity with one polar exceptional set. `A13` separately packages
+the common-witness finiteness and atomlessness data needed for the later real
+potential conversion; that bookkeeping is downstream of this identity leaf.
 
 ## Honest status
 

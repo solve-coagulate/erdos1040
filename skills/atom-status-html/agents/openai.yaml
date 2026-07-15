@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atom Status HTML"
+  short_description: "Rebuild the atom audit report and status.html"
+  default_prompt: "Use -status-html to refresh dependency-proofs/audit/latest-audit.json and render dependency-proofs/audit/status.html."

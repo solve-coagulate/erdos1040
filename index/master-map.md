@@ -13,10 +13,11 @@ The original source notes are recorded in [`index/source-bibliography.md`](sourc
 - `strategies/`: proof plans and route maps.
 - `failed-approaches/`: rejected or broken ideas, with failure reasons.
 - `open-questions/`: unresolved subproblems.
-- `investigations/`: chronological research attempts and promotion decisions.
-- `dependency-proofs/`: source audits and implementation contracts for the
-  four external interfaces PT1--PT3 and ENT. New dependency work follows the
-  bottom-up proof-tree handoff in
+- `investigations/`: the historical core-EHP research record and promotion
+  decisions.
+- `dependency-proofs/`: the active source audits and implementation contracts
+  for the four external interfaces PT1--PT3 and ENT. New dependency work
+  follows the bottom-up proof-tree handoff in
   [`strategies/bottom-up-dependency-formalization.md`](../strategies/bottom-up-dependency-formalization.md).
 - `index/`: maps, summaries, and status pages.
 

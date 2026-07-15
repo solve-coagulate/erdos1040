@@ -1,8 +1,15 @@
 # Dependency-proof workspaces
 
-This directory is the human-readable workspace for proving the four external
-interfaces separately. It is intentionally separate from `raw/` and from the
-conditional theorem paper.
+This directory is the active human-readable workspace for proving the four
+external interfaces separately. It is intentionally separate from `raw/` and
+from the conditional theorem paper.
+
+Dependency-specific investigations live under each package's local
+`investigations/` directory, for example
+`dependency-proofs/PT2/investigations/`. Use those package-local directories
+for source decomposition, proof-trail notes, and blocker records about a
+particular dependency. The root `investigations/` directory is the historical
+core-EHP record, not the active dependency-proof workspace.
 
 Each dependency has its own folder:
 

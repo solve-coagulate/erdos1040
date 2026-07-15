@@ -1,12 +1,24 @@
 # Investigations
 
-This directory stores chronological research attempts. Unlike `atoms/`, an investigation may contain incomplete reasoning, discarded calculations, and alternative branches. It exists so that useful work is not lost and failed work is not silently repeated.
+This directory stores the chronological research record for the core EHP proof
+candidate. Unlike `atoms/`, an investigation may contain incomplete reasoning,
+discarded calculations, and alternative branches. It exists so that useful
+work is not lost and failed work is not silently repeated.
 
 ## Create an Investigation
 
 Create one file per substantive attempt from [`_template.md`](_template.md), using the filename `YYYY-MM-DD-short-slug.md`. Continue the same file while pursuing the same question; create a new file when the target proposition changes.
 
 Before starting, read [`index/research-agenda.md`](../index/research-agenda.md) and the linked library pages. Record only one primary question per investigation.
+
+The active work queue is now the dependency proof packages. If the work is
+about a specific dependency package, write the investigation under
+`dependency-proofs/<package>/investigations/` instead. Do not place
+dependency-local work in the top-level folder.
+
+Use the top-level `investigations/` directory only for repository-wide EHP
+research, synthesis, or historical records that are not specific to one
+dependency package.
 
 ## Promotion Rules
 

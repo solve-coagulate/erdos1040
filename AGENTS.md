@@ -43,10 +43,10 @@ with `python3 scripts/atom-query.py tree --root EHP-capacity-one`.
 - Update the index when the structure or status changes in a meaningful way.
 - Start new work from `index/research-agenda.md`, then read the linked atom, strategy, and failure records before attempting a proof.
 - Record each substantive new attempt in an `investigations/` directory using
-  its template. End-to-end EHP research belongs in the top-level
-  `investigations/`; source decomposition and proof work for a dependency
-  belongs under `dependency-proofs/<package>/investigations/`. An
-  investigation is a reasoning trail, not an atomic claim.
+  its template. The top-level `investigations/` folder is the historical
+  core-EHP record; active source decomposition and proof work for a
+  dependency belongs under `dependency-proofs/<package>/investigations/`.
+  An investigation is a reasoning trail, not an atomic claim.
 - End an investigation by promoting durable output to an atom, failure record, or open question, or by recording its exact blocker as inconclusive.
 
 ## Suggested status labels
